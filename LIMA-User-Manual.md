@@ -1,0 +1,334 @@
+> This documents explains how to install, run, configure and integrate
+> into applications LIMA, the CEA LIST Multilingual Analyzer.
+
+Installation
+============
+
+Sources compilation
+-------------------
+
+TO BE WRITTEN
+
+Running LIMA for the first time
+===============================
+
+Choose UTF-8 encoded text files in one language supported by your LIMA
+version (English in this example) and run the following commands:
+
+`cd /path/to/your/text/files/folder`
+
+`analyzeText -l eng file.txt`[^1]
+
+This will produce a file named `file.txt.bin` containing a "bag of
+words" (BoW) binary representation of the file. You can view the content
+of this file using the `readBowFile` command:
+
+`readBowFile file.txt.bin`
+
+This kind of file contains lemmas of simple terms (nouns, adjectives and
+verbs) and representation of named entities found in the
+text. Suppose that the content of the text file was "On 4th April 2011,
+Bill Williams looked at Paris from his home window.". Then, the output
+of the `readBowFile` command will be:
+
+    (4th_April_2011-8192-4)->[*(4th-8192-4)(April-16384-8)(2011-8192-14)]:DateTime.DATE:date=2011-04-04;value=4th April 2011
+    (Bill_Williams-16384-20)->[*(Bill-16384-20)(Williams-16384-25)]:Person.PERSON:firstname=Bill;lastname=Williams;value=Bill Williams
+    (look-49152-34)
+    (Paris-16384-44)->[*(Paris-16384-44)]:Location.LOCATION:value=Paris
+    (home-8192-59)
+    (window-8192-64)
+
+As you can see, dates, person names and locations are recognized as
+such. Also, each line describes a recognized term, either simple (the
+verb "to look") or complex. Complex terms are named entities ("Paris", "Bill Williams", "4th April 2011").
+Each term is described by its normalized form, the numerical value of
+its category (more on this later) and its position in the text. This is
+followed by the details of its structure.
+
+This text representation of BoW is not designed to be used later by
+other programs. It's just to get an idea of its content. A dedicated C++
+API allows to manipulate bags of words.
+
+Configuring LIMA
+================
+
+If you want to configure LIMA for your own needs, you will have to make
+a copy of the configuration directory and define the environment
+variable `LIMA_CONF` to point to this copy:
+
+    mkdir ~/MyLima
+    cp -R /usr/share/config/lima ~/MyLima/conf
+    setenv LIMA_CONF=/~/MyLima/conf
+
+Later versions of this manual will describe in details the various
+configuration possibilities, but suppose for now that you don't need the
+named entities extracted by LIMA. Then, you only have to disable
+their computing. To do that for English,
+edit the file `$LIMA_CONF/lima-lp-eng.xml` and comment out the following
+line in the `main` group of the `Processors` module:
+
+    <item value="SpecificEntitiesModex"/>
+
+Creating a Modex: extracting new kind of entities
+=================================================
+
+Introduction
+------------
+
+A Modex ("Module d'Extraction") is a set of compiled regular
+expression-like rules with their accompanying configuration file. It is
+the base tool in Lima for various things, including idiomatic expression
+recognizing and named entities extraction but also syntactic analysis.
+You can create you own Modexes to extract entities specific to your
+application. For example, Twitter ids and Twitter hash tags are not
+natively supported by Lima. So, if your application is targeted at
+analyzing Tweets, then you will have to write your own Modex to extract
+them.
+
+Preparing resources folder
+--------------------------
+
+In the current version, all Lima resources, including Modex binary rules
+files, must be under the same parent directory. So, to use you own
+Modex, you will have either to copy your files under the installation
+resource directory, as root if you use RPM or DEB packages, or to copy
+all the resources in a directory of your own and define the
+`LIMA_RESOURCES` environment variable to point to this one. In this user
+manual , we will use this second solution:
+
+    cp -R /usr/share/apps/lima/resources ~/MyLima/resources
+    setenv LIMA_RESOURCES=~/MyLima/resources
+
+TwitterModex
+------------
+
+### The configuration file
+
+There is only one configuration file for all languages supported by the
+Modex (e.g.: `Twitter-modex.xml`). It must be installed in the
+`LIMA_CONF` folder. It contains:
+
+-   a groups and entity types definition module;
+
+-   a processing units (processUnit) definition module;
+
+-   for each language, a resources to use definition module;
+
+#### Groups and Types
+
+This first module, named entities contains a group for each entities
+group and, in this group, the list (named entityList) of the entity
+types. For example:
+
+    <module name="entities">
+        <group name="Twitter">
+          <list name="entityList">
+            <item value="TWITTERID"/>
+            <item value="TWITTERHASH"/>
+          </list>
+        </group>
+      </module>
+
+#### Process units
+
+This module, named Processors, defines the processing units groups
+available for this Modex. These processing units can be pipelines (class
+ProcessUnitPipeline), which allows to define a global process unit for
+the Modex chaining up several rules application.
+
+    <module name="Processors">
+        <group name="TwitterModex" class="ProcessUnitPipeline" >
+          <list name="processUnitSequence">
+            <item value="TwitterRecognition"/>
+          </list>
+        </group>
+
+As in the analysis configuration file, each process unit is defined in
+its own group with its parameters. For an ApplyRecognizer process unit,
+these parameters are:
+
+-   automaton: the name of a resource defined later in the resources
+    specific to each language (Cf. next section);
+
+-   applyOnGraph: declare the name of the analysis graph on which to
+    apply the rules (AnalysisGraph if before part-of-speech tagging or
+    PosGraph after);
+
+-   useSentenceBounds: (yes or no) defines if the automaton will be
+    applied bbetween each sentence limits or on the whole graph. Use
+    "no" if this Modex will be used before the
+    "sentenceBoundariesFinder" process unit.
+
+<!-- -->
+
+    <group name="TwitterRecognition" class="ApplyRecognizer">
+          <param key="automaton" value="TwitterRules"/>
+          <param key="applyOnGraph" value="AnalysisGraph"/>
+          <param key="useSentenceBounds" value="no"/>
+    </group>
+
+#### Resources
+
+The resources definition modules for each language are called
+resources-xyz, with xyz the language trigram:
+`<module name=“resources-xyz”>`. They contain a group for each automaton
+defined above. This group, of the class AutomatonRecognizer defines the
+extractor parameters and particularly the path to the compiled rules
+file (relative to the global Lima resources directory):
+
+    <group name="TwitterRules" class="AutomatonRecognizer">
+          <param key="rules" value="Twitter/Twitter-eng.bin"/>
+    </group>
+
+Next, the module contains groups to define the microcategories[^2] that
+will be affected to the token that will replace each recognized entity.
+The name of each of these groups must be the one of the corresponding
+group in the entities module concatenated to the string "Micros". It
+contains a list of microcategories for each entity. This list is named
+by the fully qualified name of the entity (\<Group name\>.\<Entity
+name\>):
+
+    <group name="TwitterMicros" class="SpecificEntitiesMicros">
+          <list name="Twitter.TWITTERID">
+            <item value="L_NOM_PROPRE"/>
+          </list>
+    </group>
+
+#### A complete configuration file
+
+    <?xml version='1.0' encoding='UTF-8'?>
+    <modulesConfig>
+      <module name="entities">
+        <group name="Twitter">
+          <list name="entityList">
+            <item value="TWITTERID"/>
+            <item value="TWITTERHASH"/>
+          </list>
+        </group>
+      </module>
+      <module name="Processors">
+        <group name="TwitterModex" class="ProcessUnitPipeline" >
+          <list name="processUnitSequence">
+            <item value="TwitterRecognition"/>
+          </list>
+        </group>
+        <group name="TwitterRecognition" class="ApplyRecognizer">
+          <param key="automaton" value="TwitterRules"/>
+          <param key="applyOnGraph" value="AnalysisGraph"/>
+          <param key="useSentenceBounds" value="no"/>
+        </group>
+      </module>
+      <module name="resources-eng">
+        <group name="TwitterRules" class="AutomatonRecognizer">
+          <param key="rules" value="Twitter/Twitter-eng.bin"/>
+        </group>
+        <group name="TwitterMicros" class="SpecificEntitiesMicros">
+          <list name="Twitter.TWITTERID">
+            <item value="L_NOM_PROPRE"/>
+          </list>
+          <list name="Twitter.TWITTERHASH">
+            <item value="L_NOM_PROPRE"/>
+          </list>
+        </group>
+      </module>
+    </modulesConfig>
+
+### The rules files
+
+The full syntax of rules files is described in the document
+lima-modex-rules-format.pdf. Here, we just describe the following
+example:
+
+    set encoding=utf8
+    using modex Twitter-modex.xml
+    using groups Twitter
+    set defaultAction=>CreateSpecificEntity()
+
+    #----------------------------------------------------------------------
+    # recognition of Twitter ids
+    #----------------------------------------------------------------------
+
+    @arobase=(\@)
+
+    @arobase::*:TWITTERID:
+
+    \#::*:TWITTERHASH:
+
+The first four lines are metadata stating that the file is encoded in
+UTF-8, that it is a rules file for the Twitter Modex, that the entities
+created by rules will belong to the Twitter group and finally that by
+default, the action associated to the rules will be to create a specific
+entity.
+
+Next comes a line describing a class of tokens, here just the tokens
+composed of the arobase character. After this line, there is two rules,
+one triggered by the encountering of an arobase and matching any token
+after it. If matching, a TWITTERID entity is created. The second one has
+the same format but triggered by a hash character token and creating a
+TWITTERHASH entity.
+
+Please refer to the full syntax description for details, but let's say
+here that rules are defined by a triggering token, followed by a regular
+expression describing the left context of the triggering token and a
+second one describing its right context, followed by the type of the
+expression and possibly constraint functions.
+
+When the rules file is ready, you have to compile it with the following
+command (don't forget to install the configuration file beforehand):
+
+`compile-rules --language=eng --modex=Twitter-modex.xml -oTwitter-eng.bin Twitter-eng.rules `
+
+Then copy the binary file to the `LIMA_RESOURCES/Twitter` folder (as
+stated in the configuration file).
+
+### Using your new Modex
+
+In the analysis configuration file (`lima-lp-xyz.xml`), a Modex is
+included by including explicitly its processings and its resources :
+
+    <module name="Processors">
+        <group name="include">
+          <list name="includeList">
+            <item value="Twitter-modex.xml/Processors"/>
+          </list>
+        </group>
+      ...
+      </module>
+       <module name="Resources">
+        <group name="include">
+          <list name="includeList">
+            <item value="Twitter-modex.xml/resources-xyz"/>
+          </list>
+        </group>
+        ...
+     </module>
+
+The Modex process unit(s) can then be called in the various pipelines.
+
+Integrating LIMA
+================
+
+There is several ways to integrate LIMA in your application. In this
+early version of this user manual, we will suppose that you just need to
+get the following information about the tokens present in the analyzed
+text: lemma, morphosyntactic category, position and entity type in case
+of specific entities. We also suppose that you want to directly invoke
+LIMA from your C++ code and support multithreading the calls to the
+analyzer.
+
+The code accompanying this user manual implements this. The dowork
+function initializes the analyzer, prepares the list of files to be
+analyzed, this list being protected by a mutex, and creates the
+specified number of threads, binding them to the analyze\_thread
+function. This latter one repeatedly peeks a file to analyze, prepare
+the handler that will allow to access the analysis result (here a
+BoWText), call the analysis client and then dumps the output using the
+BoW API.
+
+[^1]: If you have several files to analyze and a multprocessor system,
+    you can replace "analyzeText" by "threadedAnalyzeText -t n" where n
+    is the number of threads you want to run.
+
+[^2]: this will be defined in a later version of this document.
+    Currently, you can use the values L\_NOM\_PROPRE for English and
+    L\_NC\_GEN for French.
