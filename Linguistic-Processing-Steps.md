@@ -1,44 +1,32 @@
 Introduction
 ============
 
-LIMA signifie LIc2m Multilingual Analyzer. C'est donc --- faut-il
-l'expliciter ? --- l'analyseur linguistique multilingue du CEA-LIST
-LIC2M. Attention, LIMA n'est pas le moteur de recherche du laboratoire.
-Celui-ci, pour des raisons historiques porte actuellement le superbe nom
-de S2. Ce devrait un jour être modifié. Les modules logiciels qui
-composent LIMA sont appelés s2common et s2lp car il s'agissait
-initialement des modules commun et d'analyse linguistique (linguistic
-processing, d'où lp dans s2lp) du moteur de recherche. Ces deux modules
-sont maintenant largement indépendants du moteur (qui continue à les
-utiliser) mais ont conservé leurs dénominations malgré tout.
-
-Ce document présente les différentes étapes du traitement linguistique.
-Pour chaque étape on essaira de mettre en évidence les mécanismes de
-traitement ainsi que les ressources utilisées. Nous commencerons par
-examiner les traitements utilisés pour l'analyse du Français, ce qui
-permettra d'appréhender le système dans son ensemble. Ensuite, nous
-étudierons les traitements spécifiques à d'autres langues, et enfin nous
-dresserons un inventaire des ressources linguistiques.
-
 Nous décrirons au fur et à mesure les structures de données manipulées.
 
-Traitement linguistique du Français
-===================================
+This page presents the different classical steps of language processing as handled by LIMA. For each step we will highlight processing mechanisms and resources used. We begin by examining the treatments used for the analysis of French , which will allow to understand the whole system. Then we look at the specific treatment of other languages, and finally we will draw up an inventory of linguistic resources.
 
-L'analyse d'une langue est composée de 3 grandes étapes :
+We describe the data structures being manipulated while presenting processing modules.
 
-1.  Tokenization : découpage du texte en tokens, utilise uniquement les
-    caractères.
+French linguistic processing
+============================
 
-2.  Analyse Morphologique : assignation des catégories grammaticales
-    possibles, quelques redécoupages locaux (par exemple lors du
-    traitement des expressions idiomatiques), utilise uniquement les
-    informations morphologiques
+The analysis of a language consists of four major steps:
 
-3.  Part of Speech (PoS) Tagging et Analyse syntaxique : extrait la
-    catégorie grammaticale pertinente pour chaque token et utilise ces
-    catégories pour construire les dépendances syntaxiques. Ce niveau
-    d'analyse utilise le contexte des mots.
+1. Tokenization: division of the text into tokens, uses only
+     characters.
+
+2. Morphological analysis: assigning grammatical categories
+     possible, some local splittings (eg when
+     handling idioms), uses only
+     morphological information
+
+3. Part of Speech (PoS) Tagging and Parsing: extracts
+     relevant grammatical category for each token and uses the
+     categories to construct the syntactic dependencies. this level
+     Analysis uses the context of words.
+     
+4. Semantic Analysis: Disambiguation of word senses and semantic role labeling identifying the semantic role of the syntagms.
+
 
 Chacune de ces grandes étapes est elle-même découpée en étapes
 élémentaires. De plus, des étapes de production de traces de l'analyse
