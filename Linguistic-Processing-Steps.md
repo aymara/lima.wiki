@@ -1,3 +1,6 @@
+**DOCUMENT INITIALLY IN FRENCH. TRANSLATION ONGOING.**
+
+
 Introduction
 ============
 
@@ -27,30 +30,30 @@ Sections below provide a simplified view of the various ProcessUnit.
 Tokenization
 ------------
 
-Resources used: Characters table and splitting automatoc (`tokenizerAutomaton-fre.xml` file)
+Resources used : Characters table and splitting automaton (tokenizerAutomaton-fre.xml file)
 
-Task description: Il s'agit de découper le texte initial en tokens et de les relier entre eux selon leur enchaînement dans le texte. Cette étape crée un graphe contenant un noeud pour chaque token trouvé et un arc entre chaque paire de tokens adjacents. Ce graphe est appelé *graphe d'analyse* (`AnalysisGraph`) pour le différencier d'autres graphes utilisés dans la suite de l'analyse. Les noeuds de l'AnalysisGraph sont numérotés à partir de 0. En plus des noeuds correspondant aux tokens, l'AnalysisGraph comprend deux noeuds "vides" (sans aucune information attachée), les noeuds 0 et 1.
+Task description : The goal is to split the original text into tokens and connect them according to their sequence in the text. This step creates a graph containing a node for each token found and an arc between each pair of adjacent tokens. This graph is called an **analysis graph** ( AnalysisGraph ) to differentiate it from other graphs used in the remaining of the analysis. AnalysisGraph nodes are numbered from 0. In addition to the nodes corresponding to the tokens, the AnalysisGraph contains two "empty" nodes (with no attached information), nodes 0 and 1.
 
-En français le tokenizer découpe selon les espaces et les points, en traitant de manière intelligente les points qui signalent une abbréviation. (ex. : dans *C. Fluhr*, le point après C n'est pas un point de fin de phrase). Le tokenizer assigne à chaque token un *statut de tokenization* en fonction des caractères qu'il contient.
+In French the tokenizer splits on spaces and dots, dealing intelligently dots indicating an abbreviation. (e.g. in F. Hollande, the dot after F is not an end of a sentence point). The tokenizer assigns to each token a tokenization status based on the characters it contains.
 
-    > ex: Il a vu 27 fois Titanic à l'U.G.C. de CLERMONT.
+    ex: Il a vu 27 fois Titanic à l'U.G.C. de CLERMONT.
 
-  token      statut
-  ---------- ------------------
-  Il         t\_capital\_1st
-  a          t\_small
-  vu         t\_small
-  27         t\_integer
-  fois       t\_small
-  Titanic    t\_capital\_1st
-  à          t\_small
-  l'         t\_small
-  U.G.C.     t\_acronym
-  de         t\_small
-  CLERMONT   t\_capital
-  .          t\_sentence\_brk
+    token      statut
+    ---------- ------------------
+    Il         t\_capital\_1st
+    a          t\_small
+    vu         t\_small
+    27         t\_integer
+    fois       t\_small
+    Titanic    t\_capital\_1st
+    à          t\_small
+    l'         t\_small
+    U.G.C.     t\_acronym
+    de         t\_small
+    CLERMONT   t\_capital
+    .          t\_sentence\_brk
 
-  : Les tokens de la phrase exemple et leur statut de tokenisation
+  : Tokens of the example sentence and their tokenization status
 
 ![](resources/test1.tok.png)
 
