@@ -166,12 +166,12 @@ Resources used : Named entities rules.
 
 Task Description : Recognition of named entities consists in identifying dates, locations, times, numeric expressions, products, events and organizations present on one or more tokens, and in replacing them by a single token. Unlike the treatment of idioms, treatment of named entities never retains the old tokens. This recognition is based on a set of lists and rules. One use lists of places, surnames, organizations, etc. The rules allow use triggers (like "Mr ... " or "the company ..." . The full syntax of these rules is described in separate document. note that the same rules engine is used also for the recognition of idiomatic expressions and syntactic dependency parsing.
 
-Dans le cas de l'analyse du Français, le traitement des entitées nommées se trouve avant la désambiguisation, ce qui n'est pas le cas dans toutes les autres langues.
+In the case of the analysis of French, the treatment of entities is placed before the disambiguation, which is not the case in all languages​​.
 
     > ex : Samedi 1er Avril, le président J. Chirac a reçu la visite du
     > chef d'état du Togo
     >
-    > Les entités nommées présentes dans cette phrase sont :
+    > The named entities present in this sentence are:
     >
     > -   Samedi 1er Avril : DATE
     >
@@ -180,10 +180,9 @@ Dans le cas de l'analyse du Français, le traitement des entitées nommées se t
     > -   Togo : LIEU
     >
 
-Il faut aussi noter que on peut étendre la notion au-delà des pures entitées "nommées". On peut repérer de la meme manière les entités spécifiques à un domaine ; on parle alors d'Entités Spécifiques. Par exemple, dans le domaine aéronautique, on aura des types d'entités comme "compagnie aérienne", "constructeur aéronautique", "modèle d'avion", etc. Cette acception n'est pas généralement répandue dans le domaine. En cas de communication avec l'extérieur, il faut donc l'expliciter.
+Also note that we can extend the concept beyond pure " named " entities. On can be identify  in the same way entities specific to a domain. We call them  Specific Entities. For example, in aeronautics, there will be types of entities like " airline ", " aircraft manufacturer ", " aircraft model " , etc.
 
-La description des entités nommées est l'occasion d'introduire une structure de données utilisée en divers endroits de l'analyse, le graphe d'annotation ou AnnotationGraph. Il s'agit d'un graphe dont les noeuds
-et les arcs portent des annotations nommées, chaque annotation contenant un objet quelconque grâce à l'utilisation de la bibliothèque `boost`[^2] `boost::any`.
+The description of named entities is the occasion to introduce a data structure used in various parts of the analysis, the annotation graph or AnnotationGraph . This is a graph whose vertices and edges can carry annotations, each annotation containing any C++ object thanks to the use of the `boost` [^2] library `boost::any`.
 
 L'AnnotationGraph est un outil générique. Dans le cadre de LIMA, nous avons décidé d'insérer un noeud pour chaque noeud des graphes AnalysisGraph et PosGraph. Chacun de ces noeuds portent une annotation indiquant le graphe et le noeud auquel il correspond. Dans la figure ?, on voit que le noeud 24 correspond au noeud 7 du PosGraph.
 
@@ -191,27 +190,7 @@ La figure montre en haut un extrait de l'AnalysisGraph avant reconnaissance des 
 voir que les noeuds 2, 3 et 4 de l'AnalysisGraph ont été remplacés par le noeud 9. Cette information se retrouve dans l'annotation nommée SpecificEntity du graphe d'annotation, dans son attribut vertices. De
 même, les noeuds du graphe d'annotation correspondant aux noeuds 2, 3 et 4 du graphe d'analyse (ici 2, 3 et 4 aussi) sont reliés par un arc annoté "belongstose" au noeud correspondant à celui de l'entité nommée.
 
-
-In the case of the analysis of the French , the treatment of Entities is named before the disambiguation, which is not the case in all other languages ​​.
-
-    > Ex : Saturday 1st April , President J. Chirac has received a visit from
-    > Chief of the Togo
-    >
-    > The named entities present in this sentence are :
-    >
-    > - Saturday 1st April: DATE
-    >
-    > - J. Chirac : PERSON
-    >
-    > - Togo : PLACE
-    >
-
-Also note that we can extend the concept beyond pure entitées " named " . Can be identified in the same manner entities specific to a domain and is referred to Specific Entities. For example, in aeronautics , there will be types of entities as " airline ", " aircraft manufacturer ", " model aircraft " , etc. . This meaning is not generally used in the field . If communication with the outside world , we must explicit.
-
-The description of named entities is used to introduce a data structure used in various parts of the analysis, graph annotation or AnnotationGraph . This is a graph whose nodes
-and arcs are named annotations , each annotation containing any object through the use of the library ` boost ` [^ 2 ] ` ` boost :: Any .
-
-The AnnotationGraph is a generic tool . Under LIMA, we decided to insert a node for each node graphs and AnalysisGraph PosGraph . Each of these nodes are annotated to the graph and the node to which it corresponds. In the figure ? , It is seen that the node 24 is the node of PosGraph 7 .
+The AnnotationGraph is a generic tool. In LIMA, we decided to insert a node for each node of the AnalysisGraph and the PosGraph. Each of these nodes are annotated to the graph and the node to which it corresponds. In the figure ? , It is seen that the node 24 is the node of PosGraph 7 .
 
 The top figure shows an excerpt from the AnalysisGraph before named entity recognition , bottom right the same graph after and left to extract graph corresponding annotation. This can be
 see that nodes 2 , 3 and 4 were replaced by AnalysisGraph node 9 . This information is found in the annotation named SpecificEntity graph annotation in its vertex attribute. of
