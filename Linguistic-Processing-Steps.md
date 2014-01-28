@@ -57,14 +57,14 @@ In French the tokenizer splits on spaces and dots, dealing intelligently dots in
 
 ![](resources/test1.tok.png)
 
-SimpleWord : consultation du dictionnaire de langue
----------------------------------------------------
+SimpleWord: consulting the dictionary language 
+-------------------------------------------------- - 
 
-Ressources utilisées :   Dictionnaire de langue, table de caractères.
+Resources used: Language dictionary, character table. 
 
-Description: Il s'agit, pour chaque token, d'interroger le dictionnaire de langue afin d'y récupérer la liste des catégories grammaticales possibles à affecter au token. Dans le cas où le token n'existe pas, on interroge le dictionnaire avec sa forme désaccentuée. Le dictionnaire possède un lien vers les entrées réaccentuées, ce qui permet de retrouver le mot d'origine.
+Description: For each token, the language dictionary is interrogated in order to retrieve the list of possible grammatical categories and other morphological traits it is possible to assign to this token. If the token does not exist, the dictionary is queried with its unaccented and uncapitalized form. The dictionary has links to reaccentuated forms, which allows to find some orthographic corrections of the word. This is useful for example for fully capitalized words.
 
-    > ex : "fois" donne les informations[^1] :
+    > ex : "fois" gives the informations[^1] :
     >
     >     DictionaryEntry : form="fois"  final="false"
     >     - has linguistic infos :
@@ -93,11 +93,11 @@ Description: Il s'agit, pour chaque token, d'interroger le dictionnaire de langu
     >     endLingInfos
     >     endAccentedForm
 
-Le dictionnaire peut également contenir des entrées concaténées, comme "It's =\> It + is" en anglais. Dans ce cas, le token est remplacé par 2 tokens, un pour chaque composant de l'entrée concaténée.
+The dictionary may also contain concatenated entries , such as "It's =\> It + is" in English. In this case , the token is replaced by two tokens , one for each component of the concatenated input.
 
-La figure ? montre un extrait du graphe après accès au dictionnaire. Pour chaque noeud, on voit son numéro, sa forme de surface (tel qu'il apparaît dans le texte), son lemme (forme du dictionnaire), la liste de ses catégories possibles (ici les microcatégories, c'est à dire des catégories plus fines nom ou verbe et qui donnent des informations sur la position du token dans le texte, comme pré ou post-verbal, par exemple) et les valeurs numériques des propriétés linguistiques du token. Ces valeurs numériques sont une représentation codée sur un entier (donc compacte et rapide à manipuler) de l'ensemble des informations morphologiques du token (macro et micro-catégorie, temps, genre, nombre, etc.). Une API spéciale permet de manipuler ces codes, accéder aux valeurs internes, etc.
+Figure below shows a sample graph after access to the dictionary. For each node, you can see its number, its surface form (as it appears in the text ), its lemma (dictionary form) , the list of possible categories and the numerical values ​​of the token linguistic properties. These numerical values ​​are an integer coded representation  (compact and easy to handle) of all the morphological information of the token (category , time, gender, number, etc.) . A dedicated API allow to manipulate these codes to access the internal values ​​, the symbolic values, etc.
 
-Tous les tokens qui n'ont pas été trouvés dans le dictionnaire, ni sous leur forme de surface ni dans leur forme désaccentuée restent inchangés, c'est à dire sans informations linguistiques.
+All tokens that were not found in the dictionary, neither in their surface form of their unaccentuated one remain unchanged, ie without linguistic information.
 
 ![](resources/test1.sw.png)
 
