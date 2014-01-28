@@ -184,17 +184,9 @@ Also note that we can extend the concept beyond pure " named " entities. On can 
 
 The description of named entities is the occasion to introduce a data structure used in various parts of the analysis, the annotation graph or AnnotationGraph . This is a graph whose vertices and edges can carry annotations, each annotation containing any C++ object thanks to the use of the `boost` [^2] library `boost::any`.
 
-L'AnnotationGraph est un outil générique. Dans le cadre de LIMA, nous avons décidé d'insérer un noeud pour chaque noeud des graphes AnalysisGraph et PosGraph. Chacun de ces noeuds portent une annotation indiquant le graphe et le noeud auquel il correspond. Dans la figure ?, on voit que le noeud 24 correspond au noeud 7 du PosGraph.
+The AnnotationGraph is a generic tool. In LIMA, we decided to insert a node for each node of the AnalysisGraph and the PosGraph. Each of these nodes is annotated to identify the graph and the node to which it corresponds. In the figure, one can see that 24 node corresponds to node 7 of the PosGraph.
 
-La figure montre en haut un extrait de l'AnalysisGraph avant reconnaissance des entités nommées, en bas à droite le même graphe après et à gauche l'extrait de graphe d'annotation correspondant. On peut y
-voir que les noeuds 2, 3 et 4 de l'AnalysisGraph ont été remplacés par le noeud 9. Cette information se retrouve dans l'annotation nommée SpecificEntity du graphe d'annotation, dans son attribut vertices. De
-même, les noeuds du graphe d'annotation correspondant aux noeuds 2, 3 et 4 du graphe d'analyse (ici 2, 3 et 4 aussi) sont reliés par un arc annoté "belongstose" au noeud correspondant à celui de l'entité nommée.
-
-The AnnotationGraph is a generic tool. In LIMA, we decided to insert a node for each node of the AnalysisGraph and the PosGraph. Each of these nodes are annotated to the graph and the node to which it corresponds. In the figure ? , It is seen that the node 24 is the node of PosGraph 7 .
-
-The top figure shows an excerpt from the AnalysisGraph before named entity recognition , bottom right the same graph after and left to extract graph corresponding annotation. This can be
-see that nodes 2 , 3 and 4 were replaced by AnalysisGraph node 9 . This information is found in the annotation named SpecificEntity graph annotation in its vertex attribute. of
-Similarly, nodes of the graph corresponding to the annotation nodes 2 , 3 and 4 of the graph analysis ( here 2 , 3 and 4 as well) are connected by an arc annotated " belongstose " node corresponding to that of the entity named .
+The top figure shows an excerpt from the AnalysisGraph before named entity recognition. The bottom right shows the same graph after and the left one the corresponding extract in the annotation graph. Nodes 2, 3 and 4 have been replaced by AnalysisGraph node 9. This information is found in the annotation named SpecificEntity in the annotation graph, in its attribute named vertices. Similarly, nodes of the annotation graph corresponding to the AnalysisGraph nodes 2, 3 and (here 2, 3 and 4 as well) are connected by an arc annotated " belongstose " to the node corresponding to that of the named entity.
 
 
 Désambiguisation (PoS Tagging)
