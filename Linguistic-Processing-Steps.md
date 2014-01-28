@@ -101,18 +101,19 @@ All tokens that were not found in the dictionary, neither in their surface form 
 
 ![](resources/test1.sw.png)
 
-HyphenWord : découpage des mots à tirets
+
+HyphenWord : cutting words with dashes
 ----------------------------------------
 
-Ressources utilisées:   Dictionnaire de langue, table des caractères
+Resources used : Language dictionary, character table
 
-Description de la tâche: Il s'agit, pour tous les mots à tirets (i.e. comportant un '-') sans informations linguistiques, de les découper et chercher chaque partie dans le dictionnaire. Attention, il est possible qu'un mot à tiret existe dans le dictionnaire, par exemple "plate-forme". Dans ce cas il est traité à l'étape précédente. Ici ne sont traité que les mots qui n'ont pas déjà d'informations linguistiques.
+Task Description : All words with a dash (ie with a '-') without any language information are splitted and each part is looked for in the dictionary. Attention, it is possible that a word with a dash exists in the dictionary, eg " plate-forme" (French). In this case it is handled in the previous step. Are handled here, onel words that do not have any linguistic information.
 
-    > ex: "israelo-palestinien" n'existe pas dans le dictionnaire. Donc
-    > il sera découpé en "israelo" et "palestinien" qui existent dans le
-    > dictionnaire.
+    > Eg " Israeli-Palestinian " does not exist in the dictionary. therefore
+    > It will be split into " Israeli " and " Palestinian " that exist in the
+    > dictionary .
 
-Le traitement vérifie également si le premier mot n'est pas un préfixe connu. Les préfixes sont suivis d'un '-' dans le dictionnaires. Par exemple, il existe une entrée "franco-" dans le dictionnaire qui attribut des catégories différentes de "franco" (sans '-' le mot pourrait être une réaccentuation vers un nom propre alors que dans un mot à tiret c'est impossible, il est donc important d'en tenir compte).
+The treatment also checks if the first word is not a known prefix. The prefixes are followed by a '-' in the dictionaries. For example , there is a "Franco-" entry in the French dictionary that attributes categories  different than those for "franco" (without '-' the word might be a reaccentuation to a proper noun while in a dash word it is impossible).
 
 ![](resources/test2.hyphen.png)
 
