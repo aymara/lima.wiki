@@ -117,48 +117,47 @@ The treatment also checks if the first word is not a known prefix. The prefixes 
 
 ![](resources/test2.hyphen.png)
 
-Reconnaissance d'expression idiomatiques
-----------------------------------------
+Recognition of idiomatic expressions
+------------------------------------
 
-Ressources utilisées:   Règles d'expressions idiomatiques
+Resources used: Idioms recognition rules
 
-Description de la tâche:   Cette tâche consiste à détecter plusieurs tokens qui constituent une expression idiomatique et à les rassembler dans un seul token.
+Task Description : Detect multiple tokens that constitute an idiomatic expression and assemble them into a single token.
 
-    > ex: Il a démarré sur les chapeaux de roues.
-    >
-    > "sur les chapeaux de roues" est une expression idiomatiques, les 5
-    > tokens seront donc remplacé par 1 seul qui recevra la catégorie
-    > adverbe.
+    > Ex: Il a démarré sur les chapeaux de roues.
+    >
+    > "sur les chapeaux de roues" is an idiomatic expression, 5
+    > tokens will therefore be replaced by only one with the category
+    > Adverb.
 
-L'exemple de la figure ci-dessus montre que les noeuds d'origine sont conservés. Nous verrons plus loin que le lien entre le nouveau noeud et ceux-ci est stocké dans un autre graphe, appelé graphe d'annotation.
+The example below shows that the original nodes are preserved. We will see later that the link between the new node and those is stored in another graph, called annotation graph.
 
-Une expression idiomatique peut être reconnues sur des formes de surface contigues, comme l'exemple précédent, mais également sur des lemmes, et pour des expressions non contigues. C'est le cas de beaucoup d'expressions et aussi des verbes pronominaux.
+An idiom may be recognized on contiguous forms as in the previous example, but also on lemmas and for not contiguous expressions. This is the case of many expressions and also of reflexive verbs in French.
 
     > ex: Il s'est trompé.
     >
-    > ici le verbe pronominal "se tromper" est une expression
-    > idiomatique
+    > Here the reflexive verb " se tromper " is an
+    > idiomatic expression
 
-Une expression idiomatique peut être absolue ou non. Une expression absolue, quand elle sera reconnue, sera remplacée par un token, alors que si elle n'est pas absolue, on ajoutera une alternative dans le graphe sans supprimer les noeuds de départ. Certaines expressions idiomatiques ne sont pas absolues
+An idiomatic expression can be absolute or not. An absolute expression, when it is recognized , will be replaced by a token , whereas if it is not absolute , an alternative is added in the graph without deleting original nodes. 
 
-    > ex : Nous nous trompons, nous trompons nos maris, il n'y a pas de
+    > Ex : Nous nous trompons, nous trompons nos maris, il n'y a pas de
     > raison.
     >
-    > "nous trompons" est une expression idiomatique qui reconnait un
-    > verbe pronominal. Cette expression n'est pas absolue. Dans le
-    > début de l'exemple il s'agit bien du verbe pronominal, dans le
-    > deuxième cas non.
+    > " nous trompons " is an idiomatic expression that recognizes a
+    > reflexive verb . This expression is not absolute. In the first part of 
+    > the example it is indeed the reflexive verb while it is not in the second one.
 
 ![](resources/test3.ie.png)
 
-Traitement des mots inconnus
-----------------------------
+Handling of unknown words 
+-------------------------
 
-Ressources utilisées:   Liste des catégories par défaut (default-fre.txt)
+Resources Used: List of default categories (default-fre.txt) 
 
-Description de la tâche: Ce traitement consiste à assigner à chaque token restant sans aucune information linguistique des catégories par défaut en fonction de son statut de tokenization. C'est à ce niveau que sont traités les nombres en chiffres arabes et romain, mais également les acronymes et tous les mots qui ne sont pas dans le dictionnaire. Ainsi les mots commençant par une majuscule seront étiquetés nom propre, ainsi que les acronymes. Les nombres pourront recevoir les catégories déterminant numéral cardinal, pronom numéral  cardinal, etc.
+Task Description: This treatment involves assigning to each token remaining without any linguistic information default categories depending on its tokenization status. It is at this level that numbers in Arabic and Roman numerals are handled, but also acronyms and words that are not in the dictionary. Words beginning with a capital letter will be labeled  as proper names. The numbers may receive categories like numeral cardinal determiner, numeral cardinal pronoun, etc. 
 
-L'association entre les statuts de tokenisation et les catégories est effectuée au niveau des sources du dictionnaire d'analyse.
+The association between tokenization statuses and categories is done at the analysis dictionary source level.
 
 Reconnaissance d'entités nommées
 --------------------------------
