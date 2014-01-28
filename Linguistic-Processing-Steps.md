@@ -159,12 +159,12 @@ Task Description: This treatment involves assigning to each token remaining with
 
 The association between tokenization statuses and categories is done at the analysis dictionary source level.
 
-Reconnaissance d'entités nommées
---------------------------------
+Named entity recognition
+------------------------
 
-Ressources utilisées:   Règles d'entitées nommées.
+Resources used : Named entities rules.
 
-Description de la tâche:   La reconnaissance des entitées nommées consiste à identifier les dates, lieu, heures, expressions numériques, produits, évènements, organisations, présentes sur un ou plusieurs tokens, et à les remplacer par un seul token. Contrairement au traitement des expressions idiomatiques, le traitement des entitées nommées conserve les anciens tokens. Cette reconnaissance se base sur un ensemble de listes et de règles. On utilise des listes de lieu, de prénoms, l'organisation, etc. Les règles permettent d'utiliser cetains déclencheurs (comme "Monsieur ...", ou "la société ...". La syntaxe complète de ces règles est décrite dans le document [Spécifications du format des règles pour la construction d'automates de reconnaissance d'expressions](specif_regles.html). Il faut noter que le même moteur de règles est utilisé aussi bien pour la reconnaissance des expressions idiomatiques, l'analyse syntaxique en dépendances ou encore le peuplement d'ontologies.
+Task Description : Recognition of named entities consists in identifying dates, locations, times, numeric expressions, products, events and organizations present on one or more tokens, and in replacing them by a single token. Unlike the treatment of idioms, treatment of named entities never retains the old tokens. This recognition is based on a set of lists and rules. One use lists of places, surnames, organizations, etc. The rules allow use triggers (like "Mr ... " or "the company ..." . The full syntax of these rules is described in separate document. note that the same rules engine is used also for the recognition of idiomatic expressions and syntactic dependency parsing.
 
 Dans le cas de l'analyse du Français, le traitement des entitées nommées se trouve avant la désambiguisation, ce qui n'est pas le cas dans toutes les autres langues.
 
@@ -191,13 +191,6 @@ La figure montre en haut un extrait de l'AnalysisGraph avant reconnaissance des 
 voir que les noeuds 2, 3 et 4 de l'AnalysisGraph ont été remplacés par le noeud 9. Cette information se retrouve dans l'annotation nommée SpecificEntity du graphe d'annotation, dans son attribut vertices. De
 même, les noeuds du graphe d'annotation correspondant aux noeuds 2, 3 et 4 du graphe d'analyse (ici 2, 3 et 4 aussi) sont reliés par un arc annoté "belongstose" au noeud correspondant à celui de l'entité nommée.
 
-
-Named entity recognition
---------------------------------
-
-Resources used : Rules of entitées named .
-
-Task Description : Recognition of Entities appointed is to identify the dates, location , times, numeric expressions , products, events, organizations, present on one or more tokens , and replacing them by a single token . Unlike the treatment of idioms , treatment of Entities named retains the old tokens. This recognition is based on a set of lists and rules. Lists of place names used in the organization , etc. . The rules allow the use cetains triggers (like " Sir ... " or "the company ..." . The full syntax of these rules is described in [ Format Specifications rules for the construction of automata recognition of expressions] ( specif_regles.html .) note that the same rules engine is used both for the recognition of idiomatic expressions, parsing addictions or the ontology population .
 
 In the case of the analysis of the French , the treatment of Entities is named before the disambiguation, which is not the case in all other languages ​​.
 
