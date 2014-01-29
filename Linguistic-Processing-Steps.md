@@ -71,12 +71,12 @@ Description: For each token, the language dictionary is interrogated in order to
     >     DictionaryEntry : form="fois"  final="false"
     >     - has linguistic infos :
     >     foundLingInfos : l="fois" n="fois"
-    >     foundProperties : GENDER=L_FEM, MACRO=L_NC, MICRO=L_NC_GEN, NUMBER=L_SING,
-    >     foundProperties : GENDER=L_FEM, MACRO=L_NC, MICRO=L_NC_GEN, NUMBER=L_PLUR,
-    >     foundProperties : GENDER=L_FEM, MACRO=L_NC, MICRO=L_NC_ATT_COD, NUMBER=L_SING,
-    >     foundProperties : GENDER=L_FEM, MACRO=L_NC, MICRO=L_NC_ATT_COD, NUMBER=L_PLUR,
-    >     foundProperties : GENDER=L_FEM, MACRO=L_NC, MICRO=L_NC_U_MESURE, NUMBER=L_SING,
-    >     foundProperties : GENDER=L_FEM, MACRO=L_NC, MICRO=L_NC_U_MESURE, NUMBER=L_PLUR,
+    >     foundProperties : GENDER=FEM, MACRO=NC, MICRO=NC_GEN, NUMBER=SING,
+    >     foundProperties : GENDER=FEM, MACRO=NC, MICRO=NC_GEN, NUMBER=PLUR,
+    >     foundProperties : GENDER=FEM, MACRO=NC, MICRO=NC_ATT_COD, NUMBER=SING,
+    >     foundProperties : GENDER=FEM, MACRO=NC, MICRO=NC_ATT_COD, NUMBER=PLUR,
+    >     foundProperties : GENDER=FEM, MACRO=NC, MICRO=NC_U_MESURE, NUMBER=SING,
+    >     foundProperties : GENDER=FEM, MACRO=NC, MICRO=NC_U_MESURE, NUMBER=PLUR,
     >     endLingInfos
     >     - has no concatenated infos
     >     - has no accented forms
@@ -90,8 +90,8 @@ Description: For each token, the language dictionary is interrogated in order to
     >     - has accented forms :
     >     foundAccentedForm : form="légèreté"
     >     foundLingInfos : l="légèreté" n="légèreté"
-    >     foundProperties : GENDER=L_FEM, MACRO=L_NC, MICRO=L_NC_GEN, NUMBER=L_SING,
-    >     foundProperties : GENDER=L_FEM, MACRO=L_NC, MICRO=L_NC_ATT_COD, NUMBER=L_SING,
+    >     foundProperties : GENDER=FEM, MACRO=NC, MICRO=NC_GEN, NUMBER=SING,
+    >     foundProperties : GENDER=FEM, MACRO=NC, MICRO=NC_ATT_COD, NUMBER=SING,
     >     endLingInfos
     >     endAccentedForm
 
@@ -298,29 +298,29 @@ The language dictionary contains for each word of the language, all linguistic i
         Interrogation du dictionnaire pour le mot : "cours" :
 
         foundLingInfos : l="cour" n="cour"
-        foundProperties : GENDER=L_FEM, MACRO=L_NC, MICRO=L_NC_GEN, NUMBER=L_PLUR,
-        foundProperties : GENDER=L_FEM, MACRO=L_NC, MICRO=L_NC_ATT_COD, NUMBER=L_PLUR,
-        foundProperties : GENDER=L_FEM, MACRO=L_NC, MICRO=L_NC_ANNONCEUR_SOCIETE, NUMBER=L_PLUR,
-        foundProperties : GENDER=L_FEM, MACRO=L_NC, MICRO=L_NC_ANNONCEUR_NOM, NUMBER=L_PLUR,
+        foundProperties : GENDER=FEM, MACRO=NC, MICRO=NC_GEN, NUMBER=PLUR,
+        foundProperties : GENDER=FEM, MACRO=NC, MICRO=NC_ATT_COD, NUMBER=PLUR,
+        foundProperties : GENDER=FEM, MACRO=NC, MICRO=NC_ANNONCEUR_SOCIETE, NUMBER=PLUR,
+        foundProperties : GENDER=FEM, MACRO=NC, MICRO=NC_ANNONCEUR_NOM, NUMBER=PLUR,
         endLingInfos
         foundLingInfos : l="courir" n="courir"
-        foundProperties : MACRO=L_V, MICRO=L_VERBE_PRINCIPAL_INDICATIF, NUMBER=L_SING, PERSON=L_1, SYNTAX=L_TRANS, TIME=L_PRES,
-        foundProperties : MACRO=L_V, MICRO=L_VERBE_PRINCIPAL_INDICATIF, NUMBER=L_SING, PERSON=L_2, SYNTAX=L_TRANS, TIME=L_PRES,
-        foundProperties : MACRO=L_V, MICRO=L_VERBE_PRINCIPAL_INDICATIF, NUMBER=L_SING, PERSON=L_1, SYNTAX=L_INTRANS, TIME=L_PRES,
-        foundProperties : MACRO=L_V, MICRO=L_VERBE_PRINCIPAL_INDICATIF, NUMBER=L_SING, PERSON=L_2, SYNTAX=L_INTRANS, TIME=L_PRES,
-        foundProperties : MACRO=L_V, MICRO=L_VERBE_PRINCIPAL_IMPERATIF, NUMBER=L_SING, PERSON=L_2, SYNTAX=L_TRANS, TIME=L_PRES,
-        foundProperties : MACRO=L_V, MICRO=L_VERBE_PRINCIPAL_IMPERATIF, NUMBER=L_SING, PERSON=L_2, SYNTAX=L_INTRANS, TIME=L_PRES,
+        foundProperties : MACRO=V, MICRO=V, NUMBER=SING, PERSON=1, SYNTAX=TRANS, TIME=PRES,
+        foundProperties : MACRO=V, MICRO=V, NUMBER=SING, PERSON=2, SYNTAX=TRANS, TIME=PRES,
+        foundProperties : MACRO=V, MICRO=V, NUMBER=SING, PERSON=1, SYNTAX=INTRANS, TIME=PRES,
+        foundProperties : MACRO=V, MICRO=V, NUMBER=SING, PERSON=2, SYNTAX=INTRANS, TIME=PRES,
+        foundProperties : MACRO=V, MICRO=VIMP, NUMBER=SING, PERSON=2, SYNTAX=TRANS, TIME=PRES,
+        foundProperties : MACRO=V, MICRO=VIMP, NUMBER=SING, PERSON=2, SYNTAX=INTRANS, TIME=PRES,
         endLingInfos
         foundLingInfos : l="cours" n="cours"
-        foundProperties : GENDER=L_MASC, MACRO=L_NC, MICRO=L_NC_GEN, NUMBER=L_SING,
-        foundProperties : GENDER=L_MASC, MACRO=L_NC, MICRO=L_NC_GEN, NUMBER=L_PLUR,
-        foundProperties : GENDER=L_MASC, MACRO=L_NC, MICRO=L_NC_ATT_COD, NUMBER=L_SING,
-        foundProperties : GENDER=L_MASC, MACRO=L_NC, MICRO=L_NC_ATT_COD, NUMBER=L_PLUR,
-        foundProperties : GENDER=L_FEM, MACRO=L_NC, MICRO=L_NC_ANNONCEUR_LIEU, NUMBER=L_SING,
-        foundProperties : GENDER=L_FEM, MACRO=L_NC, MICRO=L_NC_ANNONCEUR_SOCIETE, NUMBER=L_SING,
-        foundProperties : GENDER=L_FEM, MACRO=L_NC, MICRO=L_NC_ANNONCEUR_SOCIETE, NUMBER=L_PLUR,
-        foundProperties : GENDER=L_FEM, MACRO=L_NC, MICRO=L_NC_ANNONCEUR_NOM, NUMBER=L_SING,
-        foundProperties : GENDER=L_FEM, MACRO=L_NC, MICRO=L_NC_ANNONCEUR_NOM, NUMBER=L_PLUR,
+        foundProperties : GENDER=MASC, MACRO=NC, MICRO=NC_GEN, NUMBER=SING,
+        foundProperties : GENDER=MASC, MACRO=NC, MICRO=NC_GEN, NUMBER=PLUR,
+        foundProperties : GENDER=MASC, MACRO=NC, MICRO=NC_ATT_COD, NUMBER=SING,
+        foundProperties : GENDER=MASC, MACRO=NC, MICRO=NC_ATT_COD, NUMBER=PLUR,
+        foundProperties : GENDER=FEM, MACRO=NC, MICRO=NC_ANNONCEUR_LIEU, NUMBER=SING,
+        foundProperties : GENDER=FEM, MACRO=NC, MICRO=NC_ANNONCEUR_SOCIETE, NUMBER=SING,
+        foundProperties : GENDER=FEM, MACRO=NC, MICRO=NC_ANNONCEUR_SOCIETE, NUMBER=PLUR,
+        foundProperties : GENDER=FEM, MACRO=NC, MICRO=NC_ANNONCEUR_NOM, NUMBER=SING,
+        foundProperties : GENDER=FEM, MACRO=NC, MICRO=NC_ANNONCEUR_NOM, NUMBER=PLUR,
         endLingInfos
 
 -   forme concaténée, dans ce cas chaque composant est décrit
@@ -328,15 +328,15 @@ The language dictionary contains for each word of the language, all linguistic i
         foundConcatenated
         foundComponent : form="it" pos="0" len="2"
         foundLingInfos : l="it" n="it"
-        foundProperties : MACRO=L_PRON, MICRO=L_PRONOM_PERSONNEL_IT,
+        foundProperties : MACRO=PRON, MICRO=PRONOM_PERSONNEIT,
         endLingInfos
         endComponent
         foundComponent : form="'s" pos="2" len="2"
         foundLingInfos : l="be" n="be"
-        foundProperties : MACRO=L_V, MICRO=L_IS,
+        foundProperties : MACRO=V, MICRO=IS,
         endLingInfos
         foundLingInfos : l="have" n="have"
-        foundProperties : MACRO=L_V, MICRO=L_HAS,
+        foundProperties : MACRO=V, MICRO=HAS,
         endLingInfos
         endComponent
         endConcatenated
@@ -345,36 +345,31 @@ The language dictionary contains for each word of the language, all linguistic i
 
         foundAccentedForm : form="évite"
         foundLingInfos : l="éviter" n="éviter"
-        foundProperties : MACRO=L_V, MICRO=L_VERBE_PRINCIPAL_INDICATIF, NUMBER=L_SING, PERSON=L_1, SYNTAX=L_TRANS, TIME=L_PRES,
-        foundProperties : MACRO=L_V, MICRO=L_VERBE_PRINCIPAL_INDICATIF, NUMBER=L_SING, PERSON=L_3, SYNTAX=L_TRANS, TIME=L_PRES,
-        foundProperties : MACRO=L_V, MICRO=L_VERBE_PRINCIPAL_INDICATIF, NUMBER=L_SING, PERSON=L_1, SYNTAX=L_INTRANS, TIME=L_PRES,
-        foundProperties : MACRO=L_V, MICRO=L_VERBE_PRINCIPAL_INDICATIF, NUMBER=L_SING, PERSON=L_3, SYNTAX=L_INTRANS, TIME=L_PRES,
-        foundProperties : MACRO=L_V, MICRO=L_VERBE_PRINCIPAL_INDICATIF, NUMBER=L_SING, PERSON=L_1, SYNTAX=L_PRONOMINAL, TIME=L_PRES,
-        foundProperties : MACRO=L_V, MICRO=L_VERBE_PRINCIPAL_INDICATIF, NUMBER=L_SING, PERSON=L_3, SYNTAX=L_PRONOMINAL, TIME=L_PRES,
-        foundProperties : MACRO=L_V, MICRO=L_VERBE_PRINCIPAL_SUBJONCTIF, NUMBER=L_SING, PERSON=L_1, SYNTAX=L_TRANS, TIME=L_PRES,
-        foundProperties : MACRO=L_V, MICRO=L_VERBE_PRINCIPAL_SUBJONCTIF, NUMBER=L_SING, PERSON=L_3, SYNTAX=L_TRANS, TIME=L_PRES,
-        foundProperties : MACRO=L_V, MICRO=L_VERBE_PRINCIPAL_SUBJONCTIF, NUMBER=L_SING, PERSON=L_1, SYNTAX=L_INTRANS, TIME=L_PRES,
-        foundProperties : MACRO=L_V, MICRO=L_VERBE_PRINCIPAL_SUBJONCTIF, NUMBER=L_SING, PERSON=L_3, SYNTAX=L_INTRANS, TIME=L_PRES,
-        foundProperties : MACRO=L_V, MICRO=L_VERBE_PRINCIPAL_SUBJONCTIF, NUMBER=L_SING, PERSON=L_1, SYNTAX=L_PRONOMINAL, TIME=L_PRES,
-        foundProperties : MACRO=L_V, MICRO=L_VERBE_PRINCIPAL_SUBJONCTIF, NUMBER=L_SING, PERSON=L_3, SYNTAX=L_PRONOMINAL, TIME=L_PRES,
-        foundProperties : MACRO=L_V, MICRO=L_VERBE_PRINCIPAL_IMPERATIF, NUMBER=L_SING, PERSON=L_2, SYNTAX=L_TRANS, TIME=L_PRES,
-        foundProperties : MACRO=L_V, MICRO=L_VERBE_PRINCIPAL_IMPERATIF, NUMBER=L_SING, PERSON=L_2, SYNTAX=L_INTRANS, TIME=L_PRES,
-        foundProperties : MACRO=L_V, MICRO=L_VERBE_PRINCIPAL_IMPERATIF, NUMBER=L_SING, PERSON=L_2, SYNTAX=L_PRONOMINAL, TIME=L_PRES,
+        foundProperties : MACRO=V, MICRO=V, NUMBER=SING, PERSON=1, SYNTAX=TRANS, TIME=PRES,
+        foundProperties : MACRO=V, MICRO=V, NUMBER=SING, PERSON=3, SYNTAX=TRANS, TIME=PRES,
+        foundProperties : MACRO=V, MICRO=V, NUMBER=SING, PERSON=1, SYNTAX=INTRANS, TIME=PRES,
+        foundProperties : MACRO=V, MICRO=V, NUMBER=SING, PERSON=3, SYNTAX=INTRANS, TIME=PRES,
+        foundProperties : MACRO=V, MICRO=V, NUMBER=SING, PERSON=1, SYNTAX=PRONOMINAL, TIME=PRES,
+        foundProperties : MACRO=V, MICRO=V, NUMBER=SING, PERSON=3, SYNTAX=PRONOMINAL, TIME=PRES,
+        foundProperties : MACRO=V, MICRO=VS, NUMBER=SING, PERSON=1, SYNTAX=TRANS, TIME=PRES,
+        foundProperties : MACRO=V, MICRO=VS, NUMBER=SING, PERSON=3, SYNTAX=TRANS, TIME=PRES,
+        foundProperties : MACRO=V, MICRO=VS, NUMBER=SING, PERSON=1, SYNTAX=INTRANS, TIME=PRES,
+        foundProperties : MACRO=V, MICRO=VS, NUMBER=SING, PERSON=3, SYNTAX=INTRANS, TIME=PRES,
+        foundProperties : MACRO=V, MICRO=VS, NUMBER=SING, PERSON=1, SYNTAX=PRONOMINAL, TIME=PRES,
+        foundProperties : MACRO=V, MICRO=VS, NUMBER=SING, PERSON=3, SYNTAX=PRONOMINAL, TIME=PRES,
+        foundProperties : MACRO=V, MICRO=VIMP, NUMBER=SING, PERSON=2, SYNTAX=TRANS, TIME=PRES,
+        foundProperties : MACRO=V, MICRO=VIMP, NUMBER=SING, PERSON=2, SYNTAX=INTRANS, TIME=PRES,
+        foundProperties : MACRO=V, MICRO=VIMP, NUMBER=SING, PERSON=2, SYNTAX=PRONOMINAL, TIME=PRES,
         endLingInfos
         endAccentedForm
         foundAccentedForm : form="évité"
         foundLingInfos : l="éviter" n="éviter"
-        foundProperties : GENDER=L_MASC, MACRO=L_V, MICRO=L_VERBE_PRINCIPAL_PARTICIPE_PASSE, NUMBER=L_SING, SYNTAX=L_TRANS, TIME=L_PASS,
-        foundProperties : GENDER=L_MASC, MACRO=L_V, MICRO=L_VERBE_PRINCIPAL_PARTICIPE_PASSE, NUMBER=L_SING, SYNTAX=L_INTRANS, TIME=L_PASS,
-        foundProperties : GENDER=L_MASC, MACRO=L_V, MICRO=L_VERBE_PRINCIPAL_PARTICIPE_PASSE, NUMBER=L_SING, SYNTAX=L_PRONOMINAL, TIME=L_PASS,
-        foundProperties : GENDER=L_MASC, MACRO=L_V, MICRO=L_VERBE_PRINCIPAL_PARTICIPE_ATTRIBUT, NUMBER=L_SING, SYNTAX=L_TRANS, TIME=L_PASS,
-        foundProperties : GENDER=L_MASC, MACRO=L_V, MICRO=L_VERBE_PRINCIPAL_PARTICIPE_ATTRIBUT, NUMBER=L_SING, SYNTAX=L_PRONOMINAL, TIME=L_PASS,
+        foundProperties : GENDER=MASC, MACRO=V, MICRO=VPP, NUMBER=SING, SYNTAX=TRANS, TIME=PASS,
+        foundProperties : GENDER=MASC, MACRO=V, MICRO=VPP, NUMBER=SING, SYNTAX=INTRANS, TIME=PASS,
+        foundProperties : GENDER=MASC, MACRO=V, MICRO=VPP, NUMBER=SING, SYNTAX=PRONOMINAL, TIME=PASS,
         endLingInfos
         foundLingInfos : l="évité" n="évité"
-        foundProperties : GENDER=L_MASC, MACRO=L_ADJ, MICRO=L_ADJ_QUALIFICATIF_EPITHETE_POSTN, NUMBER=L_SING,
-        foundProperties : GENDER=L_MASC, MACRO=L_ADJ, MICRO=L_ADJ_QUALIFICATIF_EPITHETE_DETACHEE, NUMBER=L_SING,
-        foundProperties : GENDER=L_MASC, MACRO=L_ADJ, MICRO=L_ADJ_QUALIFICATIF_ATT_DU_S, NUMBER=L_SING,
-        foundProperties : GENDER=L_MASC, MACRO=L_ADJ, MICRO=L_ADJ_QUALIFICATIF_ATT_DU_COD, NUMBER=L_SING,
+        foundProperties : GENDER=MASC, MACRO=ADJ, MICRO=ADJ, NUMBER=SING,
         endLingInfos
         endAccentedForm
 
