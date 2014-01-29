@@ -64,7 +64,7 @@ Resources used: Language dictionary, character table.
 
 Description: For each token, the language dictionary is interrogated in order to retrieve the list of possible grammatical categories and other morphological traits it is possible to assign to this token. If the token does not exist, the dictionary is queried with its unaccented and uncapitalized form. The dictionary has links to reaccentuated forms, which allows to find some orthographic corrections of the word. This is useful for example for fully capitalized words.
 
-[Note](#note1)
+[Note [1]](#note1)
 
     > ex : "fois" gives the informations :
     >
@@ -182,7 +182,7 @@ In the case of the analysis of French, the treatment of entities is placed befor
 
 Also note that we can extend the concept beyond pure " named " entities. On can be identify  in the same way entities specific to a domain. We call them  Specific Entities. For example, in aeronautics, there will be types of entities like " airline ", " aircraft manufacturer ", " aircraft model " , etc.
 
-The description of named entities is the occasion to introduce a data structure used in various parts of the analysis, the annotation graph or AnnotationGraph . This is a graph whose vertices and edges can carry annotations, each annotation containing any C++ object thanks to the use of the `boost` [^2] library `boost::any`.
+The description of named entities is the occasion to introduce a data structure used in various parts of the analysis, the annotation graph or AnnotationGraph . This is a graph whose vertices and edges can carry annotations, each annotation containing any C++ object thanks to the use of the `boost` [[2](#note2)] library `boost::any`.
 
 The AnnotationGraph is a generic tool. In LIMA, we decided to insert a node for each node of the AnalysisGraph and the PosGraph. Each of these nodes is annotated to identify the graph and the node to which it corresponds. In the figure, one can see that 24 node corresponds to node 7 of the PosGraph.
 
@@ -463,6 +463,6 @@ compile-rules --language=\<lang\> --output=\<binary output file\> \<rules input 
 
 <a name="note1">[1]</a>: Tous les exemples d'accès au dictionnaire de langue sont réalisés à l'aide du programme `composedDict`, par exemple avec la commande "`composedDict --language=fre --dicoId=mainDictionary --key=fois`"
 
-[^2]: boost est une collection de bibliothèques C++ développées dans l'optique d'être intégrées à une future version de la bibliothèque standards du C++. Les outils qu'elle contient comportent entre autres une bibliothèque de reconnaissance d'expressions régulières, une bibliothèque de gestion des dates et heures ou encore une bibliothèque de gestion de graphes. C'est d'ailleurs cette Boost Graph Library (BGL) qui est utilisée dans LIMA pour stocker tous les graphes manipulés.
+<a name="note2">[2]</a>: boost est une collection de bibliothèques C++ développées dans l'optique d'être intégrées à une future version de la bibliothèque standards du C++. Les outils qu'elle contient comportent entre autres une bibliothèque de reconnaissance d'expressions régulières, une bibliothèque de gestion des dates et heures ou encore une bibliothèque de gestion de graphes. C'est d'ailleurs cette Boost Graph Library (BGL) qui est utilisée dans LIMA pour stocker tous les graphes manipulés.
 
-[^3]: Un mot plein est un mot qui porte une information sémantique en lui-même. On classe en général comme mots pleins le noms, les verbes et les adjectifs. Par contraste, les mots vides sont ceux qui ne réfèrent pas directement un concept, comme les articles ou les prépositions, par exemple.
+<a name="note3">[3]</a>: Un mot plein est un mot qui porte une information sémantique en lui-même. On classe en général comme mots pleins le noms, les verbes et les adjectifs. Par contraste, les mots vides sont ceux qui ne réfèrent pas directement un concept, comme les articles ou les prépositions, par exemple.
