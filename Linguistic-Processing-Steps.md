@@ -247,14 +247,14 @@ Task Description : The goal is to identify nominal and verbal groups. But these 
 
 Chains are defined by a set of categories able to start them (the category definite article is in this set for nominal chains in French, for example), a set of categories that can finish them (common noun, for example) and a set of possible transitions between categories (the transition definite article -\> common noun is possible in French). The algorithm is quite complex since it must find all possible chain paths in the graph while avoiding chains too short or included into each other.
 
-Analyse des dépendances syntaxiques
------------------------------------
+Syntactic dependency analysis
+-----------------------------
 
-Ressources utilisées: Règles d'analyse syntaxique
+Resources used : Parsing rules 
 
-Description de la tâche: L'analyse des dépendances syntaxiques s'appuie sur des règles qui permettent la reconnaissance des dépendances syntaxiques en fonctions des catégories grammaticales des termes. Ces règles sont encore une fois décrites à l'aide de la syntaxe décrite dans le document [Spécifications du format des règles pour la construction d'automates de reconnaissance d'expressions](specif_regles.html). On y utilise particulièrement le mécanisme d'expression de contraintes, pour vérifier des choses comme la non préexistance d'une relation de dépendance entre les noeuds concernés (pour éviter des bouclages infinis), les accords en nombre et en genre entre éléments, etc.
+Task Description : The dependency analysis is based on syntactic rules that allow the recognition of syntactic dependencies in function of words grammatical categories. These rules are again described using the syntax described in [Specification of  Extraction Modules (Modex)] ( ModexSpecification ) . It specifically uses the constraint description mechanism to check such things as non presence of a dependency relation between the nodes involved (to avoid cycles), the agreements in number and gender, etc.
 
-Les relations de dépendances sont stockées dans une structure de données dédiée (nommée DepGraph dans l'AnalysisData) qui est un graphe Boost contenant un noeud pour chaque noeud du graphe PosGraph et un arc pour chaque relation de dépendance trouvée. Les arcs ont pour unique propriété le nom de la relation de dépendance qu'ils portent.
+The dependency relations are stored in a dedicated data structure (named DepGraph in AnalysisData) which is a Boost graph containing a node for each PosGraph node and an edge for each dependency relation found. The sole property of edges is the name of the dependency they support.
 
 >         @PrepComp:(@NomCommun|@Inc) (@AdverbePositifDansChaineNominale|@AdjPost|@DetNum|@PrepComp|@NomPropre){0-3} 
 >            (@NomPropre)?:((@DetIndef)? @Determinant)? (@AdverbePositifDansChaineNominale|@AdjPren|@Prefixe){0-n} 
@@ -276,43 +276,8 @@ Les règles d'analyse syntaxique ne sont pas toutes dans un seul fichier de règ
 
 ![](resources/test6.sa.png)
 
-Autres traitements linguistiques
-================================
-
-Desagglutination (allemand)
----------------------------
-**Not available in the AGPL version of LIMA.**
-
-Ressources utilisées:   
-* *desagglutination categories* : liste des correspondances de catégories pour la désagglutination
-* *desagglutination delimiters* : liste des délimiteurs possibles entres les agglutinations
-
-Description de la tâche: Ce traitement consiste à chercher si un token est une agglutination de plusieurs tokens, éventuellement séparés par un délimiteur. Les tokens sont cherchés dans le dictionnaire de langue, les délimiteurs possibles sont spécifiés dans une ressource. Les mots agglutinés sont des mots pleins [[3](#note3)]. Concrètement, le mot global prend les catégories possibles du dernier composant agglutiné. Ces catégories sont exploitées par le désambiguiseur, puis un second traitement (DesagglutionExpander) permet de séparer les composant afin d'extraire les parties.
-
-> ex : Vorlesungsbetrieb =\> Vorlesung + (s) + betrieb
->
-> 'Vorlesung' et 'betrieb' sont 2 mots pleins du dictionnaire. 'betrieb'
-> peut être V ou NC, le mot agglutiné prend les catégories possible du
-> dernier composant, donc V ou NC.
-
-HyperwordStemmer (arabe)
-------------------------
-**Not available in the AGPL version of LIMA.**
-
-Ressources utilisées: Dictionnaires de proclitiques, d'enclitiques et de radicaux (dictionnaire de langue).
-
-Description de la tâche: Ce traitement est utilisé pour décomposer les mots formés avec un proclitique, un enclitique et un radical. Les proclitiques et enclitiques sont extraits de dictionnaires spécifiques.
-
-ChineseSegmenter (chinois)
---------------------------
-**Not available in the AGPL version of LIMA.**
-
-Ressources utilisées: Dictionnaire de langue
-
-Description de la tâche: Ce traitement est utilisé pour proposer des découpages des phrases en chinois. Le principe est de découper la phrase au fur et à mesure avec des mots trouvés dans le dictionnaire. On ne retient que les découpages contenant un nombre minimal de mots, avec une tolérance paramétrable (par exemple pour une tolérance de 1 si le chemin minimal contient 5 mots, on retient les chemins de longueur 5 et 6). Les segmentations extraites sont ensuite filtrées par la désambiguïsation. Une variante est utilisée pour le japonais.
-
-Les Ressources
-==============
+Linguistic Resources
+====================
 
 Table de caractères et automate de découpage
 --------------------------------------------
