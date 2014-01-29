@@ -228,11 +228,11 @@ Task Description: This task is to select valid category(ies) available among all
     > The example shows that the task of disambiguation is a global one. 
     > 'retient' can only be a verb, then 'porte' becomes NC and 'beautiful' ADJ.
 
-En cas d'erreur de désambiguïsation, un des premiers réflexes à avoir est de s'assurer que les bigrammes et trigrammes prévus sont bien présents dans la matrice de désambiguisation. Si ce n'est pas le cas, il faut enrichir le corpus d'apprentissage avec de nouvelles phrases contenant ces n-grammes. Cf. plus loin la section ?.
+In case of a disambiguation error, one of the first things to verify is that expected bigrams and trigrams provided are present in the disambiguation matrix. If this is not the case, the training corpus must be enriched with sentences containing the new n-grams.
 
-Du point de vue des structures de données manipulées, cette étape génère un nouveau graphe, du même format que l'AnalysisGraph mais dont chaque noeud a une et une seule microcatégorie. Notons que les noeuds peuvent malgré tout avoir plusieurs codes car cette étape ne désambiguise que la microcatégorie et non les autres attributs comme le genre, le temps ou le nombre. Le nouveau graphe s'appelle le PosGraph.
+Concerning data structures, this step generates a new graph, the same kind as the AnalysisGraph but where each node has one and only one tag. Note that the nodes can still have several codes after this step because it disambiguates the tag only and not other traits such as gender, time or number. The new graph is called PosGraph.
 
-C'est à ce niveau que les nombres qui apparaissent sur les arcs des graphes prennent leur sens : il s'agit des trigrammes et bigrammes de micro-catégories (dans leur forme codée) qui ne sont pas présents dans les matrices. Ainsi, cette information peut permettre de comprendre pourquoi une interprétation est choisie plutôt qu'une autre et de compléter éventuellement le corpus d'apprentissage avec un morceau de texte permettant de compléter les matrices.
+It is at this level that the numbers appearing on graph edges in the figures become meaningful : they are tags bigrams and trigrams (in coded form) that are absent from the matrices. Thus, this information can help to understand why an interpretation is chosen over another and give the possibility to complete the training corpus with a piece of text allowing to complete the matrices.
 
 ![](resources/test4.pos.png)
 
