@@ -258,7 +258,7 @@ The dependency relations are stored in a dedicated data structure (named DepGrap
 
 >         @PrepComp:(@NomCommun|@Inc) (@AdverbePositifDansChaineNominale|@AdjPost|@DetNum|@PrepComp|@NomPropre){0-3} 
 >            (@NomPropre)?:((@DetIndef)? @Determinant)? (@AdverbePositifDansChaineNominale|@AdjPren|@Prefixe){0-n} 
->            ((@Prenom){0-n} (de (la)?)?)? (@NomCommun|@NomPropre|@Inc|$L_ADJ-L_ADJ_QUALIFICATIF_EPITHETE_DETACHEE)
+>            ((@Prenom){0-n} (de (la)?)?)? (@NomCommun|@NomPropre|@Inc|$ADJ-ADJ)
 >           :COMPDUNOM:
 >         +!GovernorOf(left.1,"SUBSUBJUX")
 >         +SecondUngovernedBy(right.4,left.1,"ANY")
@@ -268,11 +268,11 @@ The dependency relations are stored in a dedicated data structure (named DepGrap
 >         =>AddRelationInGraph()
 >         =<ClearStoredRelations()
 
-Le listing ci-dessus montre une règle utilisée pour repérer les compléments du nom, comme dans `chat vraiment bête de la très gentille voisine`. Dans ce cas, cette règle permettra de créer la relation COMPDUNOM de voisine vers chat comme on peut le voir sur la ?.
+The listing above shows a rule used to identify noun complement, as in `chat vraiment bête de la très gentille voisine`. In this case, this rule will create the relationship COMPDUNOM from 'voisine' to 'chat' as can be seen in the figure below.
 
-On remarquera l'utilisation de la contraine `!GovernorOf` qui vérifie que le nom qui sera la cible de la relation n'est pas source d'une relation entre noms juxtaposés (car dans ce cas c'est le nom cible de cette dernière qui doit être cible de la complémetation). On voit aussi l'utilisation de deux fois la contrainte `CreateRelationBetween`. Celle-ci crée la relation indiquée dès que les deux noeuds concernés sont trouvés durant la recherche et la stocke dans une structure temporaire. Si la règle est finalement validée, les relations stockées sont finalement ajoutées au graphe (action de succès `AddRelationInGraph`); sinon, elles sont oubliées (action d'échec `ClearStoredRelations`).
+Note the use of the constraint `!GovernorOf` which verifies that the name that will be the target of the relationship is not the source of a relationship between juxtaposed nouns (because in this case it is the target noun of the latter that has to be the target of the complementation). One can also see the use of twice the constraint `CreateRelationBetween`. It creates the indicated relation when the two involved nodes are found during the search and store it in a temporary structure. If the rule is finally validated, stored relations are finally added to the graph (`AddRelationInGraph` successful action). Otherwise they are discarded (`ClearStoredRelations` failure action).
 
-Les règles d'analyse syntaxique ne sont pas toutes dans un seul fichier de règles. En fait, elles ne sont même pas toutes dans un unique ProcessUnit (élément du pipeline). Les règles sont réparties en plusieurs ProcessUnit et plusieurs actions dans chacun d'eux pour des raisons de clarté ou parce que certaines dépendances doivent obligatoirement être trouvées avant d'autre pour servir de support à l'analyse.
+The parsing rules are not all in a single rules file. In fact , they are not even in a single all ProcessUnit (pipeline element). The rules are divided into several ProcessUnit and several actions in each of them for clarity or because some dependencies are required to be found before another to provide support for the analysis.
 
 ![](resources/test6.sa.png)
 
