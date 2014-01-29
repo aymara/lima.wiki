@@ -236,16 +236,16 @@ It is at this level that the numbers appearing on graph edges in the figures bec
 
 ![](resources/test4.pos.png)
 
-Reconnaissance des chaînes nominales et verbales
-------------------------------------------------
+Recognition of nominal and verbal chains
+----------------------------------------
 
-Ressources utilisées: Matrice de chaînes nominales et verbales.
+Resources used : Nominal and verbal chains matrices.
 
-Description de la tâche: Il s'agit d'identifier les groupes nominaux et groupes verbaux. En fait, les groupes dont il s'agit ici vont au delà de l'acception habituelle puisque les chaînes relient tous les noeuds en relation plus ou moins lointaine avec un nom pour une chaîne nominale ou avec un verbe pour une chaîne verbale. Ces chaînes sont utilisés lors de la construction des mots composés pour éviter de construire des termes contenant des mots issus de chaînes différentes.
+This module is inherited from previous versions of the analyzer. It could probably be removed at the cost of some refactoring.
 
-Les chaînes sont définies par un ensemble de catégories pouvant les débuter (la catégorie article défini est dans cet ensemble pour les chaînes nominales en français, par exemple), un ensemble de catégories pouvant les terminer (nom commun, par exemple) et un ensemble de transitions possible entre catégories (la transition article défini -\> nom commun est possible en français). L'algorithme utilisé est assez complexe puisqu'il doit trouver tous les chemins de chaînes possibles dans le graphe en évitant les chaînes trop courtes ou inclues les unes dans les autres.
+Task Description : The goal is to identify nominal and verbal groups. But these groups are not the usual chunks as chains connect all nodes in more or less distant relation with a name for a nominal chain or a verb for a verbal chain. 
 
-Ce module est hérité des versions précédentes de l'analyseur. Il pourrait probablement être supprimé au prix d'un certain refactoring.
+Chains are defined by a set of categories able to start them (the category definite article is in this set for nominal chains in French, for example), a set of categories that can finish them (common noun, for example) and a set of possible transitions between categories (the transition definite article -\> common noun is possible in French). The algorithm is quite complex since it must find all possible chain paths in the graph while avoiding chains too short or included into each other.
 
 Analyse des dépendances syntaxiques
 -----------------------------------
