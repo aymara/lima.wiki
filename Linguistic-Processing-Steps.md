@@ -188,13 +188,12 @@ The AnnotationGraph is a generic tool. In LIMA, we decided to insert a node for 
 
 The top figure shows an excerpt from the AnalysisGraph before named entity recognition. The bottom right shows the same graph after and the left one the corresponding extract in the annotation graph. Nodes 2, 3 and 4 have been replaced by AnalysisGraph node 9. This information is found in the annotation named SpecificEntity in the annotation graph, in its attribute named vertices. Similarly, nodes of the annotation graph corresponding to the AnalysisGraph nodes 2, 3 and (here 2, 3 and 4 as well) are connected by an arc annotated " belongstose " to the node corresponding to that of the named entity.
 
+Disambiguation (PoS Tagging) 
+------------------------------ 
 
-Désambiguisation (PoS Tagging)
-------------------------------
+Resources used: Disambiguiation matrices: bigrams and trigrams 
 
-Ressources utilisées: Matrices de désambiguisations : trigrammes et bigrammes
-
-Description de la tâche: Cette tâche consiste à sélectionner la (ou les) catégorie(s) valide(s) parmis toutes les catégories grammaticales issues de l'analyse morphologique. Pour celà on utilise une matrice de trigrammes et de bigrammes, pondérés par leur fréquence. Ces matrices sont issues d'un texte annoté. Le programme permet de ne garder que les catégories possibles, voire uniquement la catégorie la plus probable.
+Task Description: This task is to select valid category(ies) available among all the grammatical categories from morphological analysis. For this matrices of categories trigrams and bigrams weighted by their frequency are used. These matrices are derived from an annotated text. The program allows to keep either all possible categories or only the most probable one.
 
     > ex: "La belle porte le voile."
     >
@@ -205,20 +204,19 @@ Description de la tâche: Cette tâche consiste à sélectionner la (ou les) cat
     >     19 | voile | voile#NC
     >     24 | . | .#PONCTU_FORTE
     >
-    > Cet exemple est intéressant car il est très ambigu. 'belle' peut
-    > être ADJ ou NC, 'porte' peut être NC ou V, 'voile' peut être NC ou
-    > V. L'ambiguité ne peut pas être levée entièrement par la syntaxe,
-    > car il existe 2 interprétations possibles toutes deux valides
-    > grammaticalement : une belle femme portant le voile, ou une belle
-    > porte, en bois massif avec des sculptures qui voilerait
-    > quelquechose. Cette interprétation est plus difficile mais la
-    > structure de phrase est tout à fait correcte.
+    > This example is interesting because it is very ambiguous. 'belle' 
+    > can be ADJ or NC, 'porte' can be NC or V and 'voile' can be NC or V. 
+    > Syntax only is not enough to solve the ambiguity, since there are 
+    > two possible interpretations both grammatically valid: a beautiful 
+    > woman wearing a veil, or a beautiful door hiding something. This 
+    > interpretation is more difficult but the sentence structure is 
+    > correct. 
     >
-    > Ici on a configuré le POS Tagger de façon à ce qu'il ne garde que
-    > la possibilité la plus fréquente.
+    > Here we configured the POS Tagger so it keeps only the most common 
+    > option. 
     >
-    > Regardons maintenant : "La belle porte le retient." Ici retient ne
-    > peut plus être NC mais seulement verbe.
+    > Let's now look at: "La belle porte le retient." Here 'retient' cannot 
+    > be NC but verb only.
     >
     >     1 | La | le#DET
     >     4 | belle | bel#ADJ
@@ -227,9 +225,8 @@ Description de la tâche: Cette tâche consiste à sélectionner la (ou les) cat
     >     19 | retient | retenir#V
     >     26 | . | .#PONCTU_FORTE
     >
-    > L'exemple montre que la tâche de désambiguisation est globale.
-    > 'retient' ne peut plus être que Verbe, 'porte' devient donc NC et
-    > 'belle' ADJ.
+    > The example shows that the task of disambiguation is a global one. 
+    > 'retient' can only be a verb, then 'porte' becomes NC and 'beautiful' ADJ.
 
 En cas d'erreur de désambiguïsation, un des premiers réflexes à avoir est de s'assurer que les bigrammes et trigrammes prévus sont bien présents dans la matrice de désambiguisation. Si ce n'est pas le cas, il faut enrichir le corpus d'apprentissage avec de nouvelles phrases contenant ces n-grammes. Cf. plus loin la section ?.
 
