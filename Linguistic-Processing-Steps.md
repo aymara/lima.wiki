@@ -64,7 +64,9 @@ Resources used: Language dictionary, character table.
 
 Description: For each token, the language dictionary is interrogated in order to retrieve the list of possible grammatical categories and other morphological traits it is possible to assign to this token. If the token does not exist, the dictionary is queried with its unaccented and uncapitalized form. The dictionary has links to reaccentuated forms, which allows to find some orthographic corrections of the word. This is useful for example for fully capitalized words.
 
-    > ex : "fois" gives the informations[^1] :
+[Note](#note1)
+
+    > ex : "fois" gives the informations :
     >
     >     DictionaryEntry : form="fois"  final="false"
     >     - has linguistic infos :
@@ -125,10 +127,9 @@ Resources used: Idioms recognition rules
 Task Description : Detect multiple tokens that constitute an idiomatic expression and assemble them into a single token.
 
     > Ex: Il a démarré sur les chapeaux de roues.
-    >
-    > "sur les chapeaux de roues" is an idiomatic expression, 5
-    > tokens will therefore be replaced by only one with the category
-    > Adverb.
+    > (sur les chapeaux de roues) is an idiomatic expression, 5
+    > tokens will therefore be replaced by only one with the category
+    > Adverb.
 
 The example below shows that the original nodes are preserved. We will see later that the link between the new node and those is stored in another graph, called annotation graph.
 
@@ -136,17 +137,16 @@ An idiom may be recognized on contiguous forms as in the previous example, but a
 
     > ex: Il s'est trompé.
     >
-    > Here the reflexive verb " se tromper " is an
-    > idiomatic expression
+    > Here the reflexive verb " se tromper " is an idiomatic expression
 
 An idiomatic expression can be absolute or not. An absolute expression, when it is recognized , will be replaced by a token , whereas if it is not absolute , an alternative is added in the graph without deleting original nodes. 
 
     > Ex : Nous nous trompons, nous trompons nos maris, il n'y a pas de
     > raison.
     >
-    > " nous trompons " is an idiomatic expression that recognizes a
-    > reflexive verb . This expression is not absolute. In the first part of 
-    > the example it is indeed the reflexive verb while it is not in the second one.
+    > "nous trompons" is an idiomatic expression that recognizes a
+    > reflexive verb . This expression is not absolute. In the first part of
+    > the example it is indeed the reflexive verb while it is not in the second one.
 
 ![](resources/test3.ie.png)
 
@@ -461,7 +461,7 @@ Le programme pour compiler un fichier de règles est compile-rules. Il s'utilise
 
 compile-rules --language=\<lang\> --output=\<binary output file\> \<rules input file\>
 
-[^1]: Tous les exemples d'accès au dictionnaire de langue sont réalisés à l'aide du programme `composedDict`, par exemple avec la commande "`composedDict --language=fre --dicoId=mainDictionary --key=fois`"
+<a name="note1">[1]</a>: Tous les exemples d'accès au dictionnaire de langue sont réalisés à l'aide du programme `composedDict`, par exemple avec la commande "`composedDict --language=fre --dicoId=mainDictionary --key=fois`"
 
 [^2]: boost est une collection de bibliothèques C++ développées dans l'optique d'être intégrées à une future version de la bibliothèque standards du C++. Les outils qu'elle contient comportent entre autres une bibliothèque de reconnaissance d'expressions régulières, une bibliothèque de gestion des dates et heures ou encore une bibliothèque de gestion de graphes. C'est d'ailleurs cette Boost Graph Library (BGL) qui est utilisée dans LIMA pour stocker tous les graphes manipulés.
 
