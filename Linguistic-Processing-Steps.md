@@ -323,25 +323,25 @@ The language dictionary contains for each word of the language, all linguistic i
         foundProperties : GENDER=FEM, MACRO=NC, MICRO=NC_ANNONCEUR_NOM, NUMBER=PLUR,
         endLingInfos
 
--   forme concaténée, dans ce cas chaque composant est décrit
+-   concatanated form, in this case, each component is discribed
 
         foundConcatenated
         foundComponent : form="it" pos="0" len="2"
         foundLingInfos : l="it" n="it"
-        foundProperties : MACRO=PRON, MICRO=PRONOM_PERSONNEIT,
+        foundProperties : MACRO=PRON, MICRO=PRP,
         endLingInfos
         endComponent
         foundComponent : form="'s" pos="2" len="2"
         foundLingInfos : l="be" n="be"
-        foundProperties : MACRO=V, MICRO=IS,
+        foundProperties : MACRO=V, MICRO=VBZ,
         endLingInfos
         foundLingInfos : l="have" n="have"
-        foundProperties : MACRO=V, MICRO=HAS,
+        foundProperties : MACRO=V, MICRO=VBZ,
         endLingInfos
         endComponent
         endConcatenated
 
--   lien vers une forme réaccentuée du mot.
+-   link toward an accentuated form.
 
         foundAccentedForm : form="évite"
         foundLingInfos : l="éviter" n="éviter"
@@ -373,7 +373,7 @@ The language dictionary contains for each word of the language, all linguistic i
         endLingInfos
         endAccentedForm
 
-Le dictionnaire binaire utilisé pendant l'analyse est généré à partir d'une liste de mots simples qui sont fléchis de façon à produire l'ensemble des formes possibles de la langue. Cette liste de forme est ensuite enrichie de diverses informations puis compilée. L'ensemble de cette procédure fera l'objet d'un document séparé, encore à écrire...
+The binary dictionary used during the analysis is generated from a list of simple words that are inflected to produce all possible forms of the language. This list is then enriched with various information and compiled. 
 
 Expressions idiomatiques
 ------------------------
