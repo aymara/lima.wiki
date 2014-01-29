@@ -11,7 +11,7 @@ Ressources utilisées:
 * *desagglutination categories* : liste des correspondances de catégories pour la désagglutination
 * *desagglutination delimiters* : liste des délimiteurs possibles entres les agglutinations
 
-Description de la tâche: Ce traitement consiste à chercher si un token est une agglutination de plusieurs tokens, éventuellement séparés par un délimiteur. Les tokens sont cherchés dans le dictionnaire de langue, les délimiteurs possibles sont spécifiés dans une ressource. Les mots agglutinés sont des mots pleins [[3](#note3)]. Concrètement, le mot global prend les catégories possibles du dernier composant agglutiné. Ces catégories sont exploitées par le désambiguiseur, puis un second traitement (DesagglutionExpander) permet de séparer les composant afin d'extraire les parties.
+Description de la tâche: Ce traitement consiste à chercher si un token est une agglutination de plusieurs tokens, éventuellement séparés par un délimiteur. Les tokens sont cherchés dans le dictionnaire de langue, les délimiteurs possibles sont spécifiés dans une ressource. Les mots agglutinés sont des mots pleins [[1](#note1)]. Concrètement, le mot global prend les catégories possibles du dernier composant agglutiné. Ces catégories sont exploitées par le désambiguiseur, puis un second traitement (DesagglutionExpander) permet de séparer les composant afin d'extraire les parties.
 
 > ex : Vorlesungsbetrieb =\> Vorlesung + (s) + betrieb
 >
@@ -185,8 +185,4 @@ Le programme pour compiler un fichier de règles est compile-rules. Il s'utilise
 
 compile-rules --language=\<lang\> --output=\<binary output file\> \<rules input file\>
 
-<a name="note1">[1]</a>: Tous les exemples d'accès au dictionnaire de langue sont réalisés à l'aide du programme `composedDict`, par exemple avec la commande "`composedDict --language=fre --dicoId=mainDictionary --key=fois`"
-
-<a name="note2">[2]</a>: boost est une collection de bibliothèques C++ développées dans l'optique d'être intégrées à une future version de la bibliothèque standards du C++. Les outils qu'elle contient comportent entre autres une bibliothèque de reconnaissance d'expressions régulières, une bibliothèque de gestion des dates et heures ou encore une bibliothèque de gestion de graphes. C'est d'ailleurs cette Boost Graph Library (BGL) qui est utilisée dans LIMA pour stocker tous les graphes manipulés.
-
-<a name="note3">[3]</a>: Un mot plein est un mot qui porte une information sémantique en lui-même. On classe en général comme mots pleins le noms, les verbes et les adjectifs. Par contraste, les mots vides sont ceux qui ne réfèrent pas directement un concept, comme les articles ou les prépositions, par exemple.
+<a name="note1">[1]</a>: Un mot plein est un mot qui porte une information sémantique en lui-même. On classe en général comme mots pleins le noms, les verbes et les adjectifs. Par contraste, les mots vides sont ceux qui ne réfèrent pas directement un concept, comme les articles ou les prépositions, par exemple.
