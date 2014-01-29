@@ -279,19 +279,21 @@ The parsing rules are not all in a single rules file. In fact , they are not eve
 Linguistic Resources
 ====================
 
-Table de caractères et automate de découpage
---------------------------------------------
+Characters table and splitting automaton
+----------------------------------------
 
-Il s'agit du fichier 'tokenizerAutomaton-fre.xml'. Ce fichier contient la table des caractères de la langue en UTF8, et pour chaque caractère sa désaccentuation.
+The file 'tokenizerAutomaton-fre.chars.tok contains the description of UTF-8 characters used in the language, and their uncapitalization and unaccentuation if needed. 
 
-On y trouve également la définition de l'automate de découpage, au format XML. Sa structure est assez complexe. Un refactoring est prévu.
+The file 'tokenizerAutomaton-fre.tok contains the definition of the splitting automaton. 
 
-Dictionnaire de langue
-----------------------
+The format of both files is described in [Flat Tokenizer](FlatTokenizer) page.
 
-Le dictionnaire de langue contient pour chaque mot de la langue, l'ensemble des informations linguistiques possible pour ce mot. Les informations linguistiques peuvent être :
+Language dictionary 
+---------------------- 
 
--   lemme, forme normalisée, propriétés linguistiques (genre, nombre, catégories grammaticales)
+The language dictionary contains for each word of the language, all linguistic information possible for that word. Linguistic information can be: 
+
+- lemma, normalized form, linguistic properties (gender, number, grammatical categories)
 
         Interrogation du dictionnaire pour le mot : "cours" :
 
