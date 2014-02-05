@@ -119,8 +119,8 @@ The treatment also checks if the first word is not a known prefix. The prefixes 
 
 ![](resources/test2.hyphen.png)
 
-Recognition of idiomas
-----------------------
+Recognition of idioms
+---------------------
 
 Resources used: Idioms recognition rules
 
@@ -412,19 +412,17 @@ Example: extract of an annotated corpus
 
 From this annotated text are extracted categories successions, which are then combined and recorded in the n-grams matrices. The correspondence between the category names used in the corpus and the names of internal categories are listed in a file named `code_symbolic2lic2m.txt` present in the same directory as the corpus file.
 
-Règles pour entités nommées et dépendances syntaxiques
-------------------------------------------------------
+Rules for named entities and syntactic dependencies 
+---------------------------------------------------
 
-La reconnaissance des entitées nommées et des dépendances syntaxiques s'appuie sur des règles d'automates. Dans le cas des entitées nommées, les règles sont construites à partir de listes de mots (prénoms, villes,
-pays ...) ainsi que de règle de structures utilisant éventuellement des déclencheurs (Monsieur, société, ...). Les règles concernant les dépendances syntaxiques sont essentielles basées sur la structure syntaxique de la phrase et s'appuient sur les catégories grammaticales reconnues par le système. La syntaxe des règles est décrite ici: [Spécifications du format des règles pour la construction d'automates de
-reconnaissance d'expressions](specif_regles.html).
+Recognition of named entities and syntactic dependencies relies on automaton rules. In the case of names entities, the rules are built from word lists (names, cities, countries, ...) and  structure rules using triggers (Sir, society, ...). The rules for syntactic dependencies are essential based on the syntactic structure of the sentence and are based on grammatical categories recognized by the system. The rules syntax is described here: [Specification of  Extraction Modules (Modex)] ( ModexSpecification ). 
 
-Le programme pour compiler un fichier de règles est compile-rules. Il s'utilise ainsi :
+The program to compile a rules file is `compile-rules`: 
 
-compile-rules --language=\<lang\> --output=\<binary output file\> \<rules input file\>
+    compile-rules --language=\<lang\> --output=\<binary output file\> \<rules input file\>
 
-<a name="note1">[1]</a>: Tous les exemples d'accès au dictionnaire de langue sont réalisés à l'aide du programme `composedDict`, par exemple avec la commande "`composedDict --language=fre --dicoId=mainDictionary --key=fois`"
+<a name="note1">[1]</a>: All examples of accessing to the language dictionary are made using the `composedDict` program, for example with the command "`composedDict --language=fre --dicoId=mainDictionary --key=fois`"
 
-<a name="note2">[2]</a>: boost est une collection de bibliothèques C++ développées dans l'optique d'être intégrées à une future version de la bibliothèque standards du C++. Les outils qu'elle contient comportent entre autres une bibliothèque de reconnaissance d'expressions régulières, une bibliothèque de gestion des dates et heures ou encore une bibliothèque de gestion de graphes. C'est d'ailleurs cette Boost Graph Library (BGL) qui est utilisée dans LIMA pour stocker tous les graphes manipulés.
+<a name="note2">[2]</a>: Boost is a collection of C++ libraries. It includes, among others, a library for the recognition of regular expressions, a dates and times management library and a graphs management library. This is this Boost Graph Library (BGL) which is used to store all graphs manipulated by LIMA. 
 
-<a name="note3">[3]</a>: Un mot plein est un mot qui porte une information sémantique en lui-même. On classe en général comme mots pleins le noms, les verbes et les adjectifs. Par contraste, les mots vides sont ceux qui ne réfèrent pas directement un concept, comme les articles ou les prépositions, par exemple.
+<a name="note3">[3]</a>: A full word is a word that carries a semantic information by itself. Are classified generally as full words the nouns, verbs and adjectives. In contrast, empty words are those that do not directly relate to a concept, such as articles or prepositions, for example.
