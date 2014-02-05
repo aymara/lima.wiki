@@ -53,6 +53,9 @@ LIMA uses several open source libraries and linguistic resources. See the COPYIN
 ## LICENCE
 The Free/Libre Open Source (FLOSS) version of LIMA is available under the Affero General Public License (AGPL). A commercial version exists too.
 
+## CONTACT
+Gaël de Chalendar <gael.de-chalendar@cea.fr>
+
 ## REFERENCES
 [1] http://www-list.cea.fr/en
 [2] http://www.kalisteo.fr/en/index.htm
