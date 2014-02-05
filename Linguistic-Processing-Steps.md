@@ -1,6 +1,3 @@
-**DOCUMENT INITIALLY IN FRENCH. TRANSLATION ONGOING.**
-
-
 Introduction
 ============
 
