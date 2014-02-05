@@ -393,24 +393,24 @@ In this format, there are several fields separated by ';':
 - 6th field: the part of speech; 
 - 7th field: normalization.
 
-Matrices de désambiguisation
-----------------------------
+Disambiguation Matrices  
+-----------------------
 
-Les matrices de désambiguisation sont un ensemble de trigrammes (ou de bigrammes) accompagnés de leur fréquence. Un trigramme est une succession possible de 3 catégories grammaticales. Pour construire ces
-ressources linguistiques nous utilisont des corpus annotés et désambiguisés, c'est à dire où pour chaque token on précise la bonne catégorie grammaticale.
+Disambiguation matrices are a set of n-grams together with their frequency. E.g., a trigram is a possible succession of three grammatical categories. To build these linguistic resources we use annotated and disambiguated corpus, ie where each token is accompanied with its correct grammatical category. 
 
-Exemple : extrait de corpus annoté
+Example: extract of an annotated corpus 
 
-    le      Dad
-    plan    Ncg
-    de      Ss
-    fermeture       Ncg
-    de      Sg
-    l'      Dad
-    usine   Ncg
+    À la suite de	P
+    la	DET
+    parution	NC
+    le	DET
+    matin	NC
+    même	ADJ
+    d'	P
+    un	DET
+    article	NC
 
-De ce texte annoté sont extraits les successions de catégories, qui seront ensuite regroupées et comptabilisés dans les matrices de trigrammes et bigrammes. La correspondance entre les noms de catégories
-utilisés dans ces corpus et les noms de catégories internes sont indiquées dans un fichier nommé `code_symbolic2lic2m.txt` présent dans le même répertoire que le fichier du corpus.
+From this annotated text are extracted categories successions, which are then combined and recorded in the n-grams matrices. The correspondence between the category names used in the corpus and the names of internal categories are listed in a file named `code_symbolic2lic2m.txt` present in the same directory as the corpus file.
 
 Règles pour entités nommées et dépendances syntaxiques
 ------------------------------------------------------
