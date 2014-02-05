@@ -375,23 +375,23 @@ The language dictionary contains for each word of the language, all linguistic i
 
 The binary dictionary used during the analysis is generated from a list of simple words that are inflected to produce all possible forms of the language. This list is then enriched with various information and compiled. 
 
-Expressions idiomatiques
-------------------------
+Idioms 
+-------
 
-Les expressions idiomatiques sont des automates, au même titre que les règles de reconnaissance des entitées nommées et de l'analyse syntaxique ci-après. Seulement, nous disposons d'un format d'entrée simplifié :
+Idioms are automata, like named entities and parsing rules below. But we have a simplified input format: 
 
     D;;A;Porto;Porto Rico;nom propre féminin;
     D;;A;[S]&Ministre;[J]Premier [S]&Ministre;nom masculin;Premier Ministre
     D;;;beau;[V]&avoir (D) beau faire;verbe intransitif;avoir beau faire
 
-Dans ce format, on trouve plusieurs champs séparés par des ';'.
--   1er champ : un identifiant indiquant la provenance ;
--   2ème champ : non utilisé ;
--   3ème champ : A indique une expression idiomatique absolue ;
--   4ème champ : le déclencheur : token de l'expression déclencheur de la règle ;
--   5ème champ : l'expression idiomatique ;
--   6ème champ : la catégorie grammaticale ;
--   7ème champ : la normalisation.
+In this format, there are several fields separated by ';':
+- 1st field: unused; 
+- 2nd field: unused; 
+- 3rd field: 'A' indicates an absolute idiom; 
+- 4th field: trigger: token triggering the rule; 
+- 5th field: the idiom; 
+- 6th field: the part of speech; 
+- 7th field: normalization.
 
 Matrices de désambiguisation
 ----------------------------
