@@ -119,15 +119,15 @@ The treatment also checks if the first word is not a known prefix. The prefixes 
 
 ![](resources/test2.hyphen.png)
 
-Recognition of idiomatic expressions
-------------------------------------
+Recognition of idiomas
+----------------------
 
 Resources used: Idioms recognition rules
 
-Task Description : Detect multiple tokens that constitute an idiomatic expression and assemble them into a single token.
+Task Description : Detect multiple tokens that constitute an idiom and assemble them into a single token.
 
     > Ex: Il a démarré sur les chapeaux de roues.
-    > (sur les chapeaux de roues) is an idiomatic expression, 5
+    > (sur les chapeaux de roues) is an idiom, 5
     > tokens will therefore be replaced by only one with the category
     > Adverb.
 
@@ -137,14 +137,14 @@ An idiom may be recognized on contiguous forms as in the previous example, but a
 
     > ex: Il s'est trompé.
     >
-    > Here the reflexive verb " se tromper " is an idiomatic expression
+    > Here the reflexive verb " se tromper " is an idiom
 
-An idiomatic expression can be absolute or not. An absolute expression, when it is recognized , will be replaced by a token , whereas if it is not absolute , an alternative is added in the graph without deleting original nodes. 
+An idiom can be absolute or not. An absolute expression, when it is recognized , will be replaced by a token , whereas if it is not absolute , an alternative is added in the graph without deleting original nodes. 
 
     > Ex : Nous nous trompons, nous trompons nos maris, il n'y a pas de
     > raison.
     >
-    > "nous trompons" is an idiomatic expression that recognizes a
+    > "nous trompons" is an idiom that recognizes a
     > reflexive verb . This expression is not absolute. In the first part of
     > the example it is indeed the reflexive verb while it is not in the second one.
 
@@ -164,7 +164,7 @@ Named entity recognition
 
 Resources used : Named entities rules.
 
-Task Description : Recognition of named entities consists in identifying dates, locations, times, numeric expressions, products, events and organizations present on one or more tokens, and in replacing them by a single token. Unlike the treatment of idioms, treatment of named entities never retains the old tokens. This recognition is based on a set of lists and rules. One use lists of places, surnames, organizations, etc. The rules allow use triggers (like "Mr ... " or "the company ..." . The full syntax of these rules is described in separate document. note that the same rules engine is used also for the recognition of idiomatic expressions and syntactic dependency parsing.
+Task Description : Recognition of named entities consists in identifying dates, locations, times, numeric expressions, products, events and organizations present on one or more tokens, and in replacing them by a single token. Unlike the treatment of idioms, treatment of named entities never retains the old tokens. This recognition is based on a set of lists and rules. One use lists of places, surnames, organizations, etc. The rules allow use triggers (like "Mr ... " or "the company ..." . The full syntax of these rules is described in separate document. note that the same rules engine is used also for the recognition of idioms and syntactic dependency parsing.
 
 In the case of the analysis of French, the treatment of entities is placed before the disambiguation, which is not the case in all languages​​.
 
