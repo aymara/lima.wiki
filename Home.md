@@ -3,7 +3,7 @@ LIMA - Libre Multilingual Analyzer
 
 LIMA is a multilingual linguistic analyzer developed by the CEA LIST [1], LVIC laboratory [2] (Vision and Content Engineering Laboratory). LIMA is available under a dual licensing model. 
 
-The Free/Libre Open Source (FLOSS) version available under the Affero General Public License (AGPL) is fully functional with modules and resources to analyse English and French texts. You can thus use LIMA for all purposes as soon as the software linked to it or running it through Web services is Free software too.
+The Free/Libre Open Source (FLOSS) version [available](https://github.com/aymara/lima) under the Affero General Public License (AGPL) is fully functional with modules and resources to analyse English and French texts. You can thus use LIMA for all purposes as soon as the software linked to it or running it through Web services is Free software too.
 
 The commercial version is completed on a one hand with modules useful only for some CEA LIST industrial partners and on the other hand with modules and resources necessary to analyze the other supported languages (Arabic, Chinese, German, Spanish, etc.). The commercial version is available directly from CEA LIST through R&D partnerships or through our partner ANT'inno [3] with offers including support and adaptation to one's needs.
 
@@ -32,7 +32,9 @@ LIMA is composed of the following modules:
 - regression testing;
 - evaluation tools.
 
-## INSTALLATION
+## DOWNLOAD and INSTALLATION
+To download LIMA, clone [its Github repository](https://github.com/aymara/lima)
+
 To install LIMA under GNU/Linux, please refer to the INSTALL file. In short, some environement variables must be defined and the script gbuild.sh located at the root of the repository must be run from each module directory in turn (like lima_common $ ../gbuild.sh). LIMA depends on some linguistic data available in the NLTK project. See the INSTALL file for details.
 
 LIMA can also be built and installed from MS Windows but it is somewhat complicated and not tested a lot currently.
