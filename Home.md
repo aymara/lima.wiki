@@ -7,6 +7,8 @@ The Free/Libre Open Source (FLOSS) version available under the Affero General Pu
 
 The commercial version is completed on a one hand with modules useful only for some CEA LIST industrial partners and on the other hand with modules and resources necessary to analyze the other supported languages (Arabic, Chinese, German, Spanish, etc.). The commercial version is available directly from CEA LIST through R&D partnerships or through our partner ANT'inno [3] with offers including support and adaptation to one's needs.
 
+We welcome external contributions in the form of comments, suggestions, bug reports, bugs corrections, resources, etc. But note that before merging your contributions, we will ask you to sign a Copyright Assignment Agreement in order to allow the proper functioning of the dual licensing model.
+
 LIMA is composed of the following modules:
 - lima_common: common usage libraries;
 - lima_linguisticprocessing: linguistic processing libraries;
@@ -36,9 +38,12 @@ To install LIMA under GNU/Linux, please refer to the INSTALL file. In short, som
 LIMA can also be built and installed from MS Windows but it is somewhat complicated and not tested a lot currently.
 
 ## DOCUMENTATION
-The available documentation is currently distributed among the various doc folders of the different modules. It is usually DocBook files. Some are still in French and should be translated soon.
+Most of the available documentation is currently distributed among the various doc folders of the different modules. It is usually DocBook files. Some are still in French and should be translated soon.
 
-We welcome external contributions in the form of comments, suggestions, bug reports, bugs corrections, resources, etc. But note that before merging your contributions, we will ask you to sign a Copyright Assignment Agreement in order to allow the proper functioning of the dual licensing model.
+There are nevertheless a number of information available on this Wiki:
+* The [[LIMA User Manual]];
+* Explanation on the [[Linguistic Processing Steps]] in LIMA;
+* Explanation on [[Linguistic Processing Steps Not Included in the AGPL version of LIMA]].
 
 ## CREDITS
 LIMA uses several open source libraries and linguistic resources. See the COPYING file for details.
