@@ -54,7 +54,9 @@ LIMA uses several open source libraries and linguistic resources. See the COPYIN
 The Free/Libre Open Source (FLOSS) version of LIMA is available under the Affero General Public License (AGPL). A commercial version exists too.
 
 ## CONTACT
-Gaël de Chalendar <gael.de-chalendar@cea.fr>
+For any discussion, please use [the mailing list](https://groups.google.com/d/forum/aymara-lima)
+
+You can also contact directly [the LIMA maintainer](mailto:gael DOT de-chalendar AT cea DOT fr)
 
 ## REFERENCES
 [1] http://www-list.cea.fr/en
