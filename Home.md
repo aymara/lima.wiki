@@ -39,6 +39,8 @@ To install LIMA under GNU/Linux, please refer to the INSTALL file. In short, som
 
 LIMA can also be built and installed from MS Windows but it is somewhat complicated and not tested a lot currently.
 
+LIMA has never been tried under Max OS X, but as it uses only portable libraries and code, it should work. Please report any success or failure !
+
 ## DOCUMENTATION
 Most of the available documentation is currently distributed among the various doc folders of the different modules. It is usually DocBook files. Some are still in French and should be translated soon.
 
