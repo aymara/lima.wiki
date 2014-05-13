@@ -20,9 +20,14 @@ version (English in this example) and run the following commands:
 
 `analyzeText -l eng file.txt`[^1]
 
-This will produce a file named `file.txt.bin` containing a "bag of
-words" (BoW) binary representation of the file. You can view the content
-of this file using the `readBowFile` command:
+This will produce a file named `file.txt.out` containing on line for each token with three columns:
+1. the position of the token;
+2. the token string;
+3. the token lemma concatenated to its PoS tag.
+
+Tokens can be simple, idioms, named entities, etc.
+
+You can also produce a "bag of words" (BoW) binary representation of the file by changing the dumper executed at the end of the analysis pipeline: replace "textDumper" by "bowDumper" in the file $LIMA_CONF/lima-lp-fre.xml. You can view the content of the binary file which is the produced using the `readBowFile` command:
 
 `readBowFile file.txt.bin`
 
