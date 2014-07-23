@@ -33,7 +33,9 @@ LIMA is composed of the following modules:
 - evaluation tools.
 
 ## DOWNLOAD and INSTALLATION
-To download LIMA, clone [its Github repository](https://github.com/aymara/lima)
+Ubuntu packages should be available [at drone.io](https://drone.io/github.com/aymara/lima/files)
+
+To download LIMA source code, clone [its Github repository](https://github.com/aymara/lima)
 
 To install LIMA under GNU/Linux, please refer to the INSTALL file. In short, some environement variables must be defined and the script gbuild.sh located at the root of the repository must be run from each module directory in turn (like lima_common $ ../gbuild.sh). LIMA depends on some linguistic data available in the NLTK project. See the INSTALL file for details.
 
