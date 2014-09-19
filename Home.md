@@ -1,4 +1,4 @@
-LIMA - Libre Multilingual Analyzer
+LIMA - The Libre Multilingual Analyzer, a Natural Language Processing (NLP) C++ toolkit
 ====================
 
 LIMA is a multilingual linguistic analyzer developed by the CEA LIST [1], LVIC laboratory [2] (Vision and Content Engineering Laboratory). LIMA is available under a dual licensing model. 
