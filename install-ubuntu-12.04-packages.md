@@ -17,12 +17,16 @@ $ wget https://bintray.com/artifact/download/kleag/ubuntu-12.04/5.1/svmtool%2B%2
 $ sudo dpkg -i svmtool++-1.1.7-Linux.deb
 ```
 
-After installing these dependencies, you can dowload the latest thress LIMA packages: [ ![Download](https://api.bintray.com/packages/kleag/ubuntu-12.04/lima/images/download.svg) ](https://bintray.com/kleag/ubuntu-12.04/lima/_latestVersion). And install them:
+After installing these dependencies, you can dowload the latest three LIMA packages: 
+
+[ ![Download](https://api.bintray.com/packages/kleag/ubuntu-12.04/lima/images/download.svg) ](https://bintray.com/kleag/ubuntu-12.04/lima/_latestVersion). 
+
+And install them:
 ```
 $ sudo dpkg -i lima*.deb
-
+```
 Lastly, before being able to use LIMA, you must define or update the `LD_LIBRARY_PATH` environment variable for the programs to be able to find the Qt 5.3 libraries installed beforehand:
 
 `$ export LD_LIBRARY_PATH=/opt/qt532/lib:$LD_LIBRARY_PATH`
 
-LIMA is the ready to be used, refer to the [LIMA user manual](LIMA-User-Manual) for instructions.
+LIMA is then ready to be used. Refer to the [LIMA user manual](LIMA-User-Manual) for instructions.
