@@ -33,6 +33,11 @@ LIMA is composed of the following modules:
 - evaluation tools.
 
 ## DOWNLOAD and INSTALLATION
+
+* [Packages for Ubuntu 12.04](install-ubuntu-12.04-packages)
+* [Packages for Ubuntu 14.04](install-ubuntu-12.04-packages)
+* [Source code](install-source-code)
+
 Ubuntu packages should be available [at drone.io](https://drone.io/github.com/aymara/lima/files)
 
 To download LIMA source code, clone [its Github repository](https://github.com/aymara/lima)
