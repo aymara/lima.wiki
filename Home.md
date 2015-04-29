@@ -32,17 +32,12 @@ LIMA is composed of the following modules:
 - regression testing;
 - evaluation tools.
 
-## DOWNLOAD and INSTALLATION
+## DOWNLOAD and INSTALLATION  
 
+We provide packages for two different Ubuntu GNU/Linux versions and instructions for building from the  source code under GNU/Linux oand MS Windows:
 * [Packages for Ubuntu 12.04](install-ubuntu-12.04-packages)
 * [Packages for Ubuntu 14.04](install-ubuntu-12.04-packages)
-* [Source code](install-source-code)
-
-Ubuntu packages should be available [at drone.io](https://drone.io/github.com/aymara/lima/files)
-
-To download LIMA source code, clone [its Github repository](https://github.com/aymara/lima)
-
-To install LIMA under GNU/Linux, please refer to the INSTALL file. In short, some environement variables must be defined and the script gbuild.sh located at the root of the repository must be run from each module directory in turn (like lima_common $ ../gbuild.sh). LIMA depends on some linguistic data available in the NLTK project. See the INSTALL file for details.
+* [Building from source code](install-source-code)
 
 LIMA can also be built and installed from MS Windows but it is somewhat complicated and not tested a lot currently.
 
