@@ -1,2 +1,2 @@
-= Installing LIMA on Ubuntu 12.04
+# Installing LIMA on Ubuntu 12.04
 
