@@ -24,7 +24,9 @@ LIMA is composed of the following modules:
   - concatenated words splitting (we're,...);
   - idiomatic expression recognizing;
   - part of speech tagging (two taggers are available. The LIMA legacy one, which is a little bit less performant but very useful for resources development, and a SVMTool++-based one [4]);
-- rules-based named entities recognition;
+- Named Entities Recognition:
+  - rule-based ;
+  - CRF-based;
 - coreference resolution;
 - syntactic analysis (surface rule-based dependency parsing);
 - semantic analysis (disambiguation and semantic role labeling);
@@ -34,7 +36,7 @@ LIMA is composed of the following modules:
 
 ## DOWNLOAD and INSTALLATION  
 
-We provide packages for two different Ubuntu GNU/Linux versions and instructions for building from the  source code under GNU/Linux oand MS Windows:
+We provide packages for two different Ubuntu GNU/Linux versions and instructions for building from the  source code under GNU/Linux:
 * [Packages for Ubuntu 12.04](install-ubuntu-12.04-packages)
 * [Packages for Ubuntu 14.04](install-ubuntu-14.04-packages)
 * [Building from source code](install-source-code)
