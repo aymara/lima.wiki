@@ -1,5 +1,4 @@
-Introduction
-============
+# Introduction
 
 This page presents the different classical steps of language processing as handled by LIMA. For each step we will highlight processing mechanisms and resources used. We begin by examining the treatments used for the analysis of French , which will allow to understand the whole system. Then we look at the specific treatment of other languages, and finally we will draw up an inventory of linguistic resources.
 
