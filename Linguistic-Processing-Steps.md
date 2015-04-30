@@ -4,8 +4,7 @@ This page presents the different classical steps of language processing as handl
 
 We describe the data structures being manipulated while presenting processing modules.
 
-French linguistic processing
-============================
+# French linguistic processing
 
 The analysis of a language consists of four major steps:
 
@@ -23,8 +22,7 @@ Each ProcessUnit is initialized with a \<group\> element from an XML configurati
 
 Sections below provide a simplified view of the various ProcessUnit.
 
-Tokenization
-------------
+## Tokenization
 
 Resources used : Characters table and splitting automaton (tokenizerAutomaton-fre.xml file)
 
@@ -53,8 +51,7 @@ In French the tokenizer splits on spaces and dots, dealing intelligently dots in
 
 ![](resources/test1.tok.png)
 
-SimpleWord: consulting the dictionary language 
--------------------------------------------------- - 
+## SimpleWord: consulting the dictionary language 
 
 Resources used: Language dictionary, character table. 
 
@@ -100,8 +97,7 @@ All tokens that were not found in the dictionary, neither in their surface form 
 ![](resources/test1.sw.png)
 
 
-HyphenWord : cutting words with dashes
-----------------------------------------
+## HyphenWord : cutting words with dashes
 
 Resources used : Language dictionary, character table
 
@@ -115,8 +111,7 @@ The treatment also checks if the first word is not a known prefix. The prefixes 
 
 ![](resources/test2.hyphen.png)
 
-Recognition of idioms
----------------------
+## Recognition of idioms
 
 Resources used: Idioms recognition rules
 
@@ -146,8 +141,7 @@ An idiom can be absolute or not. An absolute expression, when it is recognized ,
 
 ![](resources/test3.ie.png)
 
-Handling of unknown words 
--------------------------
+## Handling of unknown words 
 
 Resources Used: List of default categories (default-fre.txt) 
 
@@ -155,8 +149,7 @@ Task Description: This treatment involves assigning to each token remaining with
 
 The association between tokenization statuses and categories is done at the analysis dictionary source level.
 
-Named entity recognition
-------------------------
+## Named entity recognition
 
 Resources used : Named entities rules.
 
@@ -184,8 +177,7 @@ The AnnotationGraph is a generic tool. In LIMA, we decided to insert a node for 
 
 The top figure shows an excerpt from the AnalysisGraph before named entity recognition. The bottom right shows the same graph after and the left one the corresponding extract in the annotation graph. Nodes 2, 3 and 4 have been replaced by AnalysisGraph node 9. This information is found in the annotation named SpecificEntity in the annotation graph, in its attribute named vertices. Similarly, nodes of the annotation graph corresponding to the AnalysisGraph nodes 2, 3 and (here 2, 3 and 4 as well) are connected by an arc annotated " belongstose " to the node corresponding to that of the named entity.
 
-Disambiguation (PoS Tagging) 
------------------------------- 
+## Disambiguation (PoS Tagging)  
 
 Resources used: Disambiguiation matrices: bigrams and trigrams 
 
@@ -232,8 +224,7 @@ It is at this level that the numbers appearing on graph edges in the figures bec
 
 ![](resources/test4.pos.png)
 
-Recognition of nominal and verbal chains
-----------------------------------------
+## Recognition of nominal and verbal chains
 
 Resources used : Nominal and verbal chains matrices.
 
@@ -243,8 +234,7 @@ Task Description : The goal is to identify nominal and verbal groups. But these 
 
 Chains are defined by a set of categories able to start them (the category definite article is in this set for nominal chains in French, for example), a set of categories that can finish them (common noun, for example) and a set of possible transitions between categories (the transition definite article -\> common noun is possible in French). The algorithm is quite complex since it must find all possible chain paths in the graph while avoiding chains too short or included into each other.
 
-Syntactic dependency analysis
------------------------------
+## Syntactic dependency analysis
 
 Resources used : Parsing rules 
 
@@ -272,11 +262,10 @@ The parsing rules are not all in a single rules file. In fact , they are not eve
 
 ![](resources/test6.sa.png)
 
-Linguistic Resources
-====================
+# Linguistic Resources
 
-Characters table and splitting automaton
-----------------------------------------
+
+##  Characters table and splitting automaton
 
 The file 'tokenizerAutomaton-fre.chars.tok contains the description of UTF-8 characters used in the language, and their uncapitalization and unaccentuation if needed. 
 
@@ -284,8 +273,7 @@ The file 'tokenizerAutomaton-fre.tok contains the definition of the splitting au
 
 The format of both files is described in [Flat Tokenizer](FlatTokenizer) page.
 
-Language dictionary 
----------------------- 
+## Language dictionary  
 
 The language dictionary contains for each word of the language, all linguistic information possible for that word. Linguistic information can be: 
 
@@ -371,8 +359,7 @@ The language dictionary contains for each word of the language, all linguistic i
 
 The binary dictionary used during the analysis is generated from a list of simple words that are inflected to produce all possible forms of the language. This list is then enriched with various information and compiled. 
 
-Idioms 
--------
+## Idioms 
 
 Idioms are automata, like named entities and parsing rules below. But we have a simplified input format: 
 
@@ -389,8 +376,7 @@ In this format, there are several fields separated by ';':
 - 6th field: the part of speech; 
 - 7th field: normalization.
 
-Disambiguation Matrices  
------------------------
+## Disambiguation Matrices  
 
 Disambiguation matrices are a set of n-grams together with their frequency. E.g., a trigram is a possible succession of three grammatical categories. To build these linguistic resources we use annotated and disambiguated corpus, ie where each token is accompanied with its correct grammatical category. 
 
@@ -408,8 +394,7 @@ Example: extract of an annotated corpus
 
 From this annotated text are extracted categories successions, which are then combined and recorded in the n-grams matrices. The correspondence between the category names used in the corpus and the names of internal categories are listed in a file named `code_symbolic2lic2m.txt` present in the same directory as the corpus file.
 
-Rules for named entities and syntactic dependencies 
----------------------------------------------------
+## Rules for named entities and syntactic dependencies 
 
 Recognition of named entities and syntactic dependencies relies on automaton rules. In the case of names entities, the rules are built from word lists (names, cities, countries, ...) and  structure rules using triggers (Sir, society, ...). The rules for syntactic dependencies are essential based on the syntactic structure of the sentence and are based on grammatical categories recognized by the system. The rules syntax is described here: [Specification of  Extraction Modules (Modex)] ( ModexSpecification ). 
 
