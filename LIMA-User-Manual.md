@@ -1,17 +1,14 @@
 > This documents explains how to install, run, configure and integrate
 > into applications LIMA, the CEA LIST Multilingual Analyzer.
 
-Installation
-============
+# Installation
 
-Sources compilation
--------------------
+## Sources compilation
 
 See the [INSTALL file](https://github.com/aymara/lima/blob/master/INSTALL) at the root of LIMA sources.
 
 
-Running LIMA for the first time
-===============================
+# Running LIMA for the first time
 
 Choose UTF-8 encoded text files in one language supported by your LIMA
 version (English in this example) and run the following commands:
@@ -37,12 +34,14 @@ text. Suppose that the content of the text file was "On 4th April 2011,
 Bill Williams looked at Paris from his home window.". Then, the output
 of the `readBowFile` command will be:
 
+```
     (4th_April_2011-8192-4)->[*(4th-8192-4)(April-16384-8)(2011-8192-14)]:DateTime.DATE:date=2011-04-04;value=4th April 2011
     (Bill_Williams-16384-20)->[*(Bill-16384-20)(Williams-16384-25)]:Person.PERSON:firstname=Bill;lastname=Williams;value=Bill Williams
     (look-49152-34)
     (Paris-16384-44)->[*(Paris-16384-44)]:Location.LOCATION:value=Paris
     (home-8192-59)
     (window-8192-64)
+```
 
 As you can see, dates, person names and locations are recognized as
 such. Also, each line describes a recognized term, either simple (the
@@ -55,8 +54,7 @@ This text representation of BoW is not designed to be used later by
 other programs. It's just to get an idea of its content. A dedicated C++
 API allows to manipulate bags of words.
 
-Configuring LIMA
-================
+# Configuring LIMA
 
 If you want to configure LIMA for your own needs, you will have to make
 a copy of the configuration directory and define the environment
@@ -75,11 +73,14 @@ line in the `main` group of the `Processors` module:
 
     <item value="SpecificEntitiesModex"/>
 
-Creating a Modex: extracting new kind of entities
-=================================================
+# Linguistic processing steps
 
-Introduction
-------------
+Linguistic processing steps in LIMA are called Process Units. They are executed one after the other in pipeline. There can be several different pipelines (defined in the configuration files) for different uses. The process units are documented in [a dedicated page](Linguistic-Processing-Steps).
+
+# Creating a Modex: extracting new kind of entities
+
+
+## Introduction
 
 A Modex ("Module d'Extraction") is a set of compiled regular
 expression-like rules with their accompanying configuration file. It is
