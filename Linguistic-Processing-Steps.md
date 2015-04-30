@@ -179,7 +179,7 @@ The top figure shows an excerpt from the AnalysisGraph before named entity recog
 
 ## CRF-based Named entity recognition
 
-LIMA has a second, machine learning based, NER module. See [its documentation](lima_linguisticprocessing/src/linguisticProcessing/core/SpecificEntitiesCRF/README.md) for more information on how to use it.
+LIMA has a second, machine learning based, NER module. See [its documentation](https://github.com/aymara/lima/tree/master/lima_linguisticprocessing/src/linguisticProcessing/core/SpecificEntitiesCRF/README.md) for more information on how to use it.
 
 ## Disambiguation (PoS Tagging)  
 
