@@ -177,10 +177,6 @@ The AnnotationGraph is a generic tool. In LIMA, we decided to insert a node for 
 
 The top figure shows an excerpt from the AnalysisGraph before named entity recognition. The bottom right shows the same graph after and the left one the corresponding extract in the annotation graph. Nodes 2, 3 and 4 have been replaced by AnalysisGraph node 9. This information is found in the annotation named SpecificEntity in the annotation graph, in its attribute named vertices. Similarly, nodes of the annotation graph corresponding to the AnalysisGraph nodes 2, 3 and (here 2, 3 and 4 as well) are connected by an arc annotated " belongstose " to the node corresponding to that of the named entity.
 
-## CRF-based Named entity recognition
-
-LIMA has a second, machine learning based, NER module. See [its documentation](https://github.com/aymara/lima/tree/master/lima_linguisticprocessing/src/linguisticProcessing/core/SpecificEntitiesCRF/README.md) for more information on how to use it.
-
 ## Disambiguation (PoS Tagging)  
 
 Resources used: Disambiguiation matrices: bigrams and trigrams 
