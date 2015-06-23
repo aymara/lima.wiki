@@ -25,8 +25,6 @@ LIMA is composed of the following modules:
   - idiomatic expression recognizing;
   - part of speech tagging (two taggers are available. The LIMA legacy one, which is a little bit less performant but very useful for resources development, and a SVMTool++-based one [4]);
 - Named Entities Recognition:
-  - rule-based ;
-  - CRF-based;
 - coreference resolution;
 - syntactic analysis (surface rule-based dependency parsing);
 - semantic analysis (disambiguation and semantic role labeling);
