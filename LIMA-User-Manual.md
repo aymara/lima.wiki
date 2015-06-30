@@ -5,7 +5,7 @@
 
 ## Sources compilation
 
-See the [INSTALL file](https://github.com/aymara/lima/blob/master/INSTALL) at the root of LIMA sources.
+See the [INSTALL file](https://github.com/aymara/lima/blob/master/INSTALL.md) at the root of LIMA sources.
 
 
 # Running LIMA for the first time
