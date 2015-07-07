@@ -155,16 +155,23 @@ its own group with its parameters. For an ApplyRecognizer process unit,
 these parameters are:
 
 -   automaton: the name of a resource defined later in the resources
-    specific to each language (Cf. next section);
-
+    specific to each language (Cf. next section). Can be absent if "automatonList" is defined;
+-   automatonList: a list of resource names defined later in the resources
+    specific to each language. Ignored if the "automaton" parameter is defined;
 -   applyOnGraph: declare the name of the analysis graph on which to
     apply the rules (AnalysisGraph if before part-of-speech tagging or
-    PosGraph after);
-
+    PosGraph after). default to "PosGraph";
 -   useSentenceBounds: (yes or no) defines if the automaton will be
     applied bbetween each sentence limits or on the whole graph. Use
     "no" if this Modex will be used before the
-    "sentenceBoundariesFinder" process unit.
+    "sentenceBoundariesFinder" process unit. Defaults to no;
+-   updateGraph: (yes or no, optional) Defaults to no;
+-   resolveOverlappingEntities: (yes or no, optional) Defaults to no;
+-   overlappingEntitiesStrategy: (IgnoreSmallest (default), IgnoreFirst or IgnoreSecond, optional) 
+-   testAllVertices: (yes or no, optional) Defaults to no;
+-   stopAtFirstSuccess: (yes or no, optional) Defaults to yes;
+-   onlyOneSuccessPerType: (yes or no, optional) Defaults to no;
+-   storeInData: (default to empty string)
 
 <!-- -->
 
