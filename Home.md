@@ -63,7 +63,7 @@ For any discussion, please use [the mailing list](https://groups.google.com/d/fo
 You can also contact directly [the LIMA maintainer](mailto:gael DOT de-chalendar AT cea DOT fr)
 
 ## REFERENCES
-[1] http://www-list.cea.fr/en
+[1] http://www-list.cea.fr/index.php/en
 [2] http://www.kalisteo.fr/en/index.htm
 [3] http://www.antinno.fr/
 [4] http://www.lsi.upc.edu/~nlp/SVMTool/
