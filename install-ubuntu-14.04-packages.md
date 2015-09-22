@@ -5,7 +5,7 @@ We haven't found any public build service for Ubuntu 14.04. We then manually bui
 To install them, you have to install some dependencies:
 ```bash
 $ sudo apt-get install qt5-default libqt5xmlpatterns5 libboost-all-dev
-$ wget https://bintray.com/artifact/download/kleag/ubuntu-12.04/5.1/svmtool%2B%2B-1.1.7-Linux.deb
+$ wget https://bintray.com/artifact/download/kleag/ubuntu/svmtool%2B%2B-1.1.7-Linux.deb
 $ sudo dpkg -i svmtool++-1.1.7-Linux.deb
 ```
 
