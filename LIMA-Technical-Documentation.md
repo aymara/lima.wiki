@@ -1028,7 +1028,7 @@ All LIMA XML configuration files have the following structure:
 This file is  in the log4j format. It allows to setup several categories defined in the C++ code. Each debug message is  emitted  in one category and at one level. If the level set for  this category in the log4cpp.properties file is lower   or equal to this category, then the message is printed on the standard output.
 
 The levels are: 
-`NOTSET &lt; TRACE &lt; DEBUG &lt; INFO &lt; NOTICE &lt; WARN &lt; ERROR &lt; CRIT &lt; ALERT &lt; FATAL = EMERG`
+`NOTSET < TRACE < DEBUG < INFO < NOTICE < WARN < ERROR < CRIT < ALERT < FATAL = EMERG`
 
 Note that the destination of  each category (file, standard output, system logs, etc.) should be configurable, but  it is not the case currently.
 
