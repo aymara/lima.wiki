@@ -95,7 +95,7 @@ The  other existing pipelines (but one can define others) are:
 * easy: produce output for the Easy parsers evaluation campaign;
 * none: an empty pipeline that does nothing, for tests.
 
-All other `Processors` groups have parameters specific to each class. Some of the parameters are references to linguistic resources defined in the next module. Processors details are described on a [ProcessUnits](dedicated page).
+All other `Processors` groups have parameters specific to each class. Some of the parameters are references to linguistic resources defined in the next module. Processors details are described on a [dedicated page](ProcessUnits).
 
 ```xml
 <!-- ******************************************
