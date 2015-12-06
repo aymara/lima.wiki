@@ -66,13 +66,17 @@ It contains several groups in four categories:
 
 In fact loggers and dumpers are kind of process units but with a special role, respectively to write log messages tracing the results of some process units and to write or print final results.
 
-The pipeline groups are  all of the type `ProcessUnitPipeline`:
+Each group has a name and a class, which is the identifier of the C++ class to instantiate using the dedicated factory.
+ 
+The pipeline groups are  all of the class `ProcessUnitPipeline`:
 ```xml
     <group name="main" class="ProcessUnitPipeline" >
 ```
 They contain one list named `processUnitSequence` whose items are the names  of process units, loggers and  dumpers. When a pipeline is selected (`main` by default or the one selected with the `--pipeline=` or `-p`option), its elements are executed in sequence. There is no check of the possible dependencies between units. This is the role of the user to define coherent sequences. 
 
-The `main` pipeline at the time of this writing is: 
+Process units listed here are defined
+
+The beginning of   the `main` pipeline at the time of this writing is: 
 ```xml
     <group name="main" class="ProcessUnitPipeline" >
       <list name="processUnitSequence">
@@ -83,56 +87,15 @@ The `main` pipeline at the time of this writing is:
         <item value="simpleWord"/>
         <item value="hyphenWordAlternatives"/>
         <item value="idiomaticAlternatives"/>
-        <item value="defaultProperties"/>
-        <!--item value="fullTokenXmlLoggerDefaultProperties"/-->
-        <!--item value="dotGraphWriter-beforepos"/-->
-        <item value="SpecificEntitiesModex"/>
-        <!--item value="specificEntitiesXmlLogger"/-->
-        <item value="viterbiPostagger-freq"/>
-        <!--item value="SvmToolPosTagger"/-->
-        <!--item value="DynamicSvmToolPosTagger"/-->
-        <item value="sentenceBoundariesFinder"/>
-        <!--item value="geoEntities"/-->
-        <!--item value="dotGraphWriter"/-->
-        <!--item value="linearTextRepresentationLogger"/-->
-        <!--item value="sentenceBoundsXmlLogger"/-->
-        <item value="syntacticAnalyzerChains"/>
-        <item value="syntacticAnalyzerDeps"/>
-        <!--item value="debugSyntacticAnalysisLogger-deps"/-->
-        <!--item value="syntacticAnalyzerDisamb"/-->
-        <!--item value="syntacticAnalyzerSimplifyFirst"/-->
-        <!--item value="syntacticAnalyzerSimplify"/-->
-        <!--item value="syntacticAnalyzerSimplifyCoord"/-->
-        <!--item value="syntacticAnalyzerSimplifyLast"/-->
-        <!--item value="debugSyntacticAnalysisLogger-disamb"/-->
-        <item value="syntacticAnalyzerDepsHetero"/>
-        <!--item value="syntacticAnalyzerDummy"/-->
-        <!--item value="debugSyntacticAnalysisLogger-deps"/-->
-        <!--item value="dotDepGraphWriter"/-->
-        <!--item value="dotGraphWriterAfterSA"/-->
-        <!--item value="coreferencesSolving"/-->
-        <!--item value="wordSenseDisambiguation"/-->
-        <!--item value="wordSenseXmlLogger"/-->
-        <!--item value="annotDotGraphWriter"/-->
-        <!--item value="depTripletLogger"/-->
-        <!--item value="corefLogger"/-->
-        <!--item value="geoDumper"/-->
-        <!--item value="bowDumper"/-->
-        <!--item value="posGraphXmlDumper"/-->
-        <!--item value="fullXmlDumper"/-->
-        <!--item value="simpleXmlDumper"/-->
-        <item value="conllDumper"/>
-        <!--item value="textDumper"/-->
-        <!--item value="NullDumper"/-->
-      </list>
-    </group>
 ```
-As you can see, several elements are commented out. Some of them are pipeline units that can be activated to do more  things, like semantic analysis. The others are loggers that one can activate to see the results of previous modules and dumpers alternative to the default one, the conllDumper. Note that there can  be several dumpers activated. Note alse that some dumpers need to use a handler different than the default one. This is set with the `--dumper=` or `-d` parameter. 
+As you can see, several elements are commented out. Some of them are pipeline units that can be activated to do more  things, like semantic analysis. The others are loggers that one can activate to see the results of previous modules and dumpers alternative to the default one, the conllDumper. Note that there can  be several dumpers activated. Note also that some dumpers need to use a handler different than the default one. This is set with the `--dumper=` or `-d` parameter. 
 
 The  other existing pipelines (but one can define others) are:
-* limaserver
-* easy
-* none
+* limaserver:  the pipeline for the LIMA HTTP/JSON server;
+* easy: produce output for the Easy parsers evaluation campaign;
+* none: an empty pipeline that does nothing, for tests.
+
+All other `Processors` groups have parameters specific to each class. Some of the parameters are references to linguistic resources defined in the next module. Processors details are described on a [ProcessUnits](dedicated page).
 
 ```xml
 <!-- ******************************************
