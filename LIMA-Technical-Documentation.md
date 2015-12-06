@@ -127,98 +127,14 @@ The `main` pipeline at the time of this writing is:
       </list>
     </group>
 ```
-As you can see, several elements are commented out. These are loggers that one can activate to see the results of previous modules and dumpers alternative to the default conllDumper. Note that there can  be several dumpers activated. Note alse that some dumpers need to use a handler different than the default one. This is set with the `--dumper=` or `-d` parameter. 
+As you can see, several elements are commented out. Some of them are pipeline units that can be activated to do more  things, like semantic analysis. The others are loggers that one can activate to see the results of previous modules and dumpers alternative to the default one, the conllDumper. Note that there can  be several dumpers activated. Note alse that some dumpers need to use a handler different than the default one. This is set with the `--dumper=` or `-d` parameter. 
 
 The  other existing pipelines (but one can define others) are:
+* limaserver
+* easy
+* none
 
 ```xml
-       <group name="vide" class="ProcessUnitPipeline" >
-      <list name="processUnitSequence">
-      </list>
-    </group> 
-    <group name="limaserver" class="ProcessUnitPipeline" >
-      <list name="processUnitSequence">
-        <item value="flattokenizer"/>
-        <item value="simpleWord"/>
-        <item value="hyphenWordAlternatives"/>
-        <item value="idiomaticAlternatives"/>
-        <item value="defaultProperties"/>
-        <item value="SpecificEntitiesModexForLimaserver"/>
-        <item value="specificEntitiesXmlLoggerForLimaserver"/>
-        <!--item value="viterbiPostagger-int-none"/-->
-        <!--item value="limaserverHandler"/-->
-      </list>
-    </group>
-    <group name="easy" class="ProcessUnitPipeline" >
-      <list name="processUnitSequence">
-        <item value="flattokenizer"/>
-        <item value="simpleWord"/>
-        <item value="hyphenWordAlternatives"/>
-        <item value="idiomaticAlternatives"/>
-        <item value="defaultProperties"/>
-        <item value="SpecificEntitiesModex"/>
-        <item value="dotGraphWriter-beforepos"/>
-        <item value="viterbiPostagger-freq"/>
-        <item value="sentenceBoundariesFinder"/>
-        <item value="syntacticAnalyzerChains"/>
-        <item value="syntacticAnalyzerDeps"/>
-        <!--<item value="syntacticAnalyzerSimplifyFirst"/>
-        <item value="syntacticAnalyzerSimplify"/>
-        <item value="syntacticAnalyzerSimplifyLast"/>-->
-        <item value="syntacticAnalyzerDepsHetero"/>
-        <item value="dotDepGraphWriter"/>
-        <item value="easyXmlDumper"/>
-      </list>
-    </group>
-    <group name="query" class="ProcessUnitPipeline" >
-      <list name="processUnitSequence">
-        <item value="flattokenizer"/>
-        <item value="simpleWord"/>
-        <item value="hyphenWordAlternatives"/>
-        <item value="idiomaticAlternatives"/>
-        <item value="defaultProperties"/>
-        <item value="SpecificEntitiesModex"/>
-        <item value="viterbiPostagger-int-none"/>
-        <item value="sentenceBoundariesFinder"/>
-        <item value="syntacticAnalyzerChains"/>
-        <item value="syntacticAnalyzerDeps"/>
-        <item value="bowTextHandler"/>
-      </list>
-    </group>
-    <group name="indexer" class="ProcessUnitPipeline" >
-      <list name="processUnitSequence">
-        <item value="beginStatusLogger"/>
-        <item value="flattokenizer"/>
-        <item value="simpleWord"/>
-        <item value="hyphenWordAlternatives"/>
-        <item value="idiomaticAlternatives"/>
-        <item value="defaultProperties"/>
-        <item value="SpecificEntitiesModex"/>
-        <item value="viterbiPostagger-freq"/>
-        <item value="sentenceBoundariesFinder"/>
-        <item value="syntacticAnalyzerChains"/>
-        <item value="syntacticAnalyzerDeps"/>
-        <item value="bowDumper"/>
-      </list>
-    </group>
-    <group name="normalization" class="ProcessUnitPipeline" >
-      <list name="processUnitSequence">
-        <item value="flattokenizer"/>
-        <item value="simpleWord"/>
-        <item value="hyphenWordAlternatives"/>
-        <item value="idiomaticAlternatives"/>
-        <item value="defaultProperties"/>
-        <item value="SpecificEntitiesModex"/>
-        <item value="viterbiPostagger-int-none"/>
-        <item value="sentenceBoundariesFinder"/>
-        <item value="syntacticAnalyzerChains"/>
-        <item value="syntacticAnalyzerDeps"/>
-        <item value="bowTextHandler"/>
-      </list>
-    </group>
-    <group name="none" class="ProcessUnitPipeline">
-      <list name="processUnitSequence"/>
-    </group>
 <!-- ******************************************
   Definition of process units
 *********************************************** -->
