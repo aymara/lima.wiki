@@ -26,9 +26,26 @@ All LIMA XML configuration files have the following structure:
         <entry key="..." value="..."/>
       </map>
     </group>
+    <group name="...">
+      ...
+    </group>
 </module>
-
+<module name="...">
+...
+</module>
+</modulesConfig>
 ```
+
+One can include configuration data from external files with the following syntax:
+
+```xml
+    <group name="include">
+      <list name="includeList">
+        <item value="<filename to include>/<module name to include>"/>
+      </list>
+    </group>
+
+This must be  placed as a child of a module tag. This will include the content of the target module in the target file into the current module where the include statement is.
 
 ## lima-common-&lt;lang>.xml
 
@@ -36,19 +53,26 @@ All LIMA XML configuration files have the following structure:
 
 ## lima-lp-&lt;lang>.xml
 
-```xml
-<?xml version='1.0' encoding='UTF-8'?>
-<modulesConfig>
-  <module name="Processors">
-    <group name="include">
-      <list name="includeList">
-        <item value="SpecificEntities-modex.xml/Processors"/>
-      </list>
-    </group>
+This is the file defining all processing done during linguistic analysis and  the resources they use. It contains  two modules: `Processors` for pipelines and process  units and `Resources` for the linguistic resources.  
 
-<!-- ******************************************
-  Definition of pipelines
-*********************************************** -->
+### The `Processors` module
+
+It contains several groups in four categories:
+1. Definition of pipelines
+2. Definition of process units
+3. Definition of loggers
+4. Definition of dumpers
+
+In fact loggers and dumpers are kind of process units but with a special role, respectively to write log messages tracing the results of some process units and to write or print final results.
+
+The pipeline groups are  all of the type `ProcessUnitPipeline`:
+```xml
+    <group name="main" class="ProcessUnitPipeline" >
+```
+They contain one list named `processUnitSequence` whose items are the names  of process units, loggers and  dumpers. When a pipeline is selected (`main` by default or the one selected with the `--pipeline=` or `-p`option), its elements are executed in sequence. There is no check of the possible dependencies between units. This is the role of the user to define coherent sequences. 
+
+The `main` pipeline at the time of this writing is: 
+```xml
     <group name="main" class="ProcessUnitPipeline" >
       <list name="processUnitSequence">
         <!--item value="beginStatusLogger"/-->
@@ -101,6 +125,12 @@ All LIMA XML configuration files have the following structure:
         <!--item value="NullDumper"/-->
       </list>
     </group>
+```
+As you can see, several elements are commented out. These are loggers that one can activate to see the results of previous modules and dumpers alternative to the default conllDumper. Note that there can  be several dumpers activated. Note alse that some dumpers need to use a handler different than the default one. This is set with the `--dumper=` or `-d` parameter. 
+
+The  other existing pipelines (but one can define others) are:
+
+```xml
        <group name="vide" class="ProcessUnitPipeline" >
       <list name="processUnitSequence">
       </list>
@@ -921,6 +951,10 @@ All LIMA XML configuration files have the following structure:
       </map>
     </group>
   </module>
+```
+### The `Resources` module
+
+```xml
 <!-- ******************************************
   Definition of Resources
 *********************************************** -->
