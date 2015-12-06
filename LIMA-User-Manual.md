@@ -17,7 +17,7 @@ version (English in this example) and run the following commands:
 
 `analyzeText -l eng file.txt`[^1]
 
-This will write the result of  the analysis on standard output in [CONLL-X format](http://ilk.uvt.nl/conll/#dataformat). The table below is from the previous Web site but adapted for LIMA :
+This will write the result of  the analysis on standard output in a modified [CONLL-X format](http://ilk.uvt.nl/conll/#dataformat). The table below is from the previous Web site but adapted for LIMA :
 
 Field number | 	Field name | 	Description 
 ------------ | ------------- | -------------
@@ -26,11 +26,12 @@ Field number | 	Field name | 	Description
 3 |	LEMMA |	Lemma or stem (depending on particular data set) of word form, or an underscore if not available.
 4 |	CPOSTAG |	Coarse-grained part-of-speech tag, where tagset depends on the language. Macro category in LIMA terminology.
 5 |	POSTAG |	Fine-grained part-of-speech tag, where the tagset depends on the language, or identical to the coarse-grained part-of-speech tag if not available.Micro category in LIMA terminology.
-6 |	FEATS |	Unordered set of syntactic and/or morphological features (depending on the particular language), separated by a vertical bar (|), or an underscore if not available. Currently unavailable LIMA.
-7 |	HEAD |	Head of the current token, which is either a value of ID or zero ('0'). Note that depending on the original treebank annotation, there may be multiple tokens with an ID of zero.
-8 |	DEPREL |	Dependency relation to the HEAD. The set of dependency relations depends on the particular language.
-9 |	PHEAD |	Projective head of current token, which is an underscore as it is not available in LIMA.
-10 |	PDEPREL | Dependency relation to the PHEAD, which is an underscore as it is not available in LIMA.
+6 |	NE |	The named entity type of this token. An underscore if the token is not a named entity .
+7 |	FEATS |	Unordered set of syntactic and/or morphological features (depending on the particular language), separated by a vertical bar (|), or an underscore if not available. Currently unavailable LIMA.
+8 |	HEAD |	Head of the current token, which is either a value of ID or zero ('0'). Note that depending on the original treebank annotation, there may be multiple tokens with an ID of zero.
+9 |	DEPREL |	Dependency relation to the HEAD. The set of dependency relations depends on the particular language.
+10 |	PHEAD |	Projective head of current token, which is an underscore as it is not available in LIMA.
+11 |	PDEPREL | Dependency relation to the PHEAD, which is an underscore as it is not available in LIMA.
 
 Tokens can be simple, idioms, named entities, etc.
 
