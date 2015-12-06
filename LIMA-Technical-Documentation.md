@@ -95,113 +95,13 @@ The  other existing pipelines (but one can define others) are:
 * easy: produce output for the Easy parsers evaluation campaign;
 * none: an empty pipeline that does nothing, for tests.
 
-All other `Processors` groups have parameters specific to each class. Some of the parameters are references to linguistic resources defined in the next module. Processors details are described on a [dedicated page](ProcessUnits).
+All other `Processors` groups have parameters specific to each class. Some of the parameters are references to linguistic resources defined in the next module. Processors details are described on a [dedicated page](Process Units).
 
 ### The `Resources` module
 
-```xml
-<!-- ******************************************
-  Definition of Resources
-*********************************************** -->
-  <module name="Resources">
-    <group name="include">
-      <list name="includeList">
-        <item value="SpecificEntities-modex.xml/resources-fre"/>
-      </list>
-    </group>
+This module describes linguistic resources that are loaded at   initialization time and that can be referenced from the process units using their name. Each one is described in a group that has a name and and a class which is the id of the C++ class used to instantiate it.
 
-    <group name="FsaStringsPool">
-      <param key="mainKeys" value="globalFsaAccess"/>
-    </group>
-    <group name="flatcharchart" class="FlatTokenizerCharChart">
-      <param key="charFile" value="LinguisticProcessings/fre/tokenizerAutomaton-fre.chars.tok"/>
-    </group>
-    <group name="mainDictionary" class="EnhancedAnalysisDictionary">
-      <param key="accessKeys" value="globalFsaAccess"/>
-      <param key="dictionaryValuesFile" value="LinguisticProcessings/fre/dicoDat-fre.dat"/>
-    </group>
-    <group name="globalFsaAccess" class="FsaAccess">
-      <param key="keyFile" value="LinguisticProcessings/fre/dicoKey-fre.dat"/>
-    </group>
-    <group name="dictionaryCode" class="DictionaryCode">
-      <param key="codeFile" value="LinguisticProcessings/fre/code-fre.dat"/>
-      <param key="codeListFile" value="LinguisticProcessings/fre/codesList-fre.dat"/>
-    </group>
-    <group name="idiomaticExpressionsRecognizer" class="AutomatonRecognizer">
-      <param key="rules" value="LinguisticProcessings/fre/idiomaticExpressions-fre.bin"/>
-    </group>
-    <group name="trigramMatrix" class="TrigramMatrix">
-      <param key="trigramFile" value="Disambiguation/trigramMatrix-fre.dat"/>
-    </group>
-    <group name="bigramMatrix" class="BigramMatrix">
-      <param key="bigramFile" value="Disambiguation/bigramMatrix-fre.dat"/>
-    </group>
-    <group name="stopList" class="StopList">
-      <param key="file" value="LinguisticProcessings/StopLists/stopList-fre.dat"/>
-    </group>
-    <group name="frequencyDictionary" class="CompactDict16">
-      <param key="dictionaryKey" value="Reformulation/frequency-dico-fre-keys.dat"/>
-      <param key="dictionaryValues" value="Reformulation/frequency-dico-fre-val.dat"/>
-    </group>
-    <group name="chainMatrix" class="SyntagmDefinitionStructure">
-      <param key="file" value="SyntacticAnalysis/chainsMatrix-fre.bin"/>
-    </group>
-    <group name="pass1HomoSyntagmaticRelationRules" class="AutomatonRecognizer">
-      <param key="rules" value="SyntacticAnalysis/rules-fre-homodeps-pass1.txt.bin"/>
-      <param key="applySameRuleWhileSuccess" value="true"/>
-    </group>
-    <group name="pass2HomoSyntagmaticRelationRules" class="AutomatonRecognizer">
-      <param key="rules" value="SyntacticAnalysis/rules-fre-homodeps-pass2.txt.bin"/>
-      <param key="applySameRuleWhileSuccess" value="true"/>
-    </group>
-    <group name="pass0HomoSyntagmaticRelationRules" class="AutomatonRecognizer">
-      <param key="rules" value="SyntacticAnalysis/rules-fre-homodeps-pass0.txt.bin"/>
-      <param key="applySameRuleWhileSuccess" value="true"/>
-    </group>
-    <group name="pleonasticPronouns" class="AutomatonRecognizer">
-      <param key="rules" value="SyntacticAnalysis/rules-fre-pleonasticPronouns.txt.bin"/>
-      <param key="applySameRuleWhileSuccess" value="true"/>
-    </group>
-    <group name="compoundTensesRules" class="AutomatonRecognizer">
-      <param key="rules" value="SyntacticAnalysis/rules-compoundTense.txt.bin"/>
-      <param key="applySameRuleWhileSuccess" value="true"/>
-    </group>
-    <group name="simplifyAutomatonFirst" class="AutomatonRecognizer">
-      <param key="rules" value="SyntacticAnalysis/simplification-first-rules-fre.txt.bin"/>
-    </group>
-    <group name="simplifyAutomaton" class="AutomatonRecognizer">
-      <param key="rules" value="SyntacticAnalysis/simplification-rules-fre.txt.bin"/>
-    </group>
-    <group name="simplifyAutomatonCoord" class="AutomatonRecognizer">
-      <param key="rules" value="SyntacticAnalysis/rules-fre-coord.bin"/>
-    </group>
-    <group name="simplifyAutomatonLast" class="AutomatonRecognizer">
-      <param key="rules" value="SyntacticAnalysis/simplification-last-rules-fre.txt.bin"/>
-    </group>
-    <group name="heteroSyntagmaticRelationRules" class="AutomatonRecognizer">
-      <param key="rules" value="SyntacticAnalysis/rules-fre-heterodeps.txt.bin"/>
-    </group>
-    <group name="l2rDummyRules" class="AutomatonRecognizer">
-      <param key="rules" value="SyntacticAnalysis/l2rDummy-fre.bin"/>
-    </group>
-    <group name="selectionalPreferences" class="SelectionalPreferences">
-      <param key="file" value="SyntacticAnalysis/selectionalPreferences-fre.bin"/>
-    </group>
-    <group name="automatonCompiler" class="AutomatonRecognizer">
-      <param key="rules" value=""/>
-    </group>
-    <group name="bowTextWriter" class="BowTextWriter"/>
-    <group name="bowTextXmlWriter" class="BowTextXmlWriter"/>
-    <group name="bowTextHandler" class="BowTextHandler"/>
-    <group name="bowDocumentHandler" class="BowDocumentHandler"/>
-    <group name="simpleStreamHandler" class="SimpleStreamHandler"/>
-    <group name="xmlSimpleStreamHandler" class="SimpleStreamHandler"/>    
-    <group name="fullXmlSimpleStreamHandler" class="SimpleStreamHandler"/>    
-    <group name="xmlDocumentHandler" class="xmlDocumentHandler"/>
-  </module>
-</modulesConfig>
-
-```
+Resources are described on a [dedicated page](Linguistic Resources)
 
 ## log4cpp.properties
 This file is  in the log4j format. It allows to setup several categories defined in the C++ code. Each debug message is  emitted  in one category and at one level. If the level set for  this category in the log4cpp.properties file is lower   or equal to this category, then the message is printed on the standard output.
