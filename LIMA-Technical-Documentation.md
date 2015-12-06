@@ -44,6 +44,7 @@ One can include configuration data from external files with the following syntax
         <item value="<filename to include>/<module name to include>"/>
       </list>
     </group>
+```
 
 This must be  placed as a child of a module tag. This will include the content of the target module in the target file into the current module where the include statement is.
 
