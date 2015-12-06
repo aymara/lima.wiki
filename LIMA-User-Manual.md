@@ -88,6 +88,8 @@ line in the `main` group of the `Processors` module:
 
 Linguistic processing steps in LIMA are called Process Units. They are executed one after the other in pipeline. There can be several different pipelines (defined in the configuration files) for different uses. The process units are documented in [a dedicated page](Linguistic-Processing-Steps).
 
+Note that there is dependencies between process units but that these dependencies are not explicit nor automatically checked in the current version. Thus, inactivating one process unit can have as a consequence to make LIMA stop in error or even crash. This will have to be corrected in future versions.
+
 # Creating a Modex: extracting new kind of entities
 
 
