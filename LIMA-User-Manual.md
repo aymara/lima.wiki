@@ -73,7 +73,7 @@ variable `LIMA_CONF` to point to this copy:
 
     mkdir ~/MyLima
     cp -R /usr/share/config/lima ~/MyLima/conf
-    setenv LIMA_CONF=/~/MyLima/conf
+    setenv LIMA_CONF=~/MyLima/conf
 
 Later versions of this manual will describe in details the various
 configuration possibilities, but suppose for now that you don't need the
