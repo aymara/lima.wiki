@@ -34,12 +34,11 @@ LIMA is composed of the following modules:
 
 ## DOWNLOAD and INSTALLATION  
 
-We provide packages for two different Ubuntu GNU/Linux versions and instructions for building from the  source code under GNU/Linux:
+We provide packages for two different Ubuntu GNU/Linux versions and Microsoft Windows. We also provide instructions for building from the source code under GNU/Linux:
 * [Packages for Ubuntu 12.04](install-ubuntu-12.04-packages)
 * [Packages for Ubuntu 14.04](install-ubuntu-14.04-packages)
+* [Packages for MS Windows 64](install-windows64-packages)
 * [Building from source code](install-source-code)
-
-LIMA can also be built and installed from MS Windows but it is somewhat complicated and not tested a lot currently.
 
 LIMA has never been tried under Max OS X, but as it uses only portable libraries and code, it should work. Please report any success or failure !
 
