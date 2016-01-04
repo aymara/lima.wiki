@@ -1,8 +1,8 @@
 # Installing LIMA on Ubuntu 12.04
 
-LIMA uses the [Travis CI](https://travis-ci.org/) continuous integration service to build new packages for each push to its [Github git repository](https://github.com/aymara/lima). These packages are then uploaded to the [Bintray](https://bintray.com/) binary files distribution platform. 
+LIMA uses the [Travis CI](https://travis-ci.org/) continuous integration service to build new Ubuntu 12.04 packages for each push to its [Github git repository](https://github.com/aymara/lima). These packages are then uploaded to the [Bintray](https://bintray.com/) binary files distribution platform. 
 
-Unfortunately, Travis CI gives currently only access to an Ubuntu 12.04 build environement while LIMA depends on some recent software versions that are not natively available. Thus, several steps are needed to fulfil the dependencies of LIMA packages for Ubuntu 12.04. These steps are described below:
+LIMA depends on some recent software versions that are not natively available on the Travis CI Ubuntu 12.04 infrastructure. Thus, several steps are needed to fulfil the dependencies of LIMA packages for Ubuntu 12.04. These steps are described below:
 
 ```bash
 $ sudo add-apt-repository --yes ppa:kubuntu-ppa/backports
