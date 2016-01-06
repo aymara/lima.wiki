@@ -3,7 +3,7 @@ LIMA configuration files are searched in the folder pointed to by the `LIMA_CONF
 
 The main configuration files are `lima-common.xml` and `lima-analysis.xml`. This can be overridden on the command line using the `--common-config-file` and the `--lp-config-file` parameters respectively. `lima-common.xml` defines some general information common to all languages and the names of the files defining language specific data (by default `lima-common-&lt;lang>.xml`  for the *lang* language). `lima-analysis.xml` defines the names of the files describing language specific pipelines and process units (by default `lima-lp-&lt;lang>.xml`  for the lang language). It also defines a mapping between global and language specific pipeline names.
 
-The file that you will mainly have to look at to change the behavior of LIMA  on a given *&lt;lang>* language is `lima-lp-&lt;lang>.xml`.
+The file that you will mainly have to look at to change the behavior of LIMA  on a given *&lt;lang>* language is `lima-lp-<lang>.xml`.
 
 The last configuration file, that can be very helpful to help debugging or to understand the internals of LIMA is the `log4cpp.properties` file. It allows to activate several levels of debugging information.
 
@@ -112,8 +112,8 @@ Note that the destination of  each category (file, standard output, system logs,
 
 # LIMA plugins mechanism
 
-In Lima, plugins are shared libraries that can be loaded dynamically.
-This task is handled by the class `Lima::AmosePluginsManager`.
+In Lima, plugins are shared libraries that can be loaded and linked dynamically.
+This task is handled by the class `Lima::AmosePluginsManager`. It allows to add new process units or resources without having to recompile all LIMA executables.
 
 
 ## AmosePluginsManager

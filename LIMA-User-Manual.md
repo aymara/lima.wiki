@@ -83,7 +83,7 @@ variable`LIMA_CONF` to point to this copy:
     cp -R /usr/share/config/lima ~/MyLima/conf
     setenv LIMA_CONF=~/MyLima/conf
 
-The "[LIMA-Technical-Documentation](LIMA Technical Documentation)" page describes in details the various
+The "[LIMA Technical Documentation](LIMA-Technical-Documentation)" page describes in details the various
 configuration possibilities, but suppose for now that you don't need the
 named entities extracted by LIMA. Then, you only have to disable
 their computing. To do that for English,
