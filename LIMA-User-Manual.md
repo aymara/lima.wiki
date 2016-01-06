@@ -3,6 +3,14 @@
 
 # Installation
 
+## Installers and binary packages
+
+We provide packages for two different Ubuntu GNU/Linux versions and Microsoft Windows. 
+
+* [Packages for Ubuntu 12.04](install-ubuntu-12.04-packages)
+* [Packages for Ubuntu 14.04](install-ubuntu-14.04-packages)
+* [Packages for MS Windows 64](install-windows64-packages)
+
 ## Sources compilation
 
 See the [INSTALL file](https://github.com/aymara/lima/blob/master/INSTALL.md) at the root of LIMA sources.
@@ -11,13 +19,13 @@ See the [INSTALL file](https://github.com/aymara/lima/blob/master/INSTALL.md) at
 # Running LIMA for the first time
 
 Choose UTF-8 encoded text files in one language supported by your LIMA
-version (English in this example) and run the following commands:
+version (English in this example) and run the following commands in a terminal or command prompt:
 
 `cd /path/to/your/text/files/folder`
 
 `analyzeText -l eng file.txt`[^1]
 
-This will write the result of  the analysis on standard output in a modified [CONLL-X format](http://ilk.uvt.nl/conll/#dataformat). The table below is from the previous Web site but adapted for LIMA :
+This will write the result of  the analysis on standard output in a modified [CONLL-X format](http://ilk.uvt.nl/conll/#dataformat). The table below is from the former Web site but adapted for LIMA :
 
 Field number | 	Field name | 	Description 
 ------------ | ------------- | -------------
@@ -27,8 +35,8 @@ Field number | 	Field name | 	Description
 4 |	CPOSTAG |	Coarse-grained part-of-speech tag, where tagset depends on the language. Macro category in LIMA terminology.
 5 |	POSTAG |	Fine-grained part-of-speech tag, where the tagset depends on the language, or identical to the coarse-grained part-of-speech tag if not available.Micro category in LIMA terminology.
 6 |	NE |	The named entity type of this token. An underscore if the token is not a named entity .
-7 |	FEATS |	Unordered set of syntactic and/or morphological features (depending on the particular language), separated by a vertical bar (|), or an underscore if not available. Currently unavailable LIMA.
-8 |	HEAD |	Head of the current token, which is either a value of ID or zero ('0'). Note that depending on the original treebank annotation, there may be multiple tokens with an ID of zero.
+7 |	FEATS |	Unordered set of syntactic and/or morphological features (depending on the particular language), separated by a vertical bar (|), or an underscore if not available. Currently unavailable in LIMA but  the necessary data is internaly available.
+8 |	HEAD | Head of the current token, which is either an ID value, zero ('0') or an underscore to denote the absence of a dependency. Note that depending on the original treebank annotation, there may be multiple tokens with a zero value.
 9 |	DEPREL |	Dependency relation to the HEAD. The set of dependency relations depends on the particular language.
 10 |	PHEAD |	Projective head of current token, which is an underscore as it is not available in LIMA.
 11 |	PDEPREL | Dependency relation to the PHEAD, which is an underscore as it is not available in LIMA.
@@ -69,13 +77,13 @@ API allows to manipulate bags of words.
 
 If you want to configure LIMA for your own needs, you will have to make
 a copy of the configuration directory and define the environment
-variable `LIMA_CONF` to point to this copy:
+variable`LIMA_CONF` to point to this copy:
 
     mkdir ~/MyLima
     cp -R /usr/share/config/lima ~/MyLima/conf
     setenv LIMA_CONF=~/MyLima/conf
 
-Later versions of this manual will describe in details the various
+The "[LIMA-Technical-Documentation](LIMA Technical Documentation)" page describes in details the various
 configuration possibilities, but suppose for now that you don't need the
 named entities extracted by LIMA. Then, you only have to disable
 their computing. To do that for English,
@@ -98,7 +106,7 @@ Note that there is dependencies between process units but that these dependencie
 A Modex ("Module d'Extraction") is a set of compiled regular
 expression-like rules with their accompanying configuration file. It is
 the base tool in Lima for various things, including idiomatic expression
-recognizing and named entities extraction but also syntactic analysis.
+recognizing and named entities extraction but also parsing.
 You can create you own Modexes to extract entities specific to your
 application. For example, Twitter ids and Twitter hash tags are not
 natively supported by Lima. So, if your application is targeted at
@@ -108,13 +116,13 @@ them.
 Preparing resources folder
 --------------------------
 
-In the current version, all Lima resources, including Modex binary rules
+In the current version, all Lima resources, including Modex binary rule
 files, must be under the same parent directory. So, to use you own
 Modex, you will have either to copy your files under the installation
 resource directory, as root if you use RPM or DEB packages, or to copy
 all the resources in a directory of your own and define the
 `LIMA_RESOURCES` environment variable to point to this one. In this user
-manual , we will use this second solution:
+manual, we will use this second solution:
 
     cp -R /usr/share/apps/lima/resources ~/MyLima/resources
     setenv LIMA_RESOURCES=~/MyLima/resources
@@ -126,17 +134,15 @@ TwitterModex
 
 There is only one configuration file for all languages supported by the
 Modex (e.g.: `Twitter-modex.xml`). It must be installed in the
-`LIMA_CONF` folder. It contains:
+`LIMA_CONF` folder. It contains three modules defining:
 
--   a groups and entity types definition module;
-
--   a processing units (processUnit) definition module;
-
--   for each language, a resources to use definition module;
+-   groups and entity types;
+-   processing units (processUnit);
+-   resources to use for each language;
 
 #### Groups and Types
 
-This first module, named entities contains a group for each entities
+This first module, named "entities" contains a group for each entities
 group and, in this group, the list (named entityList) of the entity
 types. For example:
 
@@ -357,5 +363,4 @@ BoW API.
     is the number of threads you want to run.
 
 [^2]: this will be defined in a later version of this document.
-    Currently, you can use the values L\_NOM\_PROPRE for English and
-    L\_NC\_GEN for French.
+    Currently, you can use the values NNP for English and NPP for French.
