@@ -157,7 +157,7 @@ The class `Lima::DynamicLibrariesManager` publicly inherits from `Singleton<Dyna
 
 An instance of that class is responsible for the dynamic loading of shared libraries that are passed to it. Indeed, it provides a method `loadLibrary(const std::string& libname)` for that task. 
 
-This class use the Qt `[QLibrary](http://doc.qt.io/qt-5/qlibrary.html)` class to dynamically load libraries in a portable way. In order to prevent loading a library multiple times, it holds a map, called `m_handles`, where the key is the library name and the value is the instance of QLibrary class.
+This class use the Qt [`QLibrary`](http://doc.qt.io/qt-5/qlibrary.html) class to dynamically load libraries in a portable way. In order to prevent loading a library multiple times, it holds a map, called `m_handles`, where the key is the library name and the value is the instance of QLibrary class.
 
 
 ## Usage
