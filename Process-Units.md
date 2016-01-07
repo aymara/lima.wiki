@@ -20,8 +20,9 @@ For each process unit, we describe:
 
 **Configuration:**
 
-| **Parameters** | |
-|charChart | The identifier of a resource of class FlatTokenizerCharChart |
+Parameters |
+charChart | The identifier of a resource of class FlatTokenizerCharChart 
+
 
 ```xml
       <param key="charChart" value="flatcharchart"/>
