@@ -20,7 +20,8 @@ For each process unit, we describe:
 
 **Configuration:**
 
-Parameters |
+Parameters | 
+--- | ---
 charChart | The identifier of a resource of class FlatTokenizerCharChart 
 
 
