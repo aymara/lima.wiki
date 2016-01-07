@@ -94,7 +94,7 @@ line in the `main` group of the `Processors` module:
 
 # Linguistic processing steps
 
-Linguistic processing steps in LIMA are called Process Units. They are executed one after the other in pipeline. There can be several different pipelines (defined in the configuration files) for different uses. The process units are documented in [a dedicated page](Linguistic-Processing-Steps).
+Linguistic processing steps in LIMA are called process units. They are executed one after the other in pipeline. There can be several different pipelines (defined in the configuration files) for different uses. The process units functions are described in [a dedicated page](Linguistic-Processing-Steps). They also have a [reference documentation page](Process-Units).
 
 Note that there is dependencies between process units but that these dependencies are not explicit nor automatically checked in the current version. Thus, inactivating one process unit can have as a consequence to make LIMA stop in error or even crash. This will have to be corrected in future versions.
 
@@ -192,14 +192,8 @@ these parameters are:
 -   onlyOneSuccessPerType: (yes or no, optional) Defaults to no;
 -   storeInData: (default to empty string)
 
-<!-- -->
-
-    <group name="TwitterRecognition" class="ApplyRecognizer">
-          <param key="automaton" value="TwitterRules"/>
-          <param key="applyOnGraph" value="AnalysisGraph"/>
-          <param key="useSentenceBounds" value="no"/>
-    </group>
-
+The details of each process unit inputs, outputs, dependencies and configuration are described in their [reference documentation page](Process-Units).
+    
 #### Resources
 
 The resources definition modules for each language are called

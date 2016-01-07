@@ -1,7 +1,7 @@
 # LIMA configuration files
 LIMA configuration files are searched in the folder pointed to by the `LIMA_CONF` environment variable. If it is not defined, they are searched in the `/usr/share/lima/conf` folder (under GNU/Linux). This can be overridden on the command line using the `--config-dir` parameter.
 
-The main configuration files are `lima-common.xml` and `lima-analysis.xml`. This can be overridden on the command line using the `--common-config-file` and the `--lp-config-file` parameters respectively. `lima-common.xml` defines some general information common to all languages and the names of the files defining language specific data (by default `lima-common-&lt;lang>.xml`  for the *lang* language). `lima-analysis.xml` defines the names of the files describing language specific pipelines and process units (by default `lima-lp-&lt;lang>.xml`  for the lang language). It also defines a mapping between global and language specific pipeline names.
+The main configuration files are `lima-common.xml` and `lima-analysis.xml`. This can be overridden on the command line using the `--common-config-file` and the `--lp-config-file` parameters respectively. `lima-common.xml` defines some general information common to all languages and the names of the files defining language specific data (by default `lima-common-&lt;lang>.xml`  for the *lang* language). `lima-analysis.xml` defines the names of the files describing language specific pipelines and [process units](Process-Units) (by default `lima-lp-&lt;lang>.xml`  for the lang language). It also defines a mapping between global and language specific pipeline names.
 
 The file that you will mainly have to look at to change the behavior of LIMA  on a given *&lt;lang>* language is `lima-lp-<lang>.xml`.
 
@@ -54,18 +54,18 @@ This must be  placed as a child of a module tag. This will include the content o
 
 ## lima-lp-&lt;lang>.xml
 
-This is the file defining all processing done during linguistic analysis and  the resources they use. It contains  two modules: `Processors` for pipelines and process units and `Resources` for the linguistic resources.
+This is the file defining all processing done during linguistic analysis and  the resources they use. It contains  two modules: `Processors` for pipelines and [process units](Process-Units) and `Resources` for the linguistic resources.
 
 ### The `Processors` module
 
 It contains several groups in four categories:
 
 1. Definition of pipelines
-2. Definition of process units
+2. Definition of [process units](Process-Units)
 3. Definition of loggers
 4. Definition of dumpers
 
-In fact loggers and dumpers are kind of process units but with a special role, respectively to write log messages tracing the results of some process units and to write or print final results.
+In fact loggers and dumpers are kind of [process units](Process-Units) but with a special role, respectively to write log messages tracing the results of some [process units](Process-Units) and to write or print final results.
 
 Each group has a name and a class, which is the identifier of the C++ class to instantiate using the dedicated factory.
  
@@ -73,7 +73,7 @@ The pipeline groups are  all of the class `ProcessUnitPipeline`:
 ```xml
     <group name="main" class="ProcessUnitPipeline" >
 ```
-They contain one list named `processUnitSequence` whose items are the names  of process units, loggers and  dumpers. When a pipeline is selected (`main` by default or the one selected with the `--pipeline=` or `-p`option), its elements are executed in sequence. There is no check of the possible dependencies between units. This is the role of the user to define coherent sequences. Please refer to [process units reference documentation](Process-Units) for details about the role, dependencies, and configuration of each process unit.
+They contain one list named `processUnitSequence` whose items are the names  of [process units](Process-Units), loggers and  dumpers. When a pipeline is selected (`main` by default or the one selected with the `--pipeline=` or `-p`option), its elements are executed in sequence. There is no check of the possible dependencies between units. This is the role of the user to define coherent sequences. Please refer to [process units reference documentation](Process-Units) for details about the role, dependencies, and configuration of each process unit.
 
 The beginning of   the `main` pipeline at the time of this writing is: 
 ```xml
@@ -98,7 +98,7 @@ All other `Processors` groups have parameters specific to each class. Some of th
 
 ### The `Resources` module
 
-This module describes linguistic resources that are loaded at   initialization time and that can be referenced from the process units using their name. Each one is described in a group that has a name and and a class which is the id of the C++ class used to instantiate it.
+This module describes linguistic resources that are loaded at   initialization time and that can be referenced from the [process units](Process-Units) using their name. Each one is described in a group that has a name and and a class which is the id of the C++ class used to instantiate it.
 
 Resources are described on a [dedicated page](Linguistic-Resources)
 
@@ -113,7 +113,7 @@ Note that the destination of  each category (file, standard output, system logs,
 # LIMA plugins mechanism
 
 In Lima, plugins are shared libraries that can be loaded and linked dynamically.
-This task is handled by the class `Lima::AmosePluginsManager`. It allows to add new process units or resources without having to recompile all LIMA executables.
+This task is handled by the class `Lima::AmosePluginsManager`. It allows to add new [process units](Process-Units) or resources without having to recompile all LIMA executables.
 
 
 ## AmosePluginsManager

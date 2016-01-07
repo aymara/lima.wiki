@@ -1,9 +1,29 @@
 # Process units documentation 
 
+The core of LIMA is the execution of process units in pipeline. This page is the technical documentation of each process unit available in the standard LIMA distribution. Thanks to its plugins mechanism, LIMA can be extended with new features. These will have their own documentation.
+
+For each process unit, we describe:
+* class: the identifier used to instantiate the corresponding C++ class;
+* goal: the description of thi process unit role;
+* inputs: the state of the LIMA data structures necessary to run this process unit;
+* outputs: the state of the LIMA data structures after the execution of this process unit;
+* configuration: the parameters available to modify the behavior of this processs unit;
+
+
 ## FlatTokenizer
+
+**Class:** FlatTokenizer
+
+**Inputs:**
+
+**Outputs:**
+
+**Configuration:**
+
+| **Parameters** | |
+|charChart | The identifier of a resource of class FlatTokenizerCharChart |
+
 ```xml
-    <group name="flattokenizer" class="FlatTokenizer">
-      <param key="automatonFile" value="LinguisticProcessings/fre/tokenizerAutomaton-fre.tok"/>
       <param key="charChart" value="flatcharchart"/>
     </group>
 ```
