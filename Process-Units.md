@@ -4,11 +4,11 @@ The core of LIMA is the execution of process units in pipeline. This page is the
 
 For each process unit, we describe:
 * class: the identifier used to instantiate the corresponding C++ class;
-* goal: the description of this process unit role;
-* inputs: the state of the LIMA data structures necessary to run this process unit;
-* outputs: the state of the LIMA data structures after the execution of this process unit;
-* configuration: the parameters available to modify the behavior of this processs unit;
-
+* role: the description of this process unit role;
+* inputs: the state of the LIMA data structures necessary to run this process unit and the parameters available to modify the behavior of this processs unit;
+* outputs: the kind of data written to files or standard output;
+* preconditions: the sate of the data structures that must be reached before running this process unit;
+* effects: the changes made to the LIMA data structures by the execution of this process unit. 
 
 ## FlatTokenizer
 
