@@ -4,7 +4,7 @@ The core of LIMA is the execution of process units in pipeline. This page is the
 
 For each process unit, we describe:
 * class: the identifier used to instantiate the corresponding C++ class;
-* goal: the description of thi process unit role;
+* goal: the description of this process unit role;
 * inputs: the state of the LIMA data structures necessary to run this process unit;
 * outputs: the state of the LIMA data structures after the execution of this process unit;
 * configuration: the parameters available to modify the behavior of this processs unit;
@@ -14,23 +14,44 @@ For each process unit, we describe:
 
 **Class:** FlatTokenizer
 
-**Inputs:**
+**Role:**
+The role of this process unit is to split the input text in tokens. It uses for this an automaton allowing a rich behavior, far away a simple tokenization on white spaces. It is usually the first element of the pipeline.
 
-**Outputs:**
-
-**Configuration:**
+**Inputs:** an AnalysisContent containing the initial text.
 
 Parameters |  |
 --- | --- |
-charChart | The identifier of a resource of class FlatTokenizerCharChart |
+automatonFile | the path to the tokenization automaton file to use, relative to the main resources folder |
+charChart | The name of a group in the Resources module. This defines a resource of class FlatTokenizerCharChart with a parameter named charFile giving the path to the chars chart file to use, relative to the main resources folder |
+
+**Outputs:** an AnalysisContent
+
+**Preconditions:** the AnalysisContent must contain an AnalysisData of type LimaStringText named "Text"
+
+**Effects:** the AnalysisContent will contain an AnalysisData of type AnalysisGraph named "AnalysisGraph" which is a linear graph (a string) containing one vertex for each detected token.
 
 
-```xml
-      <param key="charChart" value="flatcharchart"/>
-    </group>
-```
 
 ## RegexMatcher
+
+**Class:** RegexMatcher
+
+**Role:**
+The role of this process unit is to .
+
+**Inputs:**
+
+Parameters |  |
+--- | --- |
+ |  |
+ |  |
+
+**Outputs:** 
+
+**Preconditions:** 
+
+**Effects:** 
+
 ```xml
     <group name="regexmatcher" class="RegexMatcher">
       <map name="regexes">
@@ -41,6 +62,25 @@ charChart | The identifier of a resource of class FlatTokenizerCharChart |
 ```
 
 ## SimpleWord
+
+**Class:** SimpleWord
+
+**Role:**
+The role of this process unit is to .
+
+**Inputs:**
+
+Parameters |  |
+--- | --- |
+ |  |
+ |  |
+
+**Outputs:** 
+
+**Preconditions:** 
+
+**Effects:** 
+
 ```xml
     <group name="simpleWord" class="SimpleWord">
             <param key="dictionary" value="mainDictionary"/>
@@ -51,6 +91,25 @@ charChart | The identifier of a resource of class FlatTokenizerCharChart |
 ```
 
 ## CoreferencesSolving
+
+**Class:** CoreferencesSolving
+
+**Role:**
+The role of this process unit is to .
+
+**Inputs:**
+
+Parameters |  |
+--- | --- |
+ |  |
+ |  |
+
+**Outputs:** 
+
+**Preconditions:** 
+
+**Effects:** 
+
 ```xml
     <group name="coreferencesSolving" class="CoreferencesSolving">
       <param key="scope" value="3" />
@@ -155,7 +214,26 @@ charChart | The identifier of a resource of class FlatTokenizerCharChart |
     </group>
 ```
 
-## ProcessUnit
+## WordSenseDisambiguation
+
+**Class:** WordSenseDisambiguation
+
+**Role:**
+The role of this process unit is to .
+
+**Inputs:**
+
+Parameters |  |
+--- | --- |
+ |  |
+ |  |
+
+**Outputs:** 
+
+**Preconditions:** 
+
+**Effects:** 
+
 ```xml
     <group name="wordSenseDisambiguation" class="WordSenseDisambiguation" >
       <!--param key="mode" value="b_Romanseval_most_frequent"/>     
@@ -187,7 +265,26 @@ charChart | The identifier of a resource of class FlatTokenizerCharChart |
     </group>
 ```
 
-## ProcessUnit
+## HyphenWordAlternatives
+
+**Class:** HyphenWordAlternatives
+
+**Role:**
+The role of this process unit is to .
+
+**Inputs:**
+
+Parameters |  |
+--- | --- |
+ |  |
+ |  |
+
+**Outputs:** 
+
+**Preconditions:** 
+
+**Effects:** 
+
 ```xml
     <group name="hyphenWordAlternatives" class="HyphenWordAlternatives">
       <param key="dictionary" value="mainDictionary"/>
@@ -196,7 +293,26 @@ charChart | The identifier of a resource of class FlatTokenizerCharChart |
     </group>
 ```
 
-## ProcessUnit
+## GeoEntitiesTagger
+
+**Class:** GeoEntitiesTagger
+
+**Role:**
+The role of this process unit is to .
+
+**Inputs:**
+
+Parameters |  |
+--- | --- |
+ |  |
+ |  |
+
+**Outputs:** 
+
+**Preconditions:** 
+
+**Effects:** 
+
 ```xml
     <group name="geoEntities" class="GeoEntitiesTagger">
       <param key="charChart" value="flatcharchart"/>
@@ -217,7 +333,26 @@ charChart | The identifier of a resource of class FlatTokenizerCharChart |
     </group>
 ```
 
-## ProcessUnit
+## ApplyRecognizer
+
+**Class:** ApplyRecognizer
+
+**Role:**
+The role of this process unit is to .
+
+**Inputs:**
+
+Parameters |  |
+--- | --- |
+ |  |
+ |  |
+
+**Outputs:** 
+
+**Preconditions:** 
+
+**Effects:** 
+
 ```xml
     <group name="idiomaticAlternatives" class="ApplyRecognizer">
       <param key="automaton" value="idiomaticExpressionsRecognizer"/>
@@ -226,7 +361,26 @@ charChart | The identifier of a resource of class FlatTokenizerCharChart |
     </group>
 ```
 
-## ProcessUnit
+## DefaultProperties
+
+**Class:** DefaultProperties
+
+**Role:**
+The role of this process unit is to .
+
+**Inputs:**
+
+Parameters |  |
+--- | --- |
+ |  |
+ |  |
+
+**Outputs:** 
+
+**Preconditions:** 
+
+**Effects:** 
+
 ```xml
     <group name="defaultProperties" class="DefaultProperties">
       <param key="dictionary" value="mainDictionary"/>
@@ -239,7 +393,26 @@ charChart | The identifier of a resource of class FlatTokenizerCharChart |
     </group>
 ```
 
-## ProcessUnit
+## SimpleDefaultProperties
+
+**Class:** SimpleDefaultProperties
+
+**Role:**
+The role of this process unit is to .
+
+**Inputs:**
+
+Parameters |  |
+--- | --- |
+ |  |
+ |  |
+
+**Outputs:** 
+
+**Preconditions:** 
+
+**Effects:** 
+
 ```xml
     <group name="simpleDefaultProperties" class="SimpleDefaultProperties">
       <list name="defaultCategories">
@@ -248,7 +421,26 @@ charChart | The identifier of a resource of class FlatTokenizerCharChart |
     </group>
 ```
 
-## ProcessUnit
+## ViterbiPosTagger
+
+**Class:** ViterbiPosTagger
+
+**Role:**
+The role of this process unit is to .
+
+**Inputs:**
+
+Parameters |  |
+--- | --- |
+ |  |
+ |  |
+
+**Outputs:** 
+
+**Preconditions:** 
+
+**Effects:** 
+
 ```xml
     <group name="viterbiPostagger-freq" class="ViterbiPosTagger">
       <param key="trigramFile" value="Disambiguation/trigramMatrix-fre.dat"/>
@@ -279,7 +471,26 @@ charChart | The identifier of a resource of class FlatTokenizerCharChart |
     </group>
 ```
 
-## ProcessUnit
+## SvmToolPosTagger
+
+**Class:** SvmToolPosTagger
+
+**Role:**
+The role of this process unit is to .
+
+**Inputs:**
+
+Parameters |  |
+--- | --- |
+ |  |
+ |  |
+
+**Outputs:** 
+
+**Preconditions:** 
+
+**Effects:** 
+
 ```xml
     <group name="SvmToolPosTagger" class="SvmToolPosTagger">
       <param key="model" value="Disambiguation/SVMToolModel-fre/lima"/>
@@ -290,7 +501,26 @@ charChart | The identifier of a resource of class FlatTokenizerCharChart |
     </group>
 ```
 
-## ProcessUnit
+## DynamicSvmToolPosTagger
+
+**Class:** DynamicSvmToolPosTagger
+
+**Role:**
+The role of this process unit is to .
+
+**Inputs:**
+
+Parameters |  |
+--- | --- |
+ |  |
+ |  |
+
+**Outputs:** 
+
+**Preconditions:** 
+
+**Effects:** 
+
 ```xml
     <group name="DynamicSvmToolPosTagger" class="DynamicSvmToolPosTagger">
       <param key="model" value="Disambiguation/SVMToolModel-fre/lima"/>
@@ -301,7 +531,26 @@ charChart | The identifier of a resource of class FlatTokenizerCharChart |
     </group>
 ```
 
-## ProcessUnit
+## SentenceBoundariesFinder
+
+**Class:** SentenceBoundariesFinder
+
+**Role:**
+The role of this process unit is to .
+
+**Inputs:**
+
+Parameters |  |
+--- | --- |
+ |  |
+ |  |
+
+**Outputs:** 
+
+**Preconditions:** 
+
+**Effects:** 
+
 ```xml
     <group name="sentenceBoundariesFinder" class="SentenceBoundariesFinder">
       <param key="graph" value="PosGraph"/>
@@ -311,7 +560,26 @@ charChart | The identifier of a resource of class FlatTokenizerCharChart |
     </group>
 ```
 
-## ProcessUnit
+## SyntacticAnalyzerChains
+
+**Class:** SyntacticAnalyzerChains
+
+**Role:**
+The role of this process unit is to .
+
+**Inputs:**
+
+Parameters |  |
+--- | --- |
+ |  |
+ |  |
+
+**Outputs:** 
+
+**Preconditions:** 
+
+**Effects:** 
+
 ```xml
     <group name="syntacticAnalyzerChains" class="SyntacticAnalyzerChains">
       <param key="chainMatrix" value="chainMatrix"/>
@@ -320,7 +588,26 @@ charChart | The identifier of a resource of class FlatTokenizerCharChart |
     </group>
 ```
 
-## ProcessUnit
+## SyntacticAnalyzerNoChains
+
+**Class:** SyntacticAnalyzerNoChains
+
+**Role:**
+The role of this process unit is to .
+
+**Inputs:**
+
+Parameters |  |
+--- | --- |
+ |  |
+ |  |
+
+**Outputs:** 
+
+**Preconditions:** 
+
+**Effects:** 
+
 ```xml
     <!-- syntacticAnalyzerNoChains replaces syntacticAnalyzerChains. It is an
     experimental module used to test if LIMA analysis works without nominal and
@@ -335,14 +622,52 @@ charChart | The identifier of a resource of class FlatTokenizerCharChart |
     </group>
 ```
 
-## ProcessUnit
+## SyntacticAnalyzerDisamb
+
+**Class:** SyntacticAnalyzerDisamb
+
+**Role:**
+The role of this process unit is to .
+
+**Inputs:**
+
+Parameters |  |
+--- | --- |
+ |  |
+ |  |
+
+**Outputs:** 
+
+**Preconditions:** 
+
+**Effects:** 
+
 ```xml
     <group name="syntacticAnalyzerDisamb" class="SyntacticAnalyzerDisamb">
       <param key="depGraphMaxBranchingFactor" value="100"/>
     </group>
 ```
 
-## ProcessUnit
+## SyntacticAnalyzerDeps
+
+**Class:** SyntacticAnalyzerDeps
+
+**Role:**
+The role of this process unit is to .
+
+**Inputs:**
+
+Parameters |  |
+--- | --- |
+ |  |
+ |  |
+
+**Outputs:** 
+
+**Preconditions:** 
+
+**Effects:** 
+
 ```xml
     <group name="syntacticAnalyzerDeps" class="SyntacticAnalyzerDeps">
       <list name="actions">
@@ -356,7 +681,26 @@ charChart | The identifier of a resource of class FlatTokenizerCharChart |
     </group>
 ```
 
-## ProcessUnit
+## SyntacticAnalyzerSimplify
+
+**Class:** SyntacticAnalyzerSimplify
+
+**Role:**
+The role of this process unit is to .
+
+**Inputs:**
+
+Parameters |  |
+--- | --- |
+ |  |
+ |  |
+
+**Outputs:** 
+
+**Preconditions:** 
+
+**Effects:** 
+
 ```xml
     <group name="syntacticAnalyzerSimplifyFirst" class="SyntacticAnalyzerSimplify">
       <param key="simplifyAutomaton" value="simplifyAutomatonFirst"/>
@@ -372,7 +716,26 @@ charChart | The identifier of a resource of class FlatTokenizerCharChart |
     </group>
 ```
 
-## ProcessUnit
+## SyntacticAnalyzerDepsHetero
+
+**Class:** SyntacticAnalyzerDepsHetero
+
+**Role:**
+The role of this process unit is to .
+
+**Inputs:**
+
+Parameters |  |
+--- | --- |
+ |  |
+ |  |
+
+**Outputs:** 
+
+**Preconditions:** 
+
+**Effects:** 
+
 ```xml
     <group name="syntacticAnalyzerDepsHetero" class="SyntacticAnalyzerDepsHetero">
       <param key="rules" value="heteroSyntagmaticRelationRules"/>
@@ -415,7 +778,26 @@ charChart | The identifier of a resource of class FlatTokenizerCharChart |
     </group>
 ```
 
-## ProcessUnit
+## StatusLogger
+
+**Class:** StatusLogger
+
+**Role:**
+The role of this process unit is to .
+
+**Inputs:**
+
+Parameters |  |
+--- | --- |
+ |  |
+ |  |
+
+**Outputs:** 
+
+**Preconditions:** 
+
+**Effects:** 
+
 ```xml
     <group name="beginStatusLogger" class="StatusLogger">
       <param key="outputFile" value="beginStatus-fre.log"/>
@@ -426,7 +808,26 @@ charChart | The identifier of a resource of class FlatTokenizerCharChart |
     </group>
 ```
 
-## ProcessUnit
+## SpecificEntitiesXmlLogger
+
+**Class:** SpecificEntitiesXmlLogger
+
+**Role:**
+The role of this process unit is to .
+
+**Inputs:**
+
+Parameters |  |
+--- | --- |
+ |  |
+ |  |
+
+**Outputs:** 
+
+**Preconditions:** 
+
+**Effects:** 
+
 ```xml
     <group name="specificEntitiesXmlLogger" class="SpecificEntitiesXmlLogger">
       <param key="outputSuffix" value=".se.xml"/>
@@ -441,7 +842,26 @@ charChart | The identifier of a resource of class FlatTokenizerCharChart |
     </group>
 ```
 
-## ProcessUnit
+## FullTokenXmlLogger
+
+**Class:** FullTokenXmlLogger
+
+**Role:**
+The role of this process unit is to .
+
+**Inputs:**
+
+Parameters |  |
+--- | --- |
+ |  |
+ |  |
+
+**Outputs:** 
+
+**Preconditions:** 
+
+**Effects:** 
+
 ```xml
     <group name="fullTokenXmlLoggerTokenizer" class="FullTokenXmlLogger">
       <param key="outputSuffix" value=".tokenizer.xml"/>
@@ -457,7 +877,26 @@ charChart | The identifier of a resource of class FlatTokenizerCharChart |
     </group>
 ```
 
-## ProcessUnit
+## SentenceBoundariesXmlLogger
+
+**Class:** SentenceBoundariesXmlLogger
+
+**Role:**
+The role of this process unit is to .
+
+**Inputs:**
+
+Parameters |  |
+--- | --- |
+ |  |
+ |  |
+
+**Outputs:** 
+
+**Preconditions:** 
+
+**Effects:** 
+
 ```xml
     <group name="sentenceBoundariesXmlLogger" class="SentenceBoundariesXmlLogger">
       <param key="outputSuffix" value=".sentences.xml"/>
@@ -467,14 +906,52 @@ charChart | The identifier of a resource of class FlatTokenizerCharChart |
     </group>    
 ```
 
-## ProcessUnit
+## WordSenseXmlLogger0
+
+**Class:** WordSenseXmlLogger
+
+**Role:**
+The role of this process unit is to .
+
+**Inputs:**
+
+Parameters |  |
+--- | --- |
+ |  |
+ |  |
+
+**Outputs:** 
+
+**Preconditions:** 
+
+**Effects:** 
+
 ```xml
     <group name="wordSenseXmlLogger" class="WordSenseXmlLogger">
       <param key="outputSuffix" value=".senses.xml"/>
     </group>
 ```
 
-## ProcessUnit
+## DisambiguatedGraphXmlLogger
+
+**Class:** DisambiguatedGraphXmlLogger
+
+**Role:**
+The role of this process unit is to .
+
+**Inputs:**
+
+Parameters |  |
+--- | --- |
+ |  |
+ |  |
+
+**Outputs:** 
+
+**Preconditions:** 
+
+**Effects:** 
+
 ```xml
     <group name="disambiguatedGraphXmlLogger" class="DisambiguatedGraphXmlLogger">
       <param key="outputSuffix" value=".disambiguated.xml"/>
@@ -482,7 +959,26 @@ charChart | The identifier of a resource of class FlatTokenizerCharChart |
     </group>
 ```
 
-## ProcessUnit
+## DebugSyntacticAnalysisLogger
+
+**Class:** DebugSyntacticAnalysisLogger
+
+**Role:**
+The role of this process unit is to .
+
+**Inputs:**
+
+Parameters |  |
+--- | --- |
+ |  |
+ |  |
+
+**Outputs:** 
+
+**Preconditions:** 
+
+**Effects:** 
+
 ```xml
     <group name="debugSyntacticAnalysisLogger-chains" class="DebugSyntacticAnalysisLogger">
       <param key="outputSuffix" value=".syntanal.chains.txt"/>
@@ -495,7 +991,26 @@ charChart | The identifier of a resource of class FlatTokenizerCharChart |
     </group>
 ```
 
-## ProcessUnit
+## DotGraphWriter
+
+**Class:** DotGraphWriter
+
+**Role:**
+The role of this process unit is to .
+
+**Inputs:**
+
+Parameters |  |
+--- | --- |
+ |  |
+ |  |
+
+**Outputs:** 
+
+**Preconditions:** 
+
+**Effects:** 
+
 ```xml
     <group name="dotGraphWriter-beforepos" class="DotGraphWriter">
       <param key="graph" value="AnalysisGraph"/>
@@ -527,7 +1042,26 @@ charChart | The identifier of a resource of class FlatTokenizerCharChart |
     </group>
 ```
 
-## ProcessUnit
+## CorefSolvingLogger
+
+**Class:** CorefSolvingLogger
+
+**Role:**
+The role of this process unit is to .
+
+**Inputs:**
+
+Parameters |  |
+--- | --- |
+ |  |
+ |  |
+
+**Outputs:** 
+
+**Preconditions:** 
+
+**Effects:** 
+
 ```xml
     <group name="corefLogger" class="CorefSolvingLogger">
       <param key="outputSuffix" value=".wh"/>
@@ -546,7 +1080,26 @@ charChart | The identifier of a resource of class FlatTokenizerCharChart |
     </group>
 ```
 
-## ProcessUnit
+## DotDependencyGraphWriter
+
+**Class:** DotDependencyGraphWriter
+
+**Role:**
+The role of this process unit is to .
+
+**Inputs:**
+
+Parameters |  |
+--- | --- |
+ |  |
+ |  |
+
+**Outputs:** 
+
+**Preconditions:** 
+
+**Effects:** 
+
 ```xml
     <group name="dotDepGraphWriter" class="DotDependencyGraphWriter">
       <param key="outputMode" value="SentenceBySentence"/> <!-- Valid values: FullGraph,SentenceBySentence -->
@@ -570,7 +1123,26 @@ charChart | The identifier of a resource of class FlatTokenizerCharChart |
     </group>
 ```
 
-## ProcessUnit
+## AnnotDotGraphWriter
+
+**Class:** AnnotDotGraphWriter
+
+**Role:**
+The role of this process unit is to .
+
+**Inputs:**
+
+Parameters |  |
+--- | --- |
+ |  |
+ |  |
+
+**Outputs:** 
+
+**Preconditions:** 
+
+**Effects:** 
+
 ```xml
     <group name="annotDotGraphWriter" class="AnnotDotGraphWriter">
       <param key="graph" value="PosGraph"/>
@@ -578,14 +1150,52 @@ charChart | The identifier of a resource of class FlatTokenizerCharChart |
     </group>
 ```
 
-## ProcessUnit
+## LinearTextRepresentationLogger
+
+**Class:** LinearTextRepresentationLogger
+
+**Role:**
+The role of this process unit is to .
+
+**Inputs:**
+
+Parameters |  |
+--- | --- |
+ |  |
+ |  |
+
+**Outputs:** 
+
+**Preconditions:** 
+
+**Effects:** 
+
 ```xml
     <group name="linearTextRepresentationLogger" class="LinearTextRepresentationLogger">
       <param key="outputSuffix" value=".ltr"/>
     </group>
 ```
 
-## ProcessUnit
+## SyntacticAnalysisXmlLogger
+
+**Class:** SyntacticAnalysisXmlLogger
+
+**Role:**
+The role of this process unit is to .
+
+**Inputs:**
+
+Parameters |  |
+--- | --- |
+ |  |
+ |  |
+
+**Outputs:** 
+
+**Preconditions:** 
+
+**Effects:** 
+
 ```xml
     <group name="syntacticAnalysisXmlLogger" class="SyntacticAnalysisXmlLogger">
       <param key="outputSuffix" value=".sa.xml"/>
@@ -626,7 +1236,26 @@ charChart | The identifier of a resource of class FlatTokenizerCharChart |
     </group>
 ```
 
-## ProcessUnit
+## BowDumper
+
+**Class:** BowDumper
+
+**Role:**
+The role of this process unit is to .
+
+**Inputs:**
+
+Parameters |  |
+--- | --- |
+ |  |
+ |  |
+
+**Outputs:** 
+
+**Preconditions:** 
+
+**Effects:** 
+
 ```xml
     <group name="bowDumper" class="BowDumper">
       <param key="handler" value="bowTextWriter"/>
@@ -736,7 +1365,26 @@ charChart | The identifier of a resource of class FlatTokenizerCharChart |
     </group>
 ```
 
-## ProcessUnit
+## GeoDumper
+
+**Class:** GeoDumper
+
+**Role:**
+The role of this process unit is to .
+
+**Inputs:**
+
+Parameters |  |
+--- | --- |
+ |  |
+ |  |
+
+**Outputs:** 
+
+**Preconditions:** 
+
+**Effects:** 
+
 ```xml
     <group name="geoDumper" class="GeoDumper">
       <param key="handler" value="simpleStreamHandler"/>
@@ -744,19 +1392,76 @@ charChart | The identifier of a resource of class FlatTokenizerCharChart |
     </group>
 ```
 
-## ProcessUnit
+## SimpleXmlDumper
+
+**Class:** SimpleXmlDumper
+
+**Role:**
+The role of this process unit is to .
+
+**Inputs:**
+
+Parameters |  |
+--- | --- |
+ |  |
+ |  |
+
+**Outputs:** 
+
+**Preconditions:** 
+
+**Effects:** 
+
 ```xml
     <group name="simpleXmlDumper" class="SimpleXmlDumper">
       <param key="handler" value="xmlSimpleHandler"/>
     </group>
 ```
 
-## ProcessUnit
+## NullDumper
+
+**Class:** NullDumper
+
+**Role:**
+The role of this process unit is to .
+
+**Inputs:**
+
+Parameters |  |
+--- | --- |
+ |  |
+ |  |
+
+**Outputs:** 
+
+**Preconditions:** 
+
+**Effects:** 
+
 ```xml
     <group name="NullDumper" class="NullDumper"/>
 ```
 
-## ProcessUnit
+## AnnotationGraphXmlDumper
+
+**Class:** AnnotationGraphXmlDumper
+
+**Role:**
+The role of this process unit is to .
+
+**Inputs:**
+
+Parameters |  |
+--- | --- |
+ |  |
+ |  |
+
+**Outputs:** 
+
+**Preconditions:** 
+
+**Effects:** 
+
 ```xml
     <group name="agXmlDumper" class="AnnotationGraphXmlDumper">
       <param key="handler" value="xmlSimpleStreamHandler"/>
@@ -784,21 +1489,78 @@ charChart | The identifier of a resource of class FlatTokenizerCharChart |
     </group>
 ```
 
-## ProcessUnit
+## FullXmlDumper
+
+**Class:** FullXmlDumper
+
+**Role:**
+The role of this process unit is to .
+
+**Inputs:**
+
+Parameters |  |
+--- | --- |
+ |  |
+ |  |
+
+**Outputs:** 
+
+**Preconditions:** 
+
+**Effects:** 
+
 ```xml
     <group name="fullXmlDumper" class="FullXmlDumper">
       <param key="handler" value="fullXmlSimpleStreamHandler"/>
     </group>
 ```
 
-## ProcessUnit
+## posGraphXmlDumper
+
+**Class:** posGraphXmlDumper
+
+**Role:**
+The role of this process unit is to .
+
+**Inputs:**
+
+Parameters |  |
+--- | --- |
+ |  |
+ |  |
+
+**Outputs:** 
+
+**Preconditions:** 
+
+**Effects:** 
+
 ```xml
     <group name="posGraphXmlDumper" class="posGraphXmlDumper">
       <param key="handler" value="xmlSimpleStreamHandler"/>
     </group>
 ```
 
-## ProcessUnit
+## ConllDumper
+
+**Class:** ConllDumper
+
+**Role:**
+The role of this process unit is to .
+
+**Inputs:**
+
+Parameters |  |
+--- | --- |
+ |  |
+ |  |
+
+**Outputs:** 
+
+**Preconditions:** 
+
+**Effects:** 
+
 ```xml
     <group name="conllDumper" class="ConllDumper">
       <param key="outputSuffix" value=".conll"/>
@@ -806,7 +1568,26 @@ charChart | The identifier of a resource of class FlatTokenizerCharChart |
     </group>
 ```
 
-## ProcessUnit
+## TextDumper
+
+**Class:** TextDumper
+
+**Role:**
+The role of this process unit is to .
+
+**Inputs:**
+
+Parameters |  |
+--- | --- |
+ |  |
+ |  |
+
+**Outputs:** 
+
+**Preconditions:** 
+
+**Effects:** 
+
 ```xml
     <group name="textDumper" class="TextDumper">
       <param key="outputSuffix" value=".out"/>
@@ -814,14 +1595,52 @@ charChart | The identifier of a resource of class FlatTokenizerCharChart |
     </group>
 ```
 
-## ProcessUnit
+## LTRDumper
+
+**Class:** LTRDumper
+
+**Role:**
+The role of this process unit is to .
+
+**Inputs:**
+
+Parameters |  |
+--- | --- |
+ |  |
+ |  |
+
+**Outputs:** 
+
+**Preconditions:** 
+
+**Effects:** 
+
 ```xml
     <group name="ltrDumper" class="LTRDumper">
       <param key="handler" value="simpleStreamHandler"/>
     </group>
 ```
 
-## ProcessUnit
+## DepTripleDumper
+
+**Class:** DepTripleDumper
+
+**Role:**
+The role of this process unit is to .
+
+**Inputs:**
+
+Parameters |  |
+--- | --- |
+ |  |
+ |  |
+
+**Outputs:** 
+
+**Preconditions:** 
+
+**Effects:** 
+
 ```xml
     <group name="depTripleDumper" class="DepTripleDumper">
       <param key="handler" value="simpleStreamHandler"/>
@@ -856,7 +1675,26 @@ charChart | The identifier of a resource of class FlatTokenizerCharChart |
     </group>
 ```
 
-## ProcessUnit
+## EasyXmlDumper
+
+**Class:** EasyXmlDumper
+
+**Role:**
+The role of this process unit is to .
+
+**Inputs:**
+
+Parameters |  |
+--- | --- |
+ |  |
+ |  |
+
+**Outputs:** 
+
+**Preconditions:** 
+
+**Effects:** 
+
 ```xml
     <group name="easyXmlDumper" class="EasyXmlDumper">
       <param key="handler" value="simpleStreamHandler"/>
