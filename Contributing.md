@@ -1,0 +1,1 @@
+This page explains how to contribute code or data to LIMA.
