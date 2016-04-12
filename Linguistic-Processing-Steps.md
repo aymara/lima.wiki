@@ -267,13 +267,16 @@ The parsing rules are not all in a single rules file. In fact , they are not eve
 Install python3 if needed.
 
 Install python setuptools at version 9.1 (our NLTK copy is not compatible with the newest one):
+
     pip install setuptools==9.1
 
-Clone knowledgesrl;
+Clone knowledgesrl:
+
     git clone git@github.com:aymara/knowledgesrl.git --recursive
     cd knowledgesrl
 
 Install dependencies:
+
     pip install -r dependencies.txt
 
 Install WordNet from NLTK data:
