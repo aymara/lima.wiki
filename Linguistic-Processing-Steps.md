@@ -242,17 +242,17 @@ Task Description : The dependency analysis is based on syntactic rules that allo
 
 The dependency relations are stored in a dedicated data structure (named DepGraph in AnalysisData) which is a Boost graph containing a node for each PosGraph node and an edge for each dependency relation found. The sole property of edges is the name of the dependency they support.
 
->         @PrepComp:(@NomCommun|@Inc) (@AdverbePositifDansChaineNominale|@AdjPost|@DetNum|@PrepComp|@NomPropre){0-3} 
->            (@NomPropre)?:((@DetIndef)? @Determinant)? (@AdverbePositifDansChaineNominale|@AdjPren|@Prefixe){0-n} 
->            ((@Prenom){0-n} (de (la)?)?)? (@NomCommun|@NomPropre|@Inc|$ADJ-ADJ)
->           :COMPDUNOM:
->         +!GovernorOf(left.1,"SUBSUBJUX")
->         +SecondUngovernedBy(right.4,left.1,"ANY")
->         +SecondUngovernedBy(trigger.1,right.4,"ANY")
->         +CreateRelationBetween(right.4,left.1,"COMPDUNOM")
->         +CreateRelationBetween(trigger.1,right.4,"PREPSUB")
->         =>AddRelationInGraph()
->         =<ClearStoredRelations()
+         @PrepComp:(@NomCommun|@Inc) (@AdverbePositifDansChaineNominale|@AdjPost|@DetNum|@PrepComp|@NomPropre){0-3} 
+            (@NomPropre)?:((@DetIndef)? @Determinant)? (@AdverbePositifDansChaineNominale|@AdjPren|@Prefixe){0-n} 
+            ((@Prenom){0-n} (de (la)?)?)? (@NomCommun|@NomPropre|@Inc|$ADJ-ADJ)
+           :COMPDUNOM:
+         +!GovernorOf(left.1,"SUBSUBJUX")
+         +SecondUngovernedBy(right.4,left.1,"ANY")
+         +SecondUngovernedBy(trigger.1,right.4,"ANY")
+         +CreateRelationBetween(right.4,left.1,"COMPDUNOM")
+         +CreateRelationBetween(trigger.1,right.4,"PREPSUB")
+         =>AddRelationInGraph()
+         =<ClearStoredRelations()
 
 The listing above shows a rule used to identify noun complement, as in `chat vraiment bête de la très gentille voisine`. In this case, this rule will create the relationship COMPDUNOM from 'voisine' to 'chat' as can be seen in the figure below.
 
@@ -267,14 +267,14 @@ The parsing rules are not all in a single rules file. In fact , they are not eve
 Install python3 if needed.
 
 Install python setuptools at version 9.1 (our NLTK copy is not compatible with the newest one):
-> pip install setuptools==9.1
+    pip install setuptools==9.1
 
 Clone knowledgesrl;
-> git clone git@github.com:aymara/knowledgesrl.git --recursive
-> cd knowledgesrl
+    git clone git@github.com:aymara/knowledgesrl.git --recursive
+    cd knowledgesrl
 
 Install dependencies:
-> pip install -r dependencies.txt
+    pip install -r dependencies.txt
 
 Install WordNet from NLTK data:
 
