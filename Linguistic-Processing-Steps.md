@@ -277,10 +277,10 @@ Install dependencies:
 > pip install -r dependencies.txt
 
 Install WordNet from NLTK data:
->    python3
->    >>> import nltk
->    >>> nltk.download()
->    Downloader> d wordnet
+    python3
+    >>> import nltk
+    >>> nltk.download()
+    Downloader> d wordnet
 
 In `lima-lp-eng.xml`, replace the string "(path to knowledgesrl)" by the right path:
 >    <group name="srl" class="ExternalProcessUnit">
