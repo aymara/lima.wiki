@@ -183,38 +183,38 @@ Resources used: Disambiguiation matrices: bigrams and trigrams
 
 Task Description: This task is to select valid category(ies) available among all the grammatical categories from morphological analysis. For this matrices of categories trigrams and bigrams weighted by their frequency are used. These matrices are derived from an annotated text. The program allows to keep either all possible categories or only the most probable one.
 
-    > ex: "La belle porte le voile."
-    >
-    >     1 | La | le#DET
-    >     4 | belle | belle#NC
-    >     10 | porte | porter#V
-    >     16 | le | le#DET
-    >     19 | voile | voile#NC
-    >     24 | . | .#PONCTU_FORTE
-    >
-    > This example is interesting because it is very ambiguous. 'belle' 
-    > can be ADJ or NC, 'porte' can be NC or V and 'voile' can be NC or V. 
-    > Syntax only is not enough to solve the ambiguity, since there are 
-    > two possible interpretations both grammatically valid: a beautiful 
-    > woman wearing a veil, or a beautiful door hiding something. This 
-    > interpretation is more difficult but the sentence structure is 
-    > correct. 
-    >
-    > Here we configured the POS Tagger so it keeps only the most common 
-    > option. 
-    >
-    > Let's now look at: "La belle porte le retient." Here 'retient' cannot 
-    > be NC but verb only.
-    >
-    >     1 | La | le#DET
-    >     4 | belle | bel#ADJ
-    >     10 | porte | porte#NC
-    >     16 | le | le#PRON
-    >     19 | retient | retenir#V
-    >     26 | . | .#PONCTU_FORTE
-    >
-    > The example shows that the task of disambiguation is a global one. 
-    > 'retient' can only be a verb, then 'porte' becomes NC and 'beautiful' ADJ.
+> ex: "La belle porte le voile."
+>
+>     1 | La | le#DET
+>     4 | belle | belle#NC
+>     10 | porte | porter#V
+>     16 | le | le#DET
+>     19 | voile | voile#NC
+>     24 | . | .#PONCTU_FORTE
+>
+> This example is interesting because it is very ambiguous. 'belle' 
+> can be ADJ or NC, 'porte' can be NC or V and 'voile' can be NC or V. 
+> Syntax only is not enough to solve the ambiguity, since there are 
+> two possible interpretations both grammatically valid: a beautiful 
+> woman wearing a veil, or a beautiful door hiding something. This 
+> interpretation is more difficult but the sentence structure is 
+> correct. 
+>
+> Here we configured the POS Tagger so it keeps only the most common 
+> option. 
+>
+> Let's now look at: "La belle porte le retient." Here 'retient' cannot 
+> be NC but verb only.
+>
+>     1 | La | le#DET
+>     4 | belle | bel#ADJ
+>     10 | porte | porte#NC
+>     16 | le | le#PRON
+>     19 | retient | retenir#V
+>     26 | . | .#PONCTU_FORTE
+>
+> The example shows that the task of disambiguation is a global one. 
+> 'retient' can only be a verb, then 'porte' becomes NC and 'beautiful' ADJ.
 
 In case of a disambiguation error, one of the first things to verify is that expected bigrams and trigrams provided are present in the disambiguation matrix. If this is not the case, the training corpus must be enriched with sentences containing the new n-grams.
 
@@ -261,6 +261,39 @@ Note the use of the constraint `!GovernorOf` which verifies that the name that w
 The parsing rules are not all in a single rules file. In fact , they are not even in a single all ProcessUnit (pipeline element). The rules are divided into several ProcessUnit and several actions in each of them for clarity or because some dependencies are required to be found before another to provide support for the analysis.
 
 ![](resources/test6.sa.png)
+
+## Semantic Role Labeling (SRL)
+
+Install python3 if needed.
+
+Install python setuptools at version 9.1 (our NLTK copy is not compatible with the newest one):
+> pip install setuptools==9.1
+
+Clone knowledgesrl;
+> git clone git@github.com:aymara/knowledgesrl.git --recursive
+> cd knowledgesrl
+
+Install dependencies:
+> pip install -r dependencies.txt
+
+Install WordNet from NLTK data:
+> python3
+> >>> import nltk
+> >>> nltk.download()
+> Downloader> d wordnet
+
+In `lima-lp-eng.xml`, replace the string "(path to knowledgesrl)" by the right path:
+>    <group name="srl" class="ExternalProcessUnit">
+>      <param key="dumper" value="conllDumperToFile"/>
+>      <param key="inputSuffix" value=".conll"/>
+>      <param key="outputSuffix" value=".conll.srl"/>
+>      <param key="command" value="(path to knowledgesrl)/src/main.py --conll_input %1 --conll_output %2"/>
+>      <param key="loader" value="srlLoader"/>
+>    </group>
+
+And activate the modules `VerbNetRecognition` and `srl` in the pipeline you want to use (`main` by default).
+
+
 
 # Linguistic Resources
 
