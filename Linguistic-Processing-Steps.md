@@ -183,7 +183,7 @@ Resources used: Disambiguiation matrices: bigrams and trigrams
 
 Task Description: This task is to select valid category(ies) available among all the grammatical categories from morphological analysis. For this matrices of categories trigrams and bigrams weighted by their frequency are used. These matrices are derived from an annotated text. The program allows to keep either all possible categories or only the most probable one.
 
-> ex: "La belle porte le voile."
+Example: "La belle porte le voile."
 >
 >     1 | La | le#DET
 >     4 | belle | belle#NC
@@ -191,30 +191,30 @@ Task Description: This task is to select valid category(ies) available among all
 >     16 | le | le#DET
 >     19 | voile | voile#NC
 >     24 | . | .#PONCTU_FORTE
->
-> This example is interesting because it is very ambiguous. 'belle' 
-> can be ADJ or NC, 'porte' can be NC or V and 'voile' can be NC or V. 
-> Syntax only is not enough to solve the ambiguity, since there are 
-> two possible interpretations both grammatically valid: a beautiful 
-> woman wearing a veil, or a beautiful door hiding something. This 
-> interpretation is more difficult but the sentence structure is 
-> correct. 
->
-> Here we configured the POS Tagger so it keeps only the most common 
-> option. 
->
-> Let's now look at: "La belle porte le retient." Here 'retient' cannot 
-> be NC but verb only.
->
+
+This example is interesting because it is very ambiguous. 'belle' 
+can be ADJ or NC, 'porte' can be NC or V and 'voile' can be NC or V. 
+Syntax only is not enough to solve the ambiguity, since there are 
+two possible interpretations both grammatically valid: a beautiful 
+woman wearing a veil, or a beautiful door hiding something. This 
+interpretation is more difficult but the sentence structure is 
+correct. 
+
+Here we configured the POS Tagger so it keeps only the most common 
+option. 
+
+Let's now look at: "La belle porte le retient." Here 'retient' cannot 
+be NC but verb only.
+
 >     1 | La | le#DET
 >     4 | belle | bel#ADJ
 >     10 | porte | porte#NC
 >     16 | le | le#PRON
 >     19 | retient | retenir#V
 >     26 | . | .#PONCTU_FORTE
->
-> The example shows that the task of disambiguation is a global one. 
-> 'retient' can only be a verb, then 'porte' becomes NC and 'beautiful' ADJ.
+
+The example shows that the task of disambiguation is a global one. 
+'retient' can only be a verb, then 'porte' becomes NC and 'beautiful' ADJ.
 
 In case of a disambiguation error, one of the first things to verify is that expected bigrams and trigrams provided are present in the disambiguation matrix. If this is not the case, the training corpus must be enriched with sentences containing the new n-grams.
 
@@ -277,10 +277,10 @@ Install dependencies:
 > pip install -r dependencies.txt
 
 Install WordNet from NLTK data:
-> python3
-> >>> import nltk
-> >>> nltk.download()
-> Downloader> d wordnet
+>    python3
+>    >>> import nltk
+>    >>> nltk.download()
+>    Downloader> d wordnet
 
 In `lima-lp-eng.xml`, replace the string "(path to knowledgesrl)" by the right path:
 >    <group name="srl" class="ExternalProcessUnit">
