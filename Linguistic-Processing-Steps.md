@@ -277,19 +277,21 @@ Install dependencies:
 > pip install -r dependencies.txt
 
 Install WordNet from NLTK data:
+
     python3
     >>> import nltk
     >>> nltk.download()
     Downloader> d wordnet
 
 In `lima-lp-eng.xml`, replace the string "(path to knowledgesrl)" by the right path:
->    <group name="srl" class="ExternalProcessUnit">
->      <param key="dumper" value="conllDumperToFile"/>
->      <param key="inputSuffix" value=".conll"/>
->      <param key="outputSuffix" value=".conll.srl"/>
->      <param key="command" value="(path to knowledgesrl)/src/main.py --conll_input %1 --conll_output %2"/>
->      <param key="loader" value="srlLoader"/>
->    </group>
+
+    <group name="srl" class="ExternalProcessUnit">
+      <param key="dumper" value="conllDumperToFile"/>
+      <param key="inputSuffix" value=".conll"/>
+      <param key="outputSuffix" value=".conll.srl"/>
+      <param key="command" value="(path to knowledgesrl)/src/main.py --conll_input %1 --conll_output %2"/>
+      <param key="loader" value="srlLoader"/>
+    </group>
 
 And activate the modules `VerbNetRecognition` and `srl` in the pipeline you want to use (`main` by default).
 
