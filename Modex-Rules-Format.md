@@ -1,49 +1,10 @@
-Traduction
+**DOCUMENT INITIALLY IN FRENCH. TRANSLATION ONGOING, STARTED WITH A RAW TRANSLATION BY AN AUTOMATIC TOOL.**
+
 # Rules format specifications for the construction of phrases recognition automata
 
-### Romaric Besancon
+Initial author: Romaric Besancon
 
-CEA-list` <[romaric.besancon@cea.fr] (mailto: romaric.besancon@cea.fr)> `
-
-Copyright 2005 Romaric Besançon - CEA-LIST
-
-** ** Revision History
----dropoff window
-Revision 0.1 | February 7, 2005 | Revised by: RB
-resumption of preliminary specification document (in LaTeX)
-  
-* * *dropoff Window
-
-** ** Table of Contents
-1 \. objective
-2 \. Specifications rules
-    
-
-2.1. Need expressiveness rules
-3 \. Format Rules
-    
-
-3.1. automata formalism describing the context
-    
-
-3.1.1. single units
-3.1.2. Operations on single units
-3.1.3. Terminals of expression
-3.1.4. Type of the expression
-3.1.5. Standardized form of the entity
-3.1.6. Supplements syntax rules file
-3.2. Formal specification rules
-3.3. limitations
-    
-
-3.3.1. Limits expressiveness rules
-3.4. Examples of rules
-    
-
-3.4.1. Rules of named entity recognition
-3.4.2. recognition rules idioms
-
-## 1 \. objective
+## objective
 
 The purpose of this document is the definition of rules declarative format to recognize expressions in a text analyzed (under analysis). This recognition is based on a format of regular expressions that allows the construction of automata for the recognition of particular expressions. These controllers are used in linguistic processing for
 
@@ -53,13 +14,9 @@ The purpose of this document is the definition of rules declarative format to re
 
    * The dependency relationships extraction for parsing
 
-* * *dropoff Window
+## Specifications rules
 
-## 2 \. Specifications rules
-
-* * *dropoff Window
-
-### 2.1. Need expressiveness rules
+### Need expressiveness rules
 
 The elements necessary for defining the rules for the recognition of particulères specific expression are:
 
@@ -105,52 +62,41 @@ The elements necessary for defining the rules for the recognition of particulèr
 
    * Can specify the negation of a kind: if the rule applies when no other rules of the specified type will be applied (to better structure the rules and bypass or easily catch problems).
 
-* * *dropoff Window
-
-## 3 \. Format Rules
+##  Rules Format
 
 To meet the needs of expressiveness rules specified in the previous section, the rules of formality currently used is:
 
 The main separator of the rule is the sign "_: _" A rule is defined by an expression of the type:
 
-_ <trigger> _: _ <left context> _: _ <context right> _: _ <expression type> _: _ <standardized form> _
+    _ <trigger> _: _ <left context> _: _ <context right> _: _ <expression type> _: _ <standardized form> _
 
 The _ <left context> _ and _ <right context> _ using the formalism defined in the following section.
 
 Constraints are added following the rules.
 
-* * *dropoff Window
+### automata formalism describing the context
 
-### 3.1. automata formalism describing the context
+#### single units
 
-* * *dropoff Window
-
-#### 3.1.1. single units
-
-Units | azer
---- | ---
-Simple words | word
-Only grammatical categories | $ CG
-Standardized forms of words | $ lemma CG
-Morphological Properties | t_xx or t_xx
-Classes |classe
-Any word | *
+`Units | azer`
+`--- | ---`
+`Simple words | word`
+`Only grammatical categories | $ CG`
+`Standardized forms of words | $ lemma CG`
+`Morphological Properties | t_xx or t_xx`
+`Classes |classe`
+`Any word | *`
   
-* * *dropoff Window
-
-##### 3.1.1.1. grammatical categories
+##### grammatical categories
 
 grammatical categories are defined using the internal symbolic codes to the system (type L_NOM_COMMUN). The category can only specify a macro-category or macro-pair category / micro category separated by a hyphen. Examples: $ L_NC $ L_NC-L_NC-GEN are correct specification categories.
 
-* * *dropoff Window
 
-##### 3.1.1.2. classes
+##### classes
 
 Classes are explicitly defined in the rules file or an external file with a list of elements of the class. The syntax for defining a class of words is simply class _ _ @ _ = (_ _ unit1, unit2 _ _, _ _ unit3 ...) _ The elements can be any unit defined in the previous section. The comma is the separator between the elements, there is no space after the comma, against, the line breaks are allowed. For parsing, the definition of grammatical categories classes is possible.
 
-* * *dropoff Window
-
-##### 3.1.1.3. morphological
+##### morphological
 
 The morphological properties are identified by the types given to linguistic units by tokeniseur (if given types of output tokeniseur change, these formalisms morphological properties will be modified accordingly).
 
@@ -158,52 +104,44 @@ Type names are prefixed (by convention, the tokeniseur) with "t_" this prefix is
 
 For example, the types defined by the French tokeniseur are:
 
-t_acronym | t_alphanumeric | t_capital | t_capital_1st
---- | --- | --- | ---
-t_capital_small | t_cardinal_roman | t_comma_number | t_dot_number
-t_fraction | t_integer | t_ordinal_integer | t_ordinal_roman
-t_pattern | t_sentence_brk | t_small | t_word_brk
+`t_acronym | t_alphanumeric | t_capital | t_capital_1st`
+`--- | --- | --- | ---`
+`t_capital_small | t_cardinal_roman | t_comma_number | t_dot_number`
+`t_fraction | t_integer | t_ordinal_integer | t_ordinal_roman`
+`t_pattern | t_sentence_brk | t_small | t_word_brk`
   
 The types defined by tokeniseur other languages are also used seamlessly with this rating.
 
 A structured rating types of tokeniseur is also possible (this notation is considered obsolete because it does not consider certain types introduced by the new languages such as Arabic and Chinese, but it is still functional and is still used in rules files, so its specification is retained here).
 
-T_A- | Alphabetical | T_N- | Digital
---- | --- | --- | ---
-T_Ac- | uppercase alphabetical | T_Ni | entire digital
-T_As- | lowercase alphabetical | T_Nc | Digital with commas
-T_A1- | Alphabetical first capital letter | T_Nd | Digital with points
-T_Aa- | Alphabetical acronym | T_Nf | Digital fraction
-> T_Am- | uppercase and lowercase alphabetical | T_NO | Digital ordinal
-T_A-c | Alphabetical Roman numerals Cardinal | T_U | Alphanumeric
-T_A-o | Alphabetical Roman numerals ordinal | T_P | pattern
-T_A-n | No Roman numerals alphabetical | T_W | word break
-| | T_S | break sentence
-  
-* * *dropoff Window
+`T_A- | Alphabetical | T_N- | Digital`
+`--- | --- | --- | ---`
+`T_Ac- | uppercase alphabetical | T_Ni | entire digital`
+`T_As- | lowercase alphabetical | T_Nc | Digital with commas`
+`T_A1- | Alphabetical first capital letter | T_Nd | Digital with points`
+`T_Aa- | Alphabetical acronym | T_Nf | Digital fraction`
+`> T_Am- | uppercase and lowercase alphabetical | T_NO | Digital ordinal`
+`T_A-c | Alphabetical Roman numerals Cardinal | T_U | Alphanumeric`
+`T_A-o | Alphabetical Roman numerals ordinal | T_P | pattern`
+`T_A-n | No Roman numerals alphabetical | T_W | word break`
+`| | T_S | break sentence`
 
-##### 3.1.1.4. Indication of the head of an expression
+##### Indication of the head of an expression
 
 The head of an expression will be indicated by the character _> & _ before the unit identified as the head.
 
 _Exemple: _
-    
-    
-    
-Abundance: $ L_NC & Horn of $ NCFS :: IDIOM: cornucopia
-              
 
-* * *dropoff Window
+    Abundance: $ L_NC & Horn of $ NCFS :: IDIOM: cornucopia
 
-##### 3.1.1.5. Constraints on numerical values
+##### Constraints on numerical values
 
 such constraints are particularly useful for the recognition of dates. They focus on digital forms of numbers and can indicate the desired specific value or range of desired values (between _m_ and _n_), with the following notation: _T_Ni = No or _T_Ni> m <No.
 
 Note: These constraints should be treated as additional constraints on a unit (they would include units of a type other than digital).
 
-* * *dropoff Window
 
-#### 3.1.2. Operations on single units
+#### Operations on single units
 
 In the following table giving the possible operations, the listed elements "elt" are either words or groups (sequences or alternatives).
 
@@ -222,17 +160,14 @@ cardinality of the occurrence of an element between _i_ and an infinite number o
 | Unit} {i-n or (...) {} i-n
 denial of a unit (the negation of a group is not treated, it should be avoided) | ^ unit
   
-* * *dropoff Window
 
-#### 3.1.3. Terminals of expression
+#### Terminals of expression
 
 The indication of which portions of expression are not part of the expression recognition is given by framing these portions of expressions by _ brackets [...] _. These hooks should be placed around the units or entire groups (especially, they also include groups of modifiers indicating optionality of a group).
 
 The trigger can not be part of the expression recognized (we will place the same way brackets around the trigger).
 
-* * *dropoff Window
-
-#### 3.1.4. Type of the expression
+#### Type of the expression
 
 The list of possible types are defined in an external file. Currently, the types of expressions recognized are all put in the same file, whether named entities, idioms, dependency relationships ...
 
@@ -271,9 +206,7 @@ COMPDUNOM | complementary relationship name (cat <\ - Pierre in "Cat Stone")
 SUBSUBJUX | Two juxtaposed nouns in French
 TEMPCOMP | consists Time
   
-* * *dropoff Window
-
-#### 3.1.5. Standardized form of the entity
+#### Standardized form of the entity
 
 The normalized form of the expression is simply given as a string. For types whose standardized form to be calculated, can be given a code indicating how this normalization which must be made. Currently defined codes are:
 
@@ -284,9 +217,7 @@ N_PERSON | standardization of names of persons name, title
   
 In a later version of the rules, they should use the normalization actions.
 
-* * *dropoff Window
-
-##### 3.1.5.1. Constraints and actions
+##### Constraints and actions
 
 Constraints or actions may be attached to the expression recognition rules. Constraints can focus on one or two elements of the rule: they correspond to a function that will be called with the argument or two nodes corresponding elements and returns a boolean. Actions are functions called at the end of the application of the rule, depending on the success of the rule (is that the term was recognized or not). They do not use the elements of the rule. They can optionally use the result by the rule (this is determined to write the function, and is not directly stated in the rule).
 
@@ -337,9 +268,7 @@ The actions are defined following the rules (or in the following lines) by a _ =
 
 As with constraints, supplements can be passed to the function.
 
-* * *dropoff Window
-
-#### 3.1.6. Supplements syntax rules file
+#### Supplements syntax rules file
 
 The use of an escape character (\\) can be introduced in the definition of units syntax characters "() [] {} ^ | @ $ &", without being interpreted.
 
@@ -355,15 +284,10 @@ On the other hand, to allow to make more structured and readable rules files, th
 
    * In order to make it more generic application of the rules, it is possible to associate a default action to all the rules of a file. This is done with the original "_set defaultAction = _" followed by action name.
 
-* * *dropoff Window
-
-### 3.2. Formal specification rules
+### Formal specification rules
 
 The EBNF grammar describing the definition of the rules presented in this section.
-    
-    
-    
-        
+
      <definition> :: = {<rule>}
      <rule> :: = <trigger> ":" <contexteGauche> ""
                            <contexteDroit> ":" <type> ":" <formeNormalisée>
@@ -404,14 +328,10 @@ The EBNF grammar describing the definition of the rules presented in this sectio
      <MorphoNumeric> :: = 'i' | 'c' | 'd' | 'f' | 'o'
             
           
+### limitations
 
-* * *dropoff Window
 
-### 3.3. limitations
-
-* * *dropoff Window
-
-#### 3.3.1. Limits expressiveness rules
+#### Limits expressiveness rules
 
 The formalism defined here do not express:
 
@@ -425,31 +345,22 @@ The formalism defined here do not express:
 
    * The definition of sub-controllers would be a useful tool for the development of rules, but is not implemented.
 
-* * *dropoff Window
+### Examples of rules
 
-### 3.4. Examples of rules
-
-* * *dropoff Window
-
-#### 3.4.1. Rules of named entity recognition
+#### Rules of named entity recognition
 
 Here is an example of a few simple rules for the recognition of the names of French newspapers:
     
-    
-    
-::: ORGANIZATION release:
+     ::: ORGANIZATION release:
      World:: Diplomatic: ORGANIZATION:
      World:: Education: ORGANIZATION:
      World: :: ORGANIZATION:
      Mail :: International: ORGANIZATION:
-     :: Chained Duck: ORGANIZATION:
-            
+     :: Chained Duck: ORGANIZATION:  
 
-Another example of rules more complex for the recognition of names of people:
+Another example of rules more complex for the recognition of names of people: 
     
-    
-    
-Firstname [(@ Title |FunctionTitle)?] ((De | da | the) T_A1?) {1-2}: PERSON: N_PERSON
+     Firstname [(@ Title |FunctionTitle)?] ((De | da | the) T_A1?) {1-2}: PERSON: N_PERSON
      T_A1 [(@ Title |FunctionTitle)]: T_A1 {0-2}: PERSON: N_PERSON
      T_A1 (T_A1 | T_Amh) {0-2} :,FunctionTitle: PERSON: N_PERSON
             
@@ -461,26 +372,19 @@ The second recognizes the names of persons introduced by titles or names of func
 The third recognizes the names of people whose function is set after application (for example, "Sanjiv Sidhu, chairman of i2 Technologies").
 
 Here is another example of rules for the recognition of dates, triggered on the names of days or months:
-    
-    
-    
-# Monday, May 22, 1968
+
+     # Monday, May 22, 1968
      $ L_NC-L_NC_JOUR :: T_Ni> 1 <$ 31 L_NC-L_NC_MOIS (T_Ni> 1000 <3000 | T_Ni> 1 <99) ?: TIMEX: N_DATE
      # May 22, 1968
      # 18 June 40
      # October 31
      $ L_NC-L_NC_MOIS (T_Ni> 1 <31) :( next | last | next | (T_Ni> 1000 <3000 | T_Ni> 1 <99)) ?: TIMEX: N_DATE
-            
 
-* * *dropoff Window
-
-#### 3.4.2. recognition rules idioms
+#### recognition rules idioms
 
 Examples of rules for the recognition of French idioms:
     
-    
-    
-& stop L_V $ $ L_PRON-L_PRON_REFLEXIFPronPrev [$?] :: IDIOM $ V: stop
+     & stop L_V $ $ L_PRON-L_PRON_REFLEXIFPronPrev [$?] :: IDIOM $ V: stop
      + AgreementConstraint (trigger.1, left.1 "PERSON")
      + AgreementConstraint (trigger.1, left.1, "NUMBER")
      as: to: and when (of | of): $ IDIOM Sg: as and when
