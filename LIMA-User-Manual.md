@@ -262,8 +262,8 @@ name\>):
 
 ### The rules files
 
-The full syntax of rules files is described in the document
-lima-modex-rules-format.pdf. Here, we just describe the following
+The full syntax of rules files is described on the 
+[Modex Rules Format](Modex-Rules-Format) page. Here, we just describe the following
 example:
 
     set encoding=utf8
