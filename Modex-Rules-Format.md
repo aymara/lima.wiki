@@ -56,23 +56,22 @@ The main separator of the rule is the colon: "_:_". A rule is defined by the fol
 
 Both the _`<left context>`_ and _`<right context>`_ use the formalism defined in the previous section. Constraints express properties holding between tokens matched by the rule (_e.g._ gender or number agreement) and actions are things to be done in case  of success or failure (_e.g._ creating a names entity or a dependency relation).
 
-### automata formalism for describing contexts
+### Automaton formalism for describing contexts
 
-#### single units
+#### Single units
 
-`Units | azer`
-`--- | ---`
-`Simple words | word`
-`Only grammatical categories | $ CG`
-`Standardized forms of words | $ lemma CG`
-`Morphological Properties | t_xx or t_xx`
-`Classes |classe`
-`Any word | *`
-  
-##### grammatical categories
+| **Units** | **Examples** |
+| --- | --- |
+| Simple words | word |
+| Only grammatical categories | $CATEGORY`
+| Standardized forms of words | $lemma CATEGORY |
+| Morphological Properties | t_xx or t_xx |
+| Classes | classe |
+| Any word | * |
 
-grammatical categories are defined using the internal symbolic codes to the system (type L_NOM_COMMUN). The category can only specify a macro-category or macro-pair category / micro category separated by a hyphen. Examples: $ L_NC $ L_NC-L_NC-GEN are correct specification categories.
+##### Grammatical categories (part of speech tags)
 
+Grammatical categories (or part-of-speech tags or tags) are defined using the symbolic codes internal to the system. The category can specify a macro-category only or a macro-category/micro-category pair separated by a hyphen. Examples: `$NC` or `$NC-NNS` are correct tag specifications.
 
 ##### classes
 
@@ -114,7 +113,7 @@ The head of an expression will be indicated by the character _> & _ before the u
 
 _Exemple: _
 
-    Abundance: $ L_NC & Horn of $ NCFS :: IDIOM: cornucopia
+    Abundance: $ NC & Horn of $ NCFS :: IDIOM: cornucopia
 
 ##### Constraints on numerical values
 
@@ -223,7 +222,7 @@ Example: in the case of reflexive verbs, if you want to make the distinction bet
     
     
     
-stop L_V $ $ L_PRON-L_PRON_REFLEXIFPronPrev [$?] :: IDIOM $ V: stop
+stop V $ $ PRON-PRON_REFLEXIFPronPrev [$?] :: IDIOM $ V: stop
      + AgreementConstraint (trigger.1, left.1 "PERSON")
      + AgreementConstraint (trigger.1, left.1, "NUMBER")
               
@@ -356,17 +355,17 @@ The third recognizes the names of people whose function is set after application
 Here is another example of rules for the recognition of dates, triggered on the names of days or months:
 
      # Monday, May 22, 1968
-     $ L_NC-L_NC_JOUR :: T_Ni> 1 <$ 31 L_NC-L_NC_MOIS (T_Ni> 1000 <3000 | T_Ni> 1 <99) ?: TIMEX: N_DATE
+     $ NC-NC_JOUR :: T_Ni> 1 <$ 31 NC-NC_MOIS (T_Ni> 1000 <3000 | T_Ni> 1 <99) ?: TIMEX: N_DATE
      # May 22, 1968
      # 18 June 40
      # October 31
-     $ L_NC-L_NC_MOIS (T_Ni> 1 <31) :( next | last | next | (T_Ni> 1000 <3000 | T_Ni> 1 <99)) ?: TIMEX: N_DATE
+     $ NC-NC_MOIS (T_Ni> 1 <31) :( next | last | next | (T_Ni> 1000 <3000 | T_Ni> 1 <99)) ?: TIMEX: N_DATE
 
 #### recognition rules idioms
 
 Examples of rules for the recognition of French idioms:
     
-     & stop L_V $ $ L_PRON-L_PRON_REFLEXIFPronPrev [$?] :: IDIOM $ V: stop
+     & stop V $ $ PRON-PRON_REFLEXIFPronPrev [$?] :: IDIOM $ V: stop
      + AgreementConstraint (trigger.1, left.1 "PERSON")
      + AgreementConstraint (trigger.1, left.1, "NUMBER")
      as: to: and when (of | of): $ IDIOM Sg: as and when
