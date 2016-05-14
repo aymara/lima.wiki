@@ -47,13 +47,14 @@ To meet the rules expressiveness needs specified in the previous section, the ru
 
 The main separator of the rule is the colon: "_:_". A rule is defined by the following kind of expression:
 
-    _ <trigger> _: _ <left context> _: _ <right context> _: _ <expression type> _: _ <standardized form> _
-    +< _constraint_ >
-    => < _action on success_ >
+    <trigger> ':' <left context> ':' <right context> ':' <expression type> ':' <standardized form>
+    '+' < constraint >
     ...
-    =< < _action on failure_ >
+    '=>' < action on success >
+    ...
+    '=<' < action on failure >
 
-Both the _ <left context> _ and _ <right context> _ use the formalism defined in the previous section. Constraints express properties holding between tokens matched by the rule (_e.g._ gender or number agreement) and actions are things to be done in case  of success or failure (_e.g._ creating a names entity or a dependency relation).
+Both the _ `<left context>` _ and _ `<right context>` _ use the formalism defined in the previous section. Constraints express properties holding between tokens matched by the rule (_e.g._ gender or number agreement) and actions are things to be done in case  of success or failure (_e.g._ creating a names entity or a dependency relation).
 
 ### automata formalism for describing contexts
 
