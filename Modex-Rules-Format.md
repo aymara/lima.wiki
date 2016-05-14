@@ -6,61 +6,40 @@ Initial author: Romaric Besancon
 
 ## objective
 
-The purpose of this document is the definition of rules declarative format to recognize expressions in a text analyzed (under analysis). This recognition is based on a format of regular expressions that allows the construction of automata for the recognition of particular expressions. These controllers are used in linguistic processing for
+The purpose of this document is the definition of the rules declarative format to recognize expressions in a text under analysis. This recognition is based on a format of regular expressions that allows the construction of automata for the recognition of particular expressions. These controllers are used in linguistic processing for:
 
-   * Recognition of idioms
+   * Recognition of idioms;
+   * Recognition of specific entities such as numbers, dates and named entities;
+   * The dependency relationships extraction for parsing.
 
-   * Recognition of specific entities such as numbers, dates and named entities
+## Rules specification
 
-   * The dependency relationships extraction for parsing
+### Needed rules expressiveness 
 
-## Specifications rules
+The elements that the rules must be able to describe for the recognition of the targeted phenomenons are:
 
-### Need expressiveness rules
-
-The elements necessary for defining the rules for the recognition of particulères specific expression are:
-
-   * A _élément déclencheur_: it is the element that will initiate the recognition process when it appears in a text; it will be chosen as the least common element or the most characteristic expression considered, to avoid too many triggers that do not succeed. The shutter need not be at the beginning of the expression.
-
-   * Left _contextes and droit_ defining expression around the shutter release (the terms "left" and using "right" to refer to contexts "before-seen" and "next": it is also how these terms should be understood in a language like Arabic): these contexts are defined using the near formalism of regular expressions. The elements needed to define these settings are:
-
-     * Recognition units: they can be virtually any property (or property combination) associated with a unit element of the sentence output from the morphological analysis or after disambiguation (a _FullToken_ or _DicoWord_). In practice, the properties that we think are interesting priori for defining the rules are:
-
-       * Simple words: recognition is then done on the simplest surface (direct form of the word in the text or one of its variant spellings obtained during the morphological analysis);
-
-       * The only grammatical categories, eg to take into account the inclusion of one or more adjectives;
-
-       * Standardized Forms of Words: correspondence will then with all inflected word forms (the grammatical category of the word must necessarily be specified, eg "door" will not accept the same inflections if noun or verb ) ;dropoff window
-
-       * Classes, which include a number of words or items (in a list) that share a property that is not identified in the dictionary (this may be the case for the proper names of advertisers, for example ) ;dropoff window
-
-       * Other properties can also be considered, such as semantic or morphological traits (initial capital letter, for example), or constraints on numerical values;
-
-     * Operations on these devices (conventional operations of regular expressions)
-
-       * Some groups of words such as "the" can be considered as a group to handle as a unit;
-
-       * Alternative units or groups "M." or "Sir";
-
-       * The cardinality on the occurrence of a unit or group: we can introduce one or two adverbs in a verbal form composed, but not more than three. We may also need to specify an unlimited cardinality (the limit will then be the limit of the sentence or text, depending on usage).
-
-       * Units or optional groups: This property is a special case of cardinality (at least 0, at most 1 case), but you can keep it for easier writing;
-
-       * Denial of a unit or group: we may want to express a unit is recognized if it does not have some property (eg, any word except for one point).
-
-   * The _type_ expression recognized;
-
-   * The _forme normalisée_ expression (for some entities whose standardized form to be calculated, such as numbers or dates, a code to indicate the type of standardization may also be considered);
-
-   * The _bornes of the recognized expression_ or indication of what words among those recognized are not part of the expression recognized: triggers and context can indeed afford to recognize or describe an entity, not part of this entity;
-
-   * Additional _contraintes_ on certain recognized or between elements of the rule must also be specified (eg, agree in gender constraints in number, person etc.)
-
-   * Possible indication of principal_ _mot of the recognized entity (head of the expression). This indication is particularly useful idioms. An idiom can indeed be flexed and linguistic properties associated with the expression as a whole will be those of the head of the expression (for example, the reflexive form "was wrong" should be recognized as a verbal form the imperfect indicative, word linguistic properties "wrong", head of the expression).
-
-   * An indication of the _relativité Application_ of the rule also useful idioms, this indication is intended to indicate whether the recognition of the rule is absolute (eg "to as" an expression is _always_ idiomatic) where is a possibility to disambiguate in a later phase of treatment ("appointment" may be a compound word or a verb followed by a pronoun).
-
-   * Can specify the negation of a kind: if the rule applies when no other rules of the specified type will be applied (to better structure the rules and bypass or easily catch problems).
+* A _trigger_: it is the element (token) that will initiate the recognition process when it appears in a text; the author should chose it as the least common element or the most characteristic expression considered, to avoid too many triggers that do not succeed. It is not necessarily at the beginning of the expression.
+* Preceding and following _contexts_ defining the expressions around the trigger. We often use the terms "left" and "right" in reference to languages being read left to right (LTR). These contexts are defined using a formalism similar to regular expressions. The elements needed to define these contexts are:
+* Recognition units: they can be virtually any property (or a combination of properties) associated with a token after morphological analysis or after disambiguation. In practice, the properties that we think are _a priori_ interesting for defining the rules are:
+  * Simple words: recognition is then done on the surface form (direct form of the word in the text or one of its variant spellings obtained during the morphological analysis);
+  * Grammatical categories alone, e.g. to take into account the inclusion of one or more adjectives;
+  * Standardized forms of words: the correspondence will then be with all inflected forms of the worf (the grammatical category of the word must necessarily be specified, e.g. "door" will not accept the same inflections if noun or verb); 
+  * Classes, which include a number of words or items (in a list). For example, proper names announcers like "Dr" or "Mr"; 
+  * Other properties can also be considered, such as semantic or morphological traits (initial capital letter, for example), or constraints on numerical values;
+  * Named entity types.
+* Operations on these units (usual regular expressions operations):
+  * Words grouping such as "de la" (in French) can be considered as a group to handle as a unit;
+  * Alternatives for units or groups: "M." or "Sir";
+  * Cardinalities on the occurrence of a unit or group: we can introduce one or two adverbs in a composed verbal form, but not more than three. We may also need to specify an unlimited cardinality (the limit will then be the limit of the sentence or text, depending on usage);
+  * Optional units or groups: This property is a special case of cardinality (at least 0, at most 1 case), but it is kept for easier writing;
+  * Negation of a unit or group: we may want to express a unit is matching if it misses some property (eg, any word except for a dot).
+* The _type_ of the recognized expression;
+* The _normalized form_ of the expression (for some entities whose standardized form needs to be computed, such as numbers or dates, a code to indicate the type of standardization may also be considered);
+* The _boundaries of the recognized expression_ or the indication of what words among those recognized are not part of the recognized expression: triggers and contexts can help to recognize or describe an entity, without being part of this entity;
+* Additional _constraints_ on some elements or between elements can have to be specified (_e.g._, gender, number or person agreement constraints);
+* Optional indication of the expression head word. This indication is particularly useful for idioms. An idiom can indeed be flexed and linguistic properties associated with the expression as a whole will be those of the head of the expression (for example, the reflexive form _se trompait_ (French) should be recognized as a verbal form at the _imparfait de l'indicatif_ tense, the head word being _trompait_;
+* An indication of the _application relativity_ of the rule is also useful idioms. This indication is intended to indicate whether the recognition of the rule is absolute (_e.g._ _au fur et  à mesure_ is _always_ an idiomatic expression) or if it is a possibility that will have to be disambiguated later (_rendez-vous_ may be a compound word or a verb followed by a pronoun);
+* The possibility to indicate the negation of a specific entity type: if the rule applies then no other rules of the specified type will be applied (allows to better structure the rules and to bypass easily some problems).
 
 ##  Rules Format
 
