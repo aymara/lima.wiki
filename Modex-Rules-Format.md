@@ -54,7 +54,7 @@ The main separator of the rule is the colon: "_:_". A rule is defined by the fol
     ...
     '=<' < action on failure >
 
-Both the _ `<left context>` _ and _ `<right context>` _ use the formalism defined in the previous section. Constraints express properties holding between tokens matched by the rule (_e.g._ gender or number agreement) and actions are things to be done in case  of success or failure (_e.g._ creating a names entity or a dependency relation).
+Both the _`<left context>`_ and _`<right context>`_ use the formalism defined in the previous section. Constraints express properties holding between tokens matched by the rule (_e.g._ gender or number agreement) and actions are things to be done in case  of success or failure (_e.g._ creating a names entity or a dependency relation).
 
 ### automata formalism for describing contexts
 
