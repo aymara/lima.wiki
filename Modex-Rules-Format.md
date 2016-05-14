@@ -60,14 +60,14 @@ Both the _`<left context>`_ and _`<right context>`_ use the formalism defined in
 
 #### Single units
 
-| **Units** | **Examples** |
-| --- | --- |
-| Simple words | word |
-| Only grammatical categories | $CATEGORY`
-| Standardized forms of words | $lemma CATEGORY |
-| Morphological Properties | t_xx or t_xx |
-| Classes | classe |
-| Any word | * |
+| **Units**                | **Examples**     |
+| ------------------------ | ---------------- |
+| Simple word              | `cats`           |
+| Tag                      | `$NC`            |
+| Lemma normalized form    | `cat$NC`         |
+| Morphological Properties | `t_alphanumeric` |
+| Classes                  | `@Surnames`      |
+| Any word                 | `*`              |
 
 ##### Grammatical categories (part of speech tags)
 
