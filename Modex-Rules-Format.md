@@ -43,17 +43,19 @@ The elements that the rules must be able to describe for the recognition of the 
 
 ##  Rules Format
 
-To meet the needs of expressiveness rules specified in the previous section, the rules of formality currently used is:
+To meet the rules expressiveness needs specified in the previous section, the rules formalism is:
 
-The main separator of the rule is the sign "_: _" A rule is defined by an expression of the type:
+The main separator of the rule is the colon: "_:_". A rule is defined by the following kind of expression:
 
-    _ <trigger> _: _ <left context> _: _ <context right> _: _ <expression type> _: _ <standardized form> _
+    _ <trigger> _: _ <left context> _: _ <right context> _: _ <expression type> _: _ <standardized form> _
+    +< _constraint_ >
+    => < _action on success_ >
+    ...
+    =< < _action on failure_ >
 
-The _ <left context> _ and _ <right context> _ using the formalism defined in the following section.
+Both the _ <left context> _ and _ <right context> _ use the formalism defined in the previous section. Constraints express properties holding between tokens matched by the rule (_e.g._ gender or number agreement) and actions are things to be done in case  of success or failure (_e.g._ creating a names entity or a dependency relation).
 
-Constraints are added following the rules.
-
-### automata formalism describing the context
+### automata formalism for describing contexts
 
 #### single units
 
