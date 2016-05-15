@@ -73,47 +73,35 @@ Both the _`<left context>`_ and _`<right context>`_ use the formalism defined in
 
 Grammatical categories (or part-of-speech tags or tags) are defined using the symbolic codes internal to the system. The category can specify a macro-category only or a macro-category/micro-category pair separated by a hyphen. Examples: `$NC` or `$NC-NNS` are correct tag specifications.
 
-##### classes
+##### Classes
 
-Classes are explicitly defined in the rules file or an external file with a list of elements of the class. The syntax for defining a class of words is simply class _ _ @ _ = (_ _ unit1, unit2 _ _, _ _ unit3 ...) _ The elements can be any unit defined in the previous section. The comma is the separator between the elements, there is no space after the comma, against, the line breaks are allowed. For parsing, the definition of grammatical categories classes is possible.
+Classes are explicitly defined in the rules file or an external file with the list of elements of the class. The syntax for defining a class of words is simply `@class = ( unit1, unit2 , unit3 ...)` The elements can be any unit defined in the previous section. The comma is the separator between the elements. There is no space after the comma but line breaks are allowed. For parsing, the definition of tags classes is possible.
 
-##### morphological
+To load classes defined in an external file, use the `use` keyword with a relative path   to the file:
 
-The morphological properties are identified by the types given to linguistic units by tokeniseur (if given types of output tokeniseur change, these formalisms morphological properties will be modified accordingly).
+    use filename.classes
 
-Type names are prefixed (by convention, the tokeniseur) with "t_" this prefix is used as to directly recognize the type names in the rules. These types correspond to the inputs "<default>" possible in the tokeniseur PLC.
+##### Morphological properties
 
-For example, the types defined by the French tokeniseur are:
+Morphological properties are described by the types given to linguistic units by the tokenizer.
 
-`t_acronym | t_alphanumeric | t_capital | t_capital_1st`
-`--- | --- | --- | ---`
-`t_capital_small | t_cardinal_roman | t_comma_number | t_dot_number`
-`t_fraction | t_integer | t_ordinal_integer | t_ordinal_roman`
-`t_pattern | t_sentence_brk | t_small | t_word_brk`
-  
-The types defined by tokeniseur other languages are also used seamlessly with this rating.
+Type names are prefixed (by convention in the tokenizer) with `t_`. This prefix is used as to directly recognize the type names in the rules. These types correspond to the values in parentheses in the language tokenizer automaton.
 
-A structured rating types of tokeniseur is also possible (this notation is considered obsolete because it does not consider certain types introduced by the new languages such as Arabic and Chinese, but it is still functional and is still used in rules files, so its specification is retained here).
+For example, the types defined by the French tokenizer are:
 
-`T_A- | Alphabetical | T_N- | Digital`
-`--- | --- | --- | ---`
-`T_Ac- | uppercase alphabetical | T_Ni | entire digital`
-`T_As- | lowercase alphabetical | T_Nc | Digital with commas`
-`T_A1- | Alphabetical first capital letter | T_Nd | Digital with points`
-`T_Aa- | Alphabetical acronym | T_Nf | Digital fraction`
-`> T_Am- | uppercase and lowercase alphabetical | T_NO | Digital ordinal`
-`T_A-c | Alphabetical Roman numerals Cardinal | T_U | Alphanumeric`
-`T_A-o | Alphabetical Roman numerals ordinal | T_P | pattern`
-`T_A-n | No Roman numerals alphabetical | T_W | word break`
-`| | T_S | break sentence`
+| `t_acronym`       | `t_alphanumeric`   | `t_capital`         | `t_capital_1st`   |
+| `t_capital_small` | `t_cardinal_roman` | `t_comma_number`    | `t_dot_number`    |
+| `t_fraction`      | `t_integer`        | `t_ordinal_integer` | `t_ordinal_roman` |
+| `t_pattern`       | `t_sentence_brk`   | `t_small`           | `t_word_brk`      |
+
 
 ##### Indication of the head of an expression
 
-The head of an expression will be indicated by the character _> & _ before the unit identified as the head.
+The head of an expression will be indicated by the character _`&`_ before the unit identified as the head.
 
-_Exemple: _
+_Example: _
 
-    Abundance: $ NC & Horn of $ NCFS :: IDIOM: cornucopia
+    abondance:&corne$NC d'::IDIOM:corne d'abondance
 
 ##### Constraints on numerical values
 
@@ -126,23 +114,16 @@ Note: These constraints should be treated as additional constraints on a unit (t
 
 In the following table giving the possible operations, the listed elements "elt" are either words or groups (sequences or alternatives).
 
-_Opérations_ |
---- | ---
-sequence (one after another) | (elt1 elt2 ...)
-alternative (one or the other) | (elt1 | elt2 | ...)
-optional element | elt?
-  
-cardinality of the occurrence of an element between _i_ and _j_ times
+| _Operations_ | |
+| --- | --- |
+| sequence (one after another) | `(elt1 elt2 ...)` | 
+| alternative (one or the other) | `(elt1 | elt2 | ...)` |
+| optional element | `elt?` |
+| cardinality of the occurrence of an element between _i_ and _j_ times | `elt {i-j}` |
+| cardinality of the occurrence of an element between _i_ and an infinite number of times | `elt{i-n} or (...){i-n}` |
+| negation of a unit (the negation of a group is not handled, it should be avoided) | `^unit` |
 
-| I-j elt {}
-  
-cardinality of the occurrence of an element between _i_ and an infinite number of times
-
-| Unit} {i-n or (...) {} i-n
-denial of a unit (the negation of a group is not treated, it should be avoided) | ^ unit
-  
-
-#### Terminals of expression
+#### Boundaries of the expression
 
 The indication of which portions of expression are not part of the expression recognition is given by framing these portions of expressions by _ brackets [...] _. These hooks should be placed around the units or entire groups (especially, they also include groups of modifiers indicating optionality of a group).
 
@@ -162,40 +143,37 @@ The field type of expression may also contain additional information:
 
 The types of expressions defined for the named entities are:
 
-NUMEX | for numbers and measures
---- | ---
-TIMEX | for dates
-PERSON | for names of persons
-LOCATION | for place names
-ORGANIZATION | for names of organizations
-PRODUCT | to product names
-EVENT | for events
-  
-To idioms, one type is defined: the IDIOM type.
+| NUMEX | for numbers and measures |
+| TIMEX | for dates |
+| PERSON | for names of persons |
+| LOCATION | for place names |
+| ORGANIZATION | for names of organizations |
+| PRODUCT | to product names  |
+| EVENT | for events |
+
+To idioms, one type is defined: the `IDIOM` type.
 
 For syntactical analysis, defined types correspond to different types of dependency relationships considered. Here is a partial list of these relationships:
 
-DETSUB | Relationship between critical and substantive (the -> chat)
---- | ---
-ADJPRENSUB | Relationship between prenominal adjective and noun (much> Cat)
-COMPADJ | Complementary adjective
-COMPADV | Complementary adverb
-ADVADJ | adjective and adverb Relationship
-ADVADV | Relationship between two adverbs
-SUBADJPOST | Relationship between a noun and an adjective postnominal (chat <\ - black)
-COMPDUNOM | complementary relationship name (cat <\ - Pierre in "Cat Stone")
-SUBSUBJUX | Two juxtaposed nouns in French
-TEMPCOMP | consists Time
-  
+| DETSUB | Relationship between critical and substantive (the -> chat) |
+| ADJPRENSUB | Relationship between prenominal adjective and noun (much> Cat) |
+| COMPADJ | Complementary adjective |
+| COMPADV | Complementary adverb |
+| ADVADJ | adjective and adverb Relationship |
+| ADVADV | Relationship between two adverbs |
+| SUBADJPOST | Relationship between a noun and an adjective postnominal (chat <\ - black) |
+| COMPDUNOM | complementary relationship name (cat <\ - Pierre in "Cat Stone") |
+| SUBSUBJUX | Two juxtaposed nouns in French |
+| TEMPCOMP | consists Time |
+
 #### Standardized form of the entity
 
 The normalized form of the expression is simply given as a string. For types whose standardized form to be calculated, can be given a code indicating how this normalization which must be made. Currently defined codes are:
 
-N_DATE | standardization of dates by day, month, year
---- | ---
-N_NUMBER | standardization numbers (calculating the value of numbers in words)
-N_PERSON | standardization of names of persons name, title
-  
+| N_DATE | standardization of dates by day, month, year |
+| N_NUMBER | standardization numbers (calculating the value of numbers in words) |
+| N_PERSON | standardization of names of persons name, title |
+
 In a later version of the rules, they should use the normalization actions.
 
 ##### Constraints and actions
@@ -206,11 +184,11 @@ For readability rules, constraints between elements of a rule and actions are ex
 
 Following the rules (or in the following lines), constraints begin with _ + _ and are written:
 
-+ constraintName (elt1, elt2 "complement")
+    +constraintName (elt1, elt2 "complement")
 
 or
 
-+ constraintName (elt, "complement")
+    +constraintName (elt, "complement")
 
 In the first case, and _elt1_ _elt2_ are the matters dealt with the stress, the complement (in quotes) is optional and can be used to pass additional information to the function.
 
@@ -219,13 +197,12 @@ In the second case, the only _elt_ an element on which door duress.
 The elements are identified by their position in the rule, in two steps: First, the context, which can be _right_ (right background) _left_ (background left) or _trigger_ (trigger) and the position of the word in the context (indicating the positions of words is very limited for the moment: you can only access single elements in context: word groups are counted as one item)
 
 Example: in the case of reflexive verbs, if you want to make the distinction between "I stop", "I arrest you", "you stop me", "you stop") can then be use a rule includes requirements agreed:
-    
-    
-    
-stop V $ $ PRON-PRON_REFLEXIFPronPrev [$?] :: IDIOM $ V: stop
+
+
+    stop V $ $ PRON-PRON_REFLEXIFPronPrev [$?] :: IDIOM $ V: stop
      + AgreementConstraint (trigger.1, left.1 "PERSON")
      + AgreementConstraint (trigger.1, left.1, "NUMBER")
-              
+
 
 where _ @ PronPrev_ is the class of the categories of preverbal pronouns.
 
@@ -309,7 +286,7 @@ The EBNF grammar describing the definition of the rules presented in this sectio
      <MorphoNumeric> :: = 'i' | 'c' | 'd' | 'f' | 'o'
             
           
-### limitations
+### Limitations
 
 
 #### Limits expressiveness rules
