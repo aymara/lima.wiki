@@ -99,7 +99,7 @@ For example, the types defined by the French tokenizer are:
 
 ##### Indication of the head of an expression
 
-The head of an expression will be indicated by the character _`&`_ before the unit identified as the head.
+The head of an expression is indicated by the character _`&`_ before the unit identified as the head.
 
 _Example: _
 
@@ -107,14 +107,11 @@ _Example: _
 
 ##### Constraints on numerical values
 
-such constraints are particularly useful for the recognition of dates. They focus on digital forms of numbers and can indicate the desired specific value or range of desired values (between _m_ and _n_), with the following notation: _T_Ni = No or _T_Ni> m <No.
-
-Note: These constraints should be treated as additional constraints on a unit (they would include units of a type other than digital).
-
+such constraints are particularly useful for the recognition of dates. They focus on digital forms of numbers and can indicate the desired specific value or range of desired values (between _m_ and _n_), with the following notation: `t_integer=n` or `t_integer>m<n`.
 
 #### Operations on single units
 
-In the following table giving the possible operations, the listed elements "elt" are either words or groups (sequences or alternatives).
+The following table gives the possible operations. Elements noted _elt_ are either words or groups (sequences or alternatives).
 
 | _Operations_ | |
 | --- | --- |
@@ -127,56 +124,52 @@ In the following table giving the possible operations, the listed elements "elt"
 
 #### Boundaries of the expression
 
-The indication of which portions of expression are not part of the expression recognition is given by framing these portions of expressions by _ brackets [...] _. These hooks should be placed around the units or entire groups (especially, they also include groups of modifiers indicating optionality of a group).
+Sometimes, one wants to use some tokens in the rules because they are useful to indicate a context but they must not be part of the recognised expression. This is indicated vy surrounding these portions of expressions by brackets `[...]`. These brackets can be placed around single units or complex expressions.
 
-The trigger can not be part of the expression recognized (we will place the same way brackets around the trigger).
+The trigger can itself not be part of the recognized expression. This is also indicating by placing brackets around it.
 
 #### Type of the expression
 
-The list of possible types are defined in an external file. Currently, the types of expressions recognized are all put in the same file, whether named entities, idioms, dependency relationships ...
+The list of possible types is defined in the Modex defintion XML file.
 
-The field type of expression may also contain additional information:
+The type of the expression field may also contain additional information:
 
-   * Linguistic properties associated with the term recognized: these properties are useful when the recognition of expression allowing the creation of a new token (this is the case with idiomatic expressions). The combination of linguistic properties is done by adding the "$" sign after the type of the expression, followed by the code of linguistic properties (must be a numeric code, but compilation of scripts to consider the code symbolic Grace as $ IDIOM NCMS).
+* Linguistic properties associated with the recognized term: these properties are useful when the recognition of the expression allows the creation of a new token (this is the case with idiomatic expressions). The combination of linguistic properties is done by adding the "$" sign after the type of the expression, followed by the code of linguistic properties (this must be a numeric code, but compilation scripts allows to use a symbolic code _à la_ Grace, like `IDIOM$Ncms`);
+* Relativity of the rule application (also useful for idioms). Adding `ABS_` in front of the expression makes it absolute. It is always true regardless of context, then the new token will directly replace the recognized ones without letting the disambiguer make the choice;
+* Negation of the type: Adding `NOT_` before the type of the expression is used to indicate that if the rule applies, then no other rule of the indicated type will be applied with this trigger.
 
-   * Relativity application of the rule (also useful idioms) _ABS__ adding to the expression of the type indicates that this expression is absolute (it is always true regardless of context).
+Some of  the types of expressions defined for the standard named entities are:
 
-   * Type of negation: Adding _NOT__ before the type of the expression used to indicate that if the rule applies, no other rule of the type indicated will be applied with this trigger.
+| | |
+| --- | --- |
+| `NUMBER` | for numbers |
+| `TIME` | for hours |
+| `PERSON` | for person names |
+| `LOCATION` | for place names |
+| `ORGANIZATION` | for names of organizations |
+| `PRODUCT` | for product names  |
+| `EVENT` | for events |
 
-The types of expressions defined for the named entities are:
+For idioms, only one type is defined: `IDIOM`.
 
-| NUMEX | for numbers and measures |
-| TIMEX | for dates |
-| PERSON | for names of persons |
-| LOCATION | for place names |
-| ORGANIZATION | for names of organizations |
-| PRODUCT | to product names  |
-| EVENT | for events |
+For parsing, there is also only one type: `SYNTACTIC_RELATION`. The actual type of the relation is a parameter of the `CreateRelationBetween` action constraint. Here is a partial list of these types:
 
-To idioms, one type is defined: the `IDIOM` type.
-
-For syntactical analysis, defined types correspond to different types of dependency relationships considered. Here is a partial list of these relationships:
-
-| DETSUB | Relationship between critical and substantive (the -> chat) |
-| ADJPRENSUB | Relationship between prenominal adjective and noun (much> Cat) |
-| COMPADJ | Complementary adjective |
-| COMPADV | Complementary adverb |
-| ADVADJ | adjective and adverb Relationship |
-| ADVADV | Relationship between two adverbs |
-| SUBADJPOST | Relationship between a noun and an adjective postnominal (chat <\ - black) |
-| COMPDUNOM | complementary relationship name (cat <\ - Pierre in "Cat Stone") |
-| SUBSUBJUX | Two juxtaposed nouns in French |
-| TEMPCOMP | consists Time |
+| | |
+| --- | --- |
+| `DETSUB` | Relationship between a determiner and asubstantive (the -> chat). Replaced now by the Universal dependency `det` |
+| `ADJPRENSUB` | Relationship between prenominal adjective and noun (beau -> chat) |
+| `COMPADJ` | Adjective complementer |
+| `COMPADV` | Adverb complementer |
+| `ADVADJ` | Relation between an adverb and the adjective it modifies |
+| `ADVADV` | Relation between two adverbs |
+| `SUBADJPOST` | Relationship between a noun and a postnominal adjective (chat <- noir) |
+| `COMPDUNOM` | complementary relationship name (cat <\ - Pierre in "Cat Stone") |
+| `SUBSUBJUX` | Two juxtaposed nouns in French |
+| `TEMPCOMP` | Compound time (now replaced by the Universal Dependencies aux and auxpass) |
 
 #### Standardized form of the entity
 
-The normalized form of the expression is simply given as a string. For types whose standardized form to be calculated, can be given a code indicating how this normalization which must be made. Currently defined codes are:
-
-| N_DATE | standardization of dates by day, month, year |
-| N_NUMBER | standardization numbers (calculating the value of numbers in words) |
-| N_PERSON | standardization of names of persons name, title |
-
-In a later version of the rules, they should use the normalization actions.
+The normalized form of the expression is simply given as a string.
 
 ##### Constraints and actions
 
