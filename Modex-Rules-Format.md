@@ -89,6 +89,8 @@ Type names are prefixed (by convention in the tokenizer) with `t_`. This prefix 
 
 For example, the types defined by the French tokenizer are:
 
+|    |     |     |     |
+|--- | --- | --- | --- |
 | `t_acronym`       | `t_alphanumeric`   | `t_capital`         | `t_capital_1st`   |
 | `t_capital_small` | `t_cardinal_roman` | `t_comma_number`    | `t_dot_number`    |
 | `t_fraction`      | `t_integer`        | `t_ordinal_integer` | `t_ordinal_roman` |
