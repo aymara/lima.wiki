@@ -1,3 +1,28 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Installation](#installation)
+  - [Installers and binary packages](#installers-and-binary-packages)
+  - [Sources compilation](#sources-compilation)
+- [Running LIMA for the first time](#running-lima-for-the-first-time)
+- [Configuring LIMA](#configuring-lima)
+- [Linguistic processing steps](#linguistic-processing-steps)
+- [Creating a Modex: extracting new kind of entities](#creating-a-modex-extracting-new-kind-of-entities)
+  - [Introduction](#introduction)
+  - [Preparing resources folder](#preparing-resources-folder)
+  - [TwitterModex](#twittermodex)
+    - [The configuration file](#the-configuration-file)
+      - [Groups and Types](#groups-and-types)
+      - [Process units](#process-units)
+      - [Resources](#resources)
+      - [A complete configuration file](#a-complete-configuration-file)
+    - [The rules files](#the-rules-files)
+    - [Using your new Modex](#using-your-new-modex)
+- [Integrating LIMA](#integrating-lima)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 > This documents explains how to install, run, configure and integrate
 > into applications LIMA, the CEA LIST Multilingual Analyzer.
 
