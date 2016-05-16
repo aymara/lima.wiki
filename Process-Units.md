@@ -1,3 +1,56 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Process units documentation](#process-units-documentation)
+  - [FlatTokenizer](#flattokenizer)
+  - [RegexMatcher](#regexmatcher)
+  - [SimpleWord](#simpleword)
+  - [CoreferencesSolving](#coreferencessolving)
+  - [WordSenseDisambiguation](#wordsensedisambiguation)
+  - [HyphenWordAlternatives](#hyphenwordalternatives)
+  - [GeoEntitiesTagger](#geoentitiestagger)
+  - [ApplyRecognizer](#applyrecognizer)
+  - [DefaultProperties](#defaultproperties)
+  - [SimpleDefaultProperties](#simpledefaultproperties)
+  - [ViterbiPosTagger](#viterbipostagger)
+  - [SvmToolPosTagger](#svmtoolpostagger)
+  - [DynamicSvmToolPosTagger](#dynamicsvmtoolpostagger)
+  - [SentenceBoundariesFinder](#sentenceboundariesfinder)
+  - [SyntacticAnalyzerChains](#syntacticanalyzerchains)
+  - [SyntacticAnalyzerNoChains](#syntacticanalyzernochains)
+  - [SyntacticAnalyzerDisamb](#syntacticanalyzerdisamb)
+  - [SyntacticAnalyzerDeps](#syntacticanalyzerdeps)
+  - [SyntacticAnalyzerSimplify](#syntacticanalyzersimplify)
+  - [SyntacticAnalyzerDepsHetero](#syntacticanalyzerdepshetero)
+  - [StatusLogger](#statuslogger)
+  - [SpecificEntitiesXmlLogger](#specificentitiesxmllogger)
+  - [FullTokenXmlLogger](#fulltokenxmllogger)
+  - [SentenceBoundariesXmlLogger](#sentenceboundariesxmllogger)
+  - [WordSenseXmlLogger0](#wordsensexmllogger0)
+  - [DisambiguatedGraphXmlLogger](#disambiguatedgraphxmllogger)
+  - [DebugSyntacticAnalysisLogger](#debugsyntacticanalysislogger)
+  - [DotGraphWriter](#dotgraphwriter)
+  - [CorefSolvingLogger](#corefsolvinglogger)
+  - [DotDependencyGraphWriter](#dotdependencygraphwriter)
+  - [AnnotDotGraphWriter](#annotdotgraphwriter)
+  - [LinearTextRepresentationLogger](#lineartextrepresentationlogger)
+  - [SyntacticAnalysisXmlLogger](#syntacticanalysisxmllogger)
+  - [BowDumper](#bowdumper)
+  - [GeoDumper](#geodumper)
+  - [SimpleXmlDumper](#simplexmldumper)
+  - [NullDumper](#nulldumper)
+  - [AnnotationGraphXmlDumper](#annotationgraphxmldumper)
+  - [FullXmlDumper](#fullxmldumper)
+  - [posGraphXmlDumper](#posgraphxmldumper)
+  - [ConllDumper](#conlldumper)
+  - [TextDumper](#textdumper)
+  - [LTRDumper](#ltrdumper)
+  - [DepTripleDumper](#deptripledumper)
+  - [EasyXmlDumper](#easyxmldumper)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 # Process units documentation 
 
 The core of LIMA is the execution of process units in pipeline. This page is the technical documentation of each process unit available in the standard LIMA distribution. Thanks to its plugins mechanism, LIMA can be extended with new features. These will have their own documentation.

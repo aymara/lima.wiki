@@ -1,3 +1,23 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [LIMA configuration files](#lima-configuration-files)
+  - [lima-common-&lt;lang>.xml](#lima-common-&ltlangxml)
+  - [lima-analysis.xml](#lima-analysisxml)
+  - [lima-lp-&lt;lang>.xml](#lima-lp-&ltlangxml)
+    - [The `Processors` module](#the-processors-module)
+    - [The `Resources` module](#the-resources-module)
+  - [log4cpp.properties](#log4cppproperties)
+- [LIMA plugins mechanism](#lima-plugins-mechanism)
+  - [AmosePluginsManager](#amosepluginsmanager)
+  - [Plugins files](#plugins-files)
+  - [DynamicLibrariesManager](#dynamiclibrariesmanager)
+  - [Usage](#usage)
+- [The factories of factories design pattern](#the-factories-of-factories-design-pattern)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 # LIMA configuration files
 LIMA configuration files are searched in the folder pointed to by the `LIMA_CONF` environment variable. If it is not defined, they are searched in the `/usr/share/lima/conf` folder (under GNU/Linux). This can be overridden on the command line using the `--config-dir` parameter.
 

@@ -1,3 +1,28 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Introduction](#introduction)
+- [French linguistic processing](#french-linguistic-processing)
+  - [Tokenization](#tokenization)
+  - [SimpleWord: consulting the dictionary language](#simpleword-consulting-the-dictionary-language)
+  - [HyphenWord : cutting words with dashes](#hyphenword--cutting-words-with-dashes)
+  - [Recognition of idioms](#recognition-of-idioms)
+  - [Handling of unknown words](#handling-of-unknown-words)
+  - [Named entity recognition](#named-entity-recognition)
+  - [Disambiguation (PoS Tagging)](#disambiguation-pos-tagging)
+  - [Recognition of nominal and verbal chains](#recognition-of-nominal-and-verbal-chains)
+  - [Syntactic dependency analysis](#syntactic-dependency-analysis)
+  - [Semantic Role Labeling (SRL)](#semantic-role-labeling-srl)
+- [Linguistic Resources](#linguistic-resources)
+  - [Characters table and splitting automaton](#characters-table-and-splitting-automaton)
+  - [Language dictionary](#language-dictionary)
+  - [Idioms](#idioms)
+  - [Disambiguation Matrices](#disambiguation-matrices)
+  - [Rules for named entities and syntactic dependencies](#rules-for-named-entities-and-syntactic-dependencies)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 # Introduction
 
 This page presents the different classical steps of language processing as handled by LIMA. For each step we will highlight processing mechanisms and resources used. We begin by examining the treatments used for the analysis of French , which will allow to understand the whole system. Then we look at the specific treatment of other languages, and finally we will draw up an inventory of linguistic resources.
