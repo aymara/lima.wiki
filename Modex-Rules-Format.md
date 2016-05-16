@@ -1,23 +1,26 @@
 **DOCUMENT INITIALLY IN FRENCH. TRANSLATION ONGOING, STARTED WITH A RAW TRANSLATION BY AN AUTOMATIC TOOL.**
 
-# Rules format specifications for the construction of phrases recognition automata
+# Specification of the format for writing ModEx rules 
 
 Initial author: Romaric Besancon
 
-## objective
+## Goal
 
-The purpose of this document is the definition of the rules declarative format to recognize expressions in a text under analysis. This recognition is based on a format of regular expressions that allows the construction of automata for the recognition of particular expressions. These controllers are used in linguistic processing for:
+LIMA Modules of Extraction (or ModEx) are used to recognize sequences of tokens in the text being analyzed and to take appropriate actions. They are composed of three kind of elements:
+* A XML configuration file describing the types of the elements to find and several other parameters. See the dedicated page for details;
+* Optionaly dynamicaly loadable libraries implementing rules constraints and actions;
+* Binary representations of the rules allowing to recognize sequences of tokens.
 
-   * Recognition of idioms;
-   * Recognition of specific entities such as numbers, dates and named entities;
-   * The dependency relationships extraction for parsing.
+The purpose of this document is the definition of the rules declarative format that is then compiled into the binary representation. This recognition is based on a format of regular expressions that allows the construction of automatons for the recognition of particular expressions. These automatons are used in linguistic processing for:
+* Recognition of idioms;
+* Recognition of specific entities such as numbers, dates and named entities;
+* The dependency relationships extraction for parsing.
 
 ## Rules specification
 
 ### Needed rules expressiveness 
 
 The elements that the rules must be able to describe for the recognition of the targeted phenomenons are:
-
 * A _trigger_: it is the element (token) that will initiate the recognition process when it appears in a text; the author should chose it as the least common element or the most characteristic expression considered, to avoid too many triggers that do not succeed. It is not necessarily at the beginning of the expression.
 * Preceding and following _contexts_ defining the expressions around the trigger. We often use the terms "left" and "right" in reference to languages being read left to right (LTR). These contexts are defined using a formalism similar to regular expressions. The elements needed to define these contexts are:
 * Recognition units: they can be virtually any property (or a combination of properties) associated with a token after morphological analysis or after disambiguation. In practice, the properties that we think are _a priori_ interesting for defining the rules are:
@@ -130,15 +133,14 @@ The trigger can itself not be part of the recognized expression. This is also in
 
 #### Type of the expression
 
-The list of possible types is defined in the Modex defintion XML file.
+The list of possible types is defined in the ModEx defintion XML file.
 
 The type of the expression field may also contain additional information:
-
 * Linguistic properties associated with the recognized term: these properties are useful when the recognition of the expression allows the creation of a new token (this is the case with idiomatic expressions). The combination of linguistic properties is done by adding the "$" sign after the type of the expression, followed by the code of linguistic properties (this must be a numeric code, but compilation scripts allows to use a symbolic code _à la_ Grace, like `IDIOM$Ncms`);
 * Relativity of the rule application (also useful for idioms). Adding `ABS_` in front of the expression makes it absolute. It is always true regardless of context, then the new token will directly replace the recognized ones without letting the disambiguer make the choice;
 * Negation of the type: Adding `NOT_` before the type of the expression is used to indicate that if the rule applies, then no other rule of the indicated type will be applied with this trigger.
 
-Some of  the types of expressions defined for the standard named entities are:
+Some of the types of expressions defined for the standard named entities are:
 
 | | |
 | --- | --- |
