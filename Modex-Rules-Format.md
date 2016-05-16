@@ -1,12 +1,12 @@
 **DOCUMENT INITIALLY IN FRENCH. TRANSLATION ONGOING, STARTED WITH A RAW TRANSLATION BY AN AUTOMATIC TOOL.**
 
-# Specification of the format for writing ModEx rules 
+# Specification of the format for writing Modex rules 
 
 Initial author: Romaric Besancon
 
 ## Goal
 
-LIMA Modules of Extraction (or ModEx) are used to recognize sequences of tokens in the text being analyzed and to take appropriate actions. They are composed of three kind of elements:
+LIMA Modules of Extraction (or Modex) are used to recognize sequences of tokens in the text being analyzed and to take appropriate actions. They are composed of three kind of elements:
 * A XML configuration file describing the types of the elements to find and several other parameters. See the dedicated page for details;
 * Optionaly dynamicaly loadable libraries implementing rules constraints and actions;
 * Binary representations of the rules allowing to recognize sequences of tokens.
@@ -44,9 +44,15 @@ The elements that the rules must be able to describe for the recognition of the 
 * An indication of the _application relativity_ of the rule is also useful idioms. This indication is intended to indicate whether the recognition of the rule is absolute (_e.g._ _au fur et  à mesure_ is _always_ an idiomatic expression) or if it is a possibility that will have to be disambiguated later (_rendez-vous_ may be a compound word or a verb followed by a pronoun);
 * The possibility to indicate the negation of a specific entity type: if the rule applies then no other rules of the specified type will be applied (allows to better structure the rules and to bypass easily some problems).
 
-##  Rules Format
+## Header
 
-To meet the rules expressiveness needs specified in the previous section, the rules formalism is:
+Before rules, a header specifies some metadata
+* Encoding of the file. For example: `set encoding=utf8`. Supported values are `utf8` and `latin1`;
+* Modex used by the rules. For example: `using modex DateTime-modex.xml,Numex-modex.xml`;
+* Modex groups to use, avoiding to prefix their entities with the group name. For example: `using groups DateTime,Numex`;
+* Default action setting. By specifying a default action, this one will automatically be added to all the rules. For example: `set defaultAction=>CreateSpecificEntity()`.
+
+## Rules Format
 
 The main separator of the rule is the colon: "_:_". A rule is defined by the following kind of expression:
 
@@ -70,6 +76,7 @@ Both the _`<left context>`_ and _`<right context>`_ use the formalism defined in
 | Lemma normalized form    | `cat$NC`         |
 | Morphological Properties | `t_alphanumeric` |
 | Classes                  | `@Surnames`      |
+| Subautomatons            | `%NounGroup`     |
 | Any word                 | `*`              |
 
 ##### Grammatical categories (part of speech tags)
@@ -83,6 +90,18 @@ Classes are explicitly defined in the rules file or an external file with the li
 To load classes defined in an external file, use the `use` keyword with a relative path   to the file:
 
     use filename.classes
+    
+#### Subautomatons
+
+One can define a pattern and use it in several rules. For example:
+
+    define subautomaton NounGroup {
+      pattern=$DET? ($ADV{0-2} $ADJ|$NC|$NP|$CONJ-CC){0-n} @Substantif
+    }
+    
+    $PREP:%NounGroup:%NounGroup:SYNTACTIC_RELATION:
+    ...
+
 
 #### Morphological properties
 
@@ -133,7 +152,7 @@ The trigger can itself not be part of the recognized expression. This is also in
 
 ### Type of the expression
 
-The list of possible types is defined in the ModEx defintion XML file.
+The list of possible types is defined in the Modex defintion XML file.
 
 The type of the expression field may also contain additional information:
 * Linguistic properties associated with the recognized term: these properties are useful when the recognition of the expression allows the creation of a new token (this is the case with idiomatic expressions). The combination of linguistic properties is done by adding the "$" sign after the type of the expression, followed by the code of linguistic properties (this must be a numeric code, but compilation scripts allows to use a symbolic code _à la_ Grace, like `IDIOM$Ncms`);
@@ -175,11 +194,11 @@ The normalized form of the expression is simply given as a string.
 
 ### Constraints and actions
 
-Constraints or actions may be attached to the expression recognition rules. Constraints can focus on one or two elements of the rule: they correspond to a function that will be called with the argument or two nodes corresponding elements and returns a boolean. Actions are functions called at the end of the application of the rule, depending on the success of the rule (is that the term was recognized or not). They do not use the elements of the rule. They can optionally use the result by the rule (this is determined to write the function, and is not directly stated in the rule).
+Constraints or actions may be attached to the expression recognition rules. Constraints can focus on one or two elements of the rule. They correspond to a function whose arguments are these one or two focus nodes. They return a boolean. Actions are functions called at the end of the application of the rule, depending on the success of the rule (if the term was recognized or not). They do not use the elements of the rule. They can use the result of the rule.
 
-For readability rules, constraints between elements of a rule and actions are expressed outside the definition of rules.
+Note that constraints are applied during the rule testing. Thus, if they are supposed to have side effects, this side should be cancelable by the failure action and validated only by the success action. For example, in parsing, the `CreateRelationBetween` constraint prepares a new relation, which is really added by the `AddRelationInGraph` action canceled by the `ClearStoredRelations` action.
 
-Following the rules (or in the following lines), constraints begin with _ + _ and are written:
+Following the rule expressions (or in the following lines), constraints begin with `+` and are written:
 
     +constraintName (elt1, elt2 "complement")
 
@@ -187,41 +206,36 @@ or
 
     +constraintName (elt, "complement")
 
-In the first case, and _elt1_ _elt2_ are the matters dealt with the stress, the complement (in quotes) is optional and can be used to pass additional information to the function.
+In the first case, _elt1_ and _elt2_ on which the constraint should hold. The _complement_ (in double quotes) is optional and can be used to pass additional information to the function.
 
-In the second case, the only _elt_ an element on which door duress.
+In the second case, _elt_  is the only element on which the contraint holds.
 
-The elements are identified by their position in the rule, in two steps: First, the context, which can be _right_ (right background) _left_ (background left) or _trigger_ (trigger) and the position of the word in the context (indicating the positions of words is very limited for the moment: you can only access single elements in context: word groups are counted as one item)
+The elements are identified by their position in the rule, in two steps: First, the context, which can be _right_ (right context) _left_ (left context) or _trigger_ (the trigger) and then the position of the token in the context using a dot notation to recursively indicate the embedded element.
 
-Example: in the case of reflexive verbs, if you want to make the distinction between "I stop", "I arrest you", "you stop me", "you stop") can then be use a rule includes requirements agreed:
+Example accessing the third element of the second element of the left context (the head noun of  the noun group):
+    @Copule:@OpenQuot %NounGroup (@Adjectif){0-n} @ClosQuot:(@Adverb){0-2} @PastParticiple:SYNTACTIC_RELATION:
+    +!GovernorOf(left.1,"ANY")
+    +SecondUngovernedBy(left.2.3,right.2,"ANY")
+    +CreateRelationBetween(left.2.3,right.2,"SUJ_V")
+    =>AddRelationInGraph()
+    =<ClearStoredRelations()
 
 
-    stop V $ $ PRON-PRON_REFLEXIFPronPrev [$?] :: IDIOM $ V: stop
-     + AgreementConstraint (trigger.1, left.1 "PERSON")
-     + AgreementConstraint (trigger.1, left.1, "NUMBER")
-
-
-where _ @ PronPrev_ is the class of the categories of preverbal pronouns.
-
-A constraint return true iff:
+A constraint return true if and only if:
   * its element(s) is/are found;
   * its function returns true.
 
-This means that a constraint will return false if refering to an absent optional element. For example, the following rule will **not** match for `a c`:
+This means that a constraint will return false if refering to an absent optional element. For example, the following rule will **not** match the text `a c`:
 
-```
-a:b? c::TYPE:
+    a:b? c::TYPE:
     +Constraint(left.1,"value")
-```
 
 
-The actions are defined following the rules (or in the following lines) by a _ = _ followed by a sign> or <and the function name.
+The actions are defined following the constraints (or in the following lines) by a `=` followed by a `>` or `<` sign and the function name.
+* `=>DoSomething()` indicates that the _DoSomething_ action will be executed in case of successful matching of the rule;
+* `=<Otherwise() indicates that the _Otherwise_ action will be taken in case of failure.
 
-   * => DoSomething () indicates that the _faitQuelqueChose_ action will be taken in case of successful application of the rule;
-
-   * = <FaitAutreChose () indicates that the _faitAutreChose_ action will be taken in case of application of the rule failure;
-
-As with constraints, supplements can be passed to the function.
+As with constraints, a complement can be passed to the function.
 
 ## Other syntax elements
 
@@ -229,7 +243,7 @@ The use of an escape character (\\) can be introduced in the definition of units
 
 On the other hand, to allow to make more structured and readable rules files, the following syntax elements were also identified:
 
-   * Lines starting with "_ _ #" are comments (a "_ # _" is not the beginning of the line is not interpété as a comment)
+   * Lines starting with "_ _ #" are comments (a "_ # _" is not the beginning of the line is not interpreted as a comment)
 
    * Primitive "_include_" followed by a file name (or more file names, separated by commas) allows the inclusion of external policy files (these files are interpreted completely independently: for example, the defined classes in included files are not accessible in the including file, or otherwise);
 
