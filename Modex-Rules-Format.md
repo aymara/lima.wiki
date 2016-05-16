@@ -84,7 +84,7 @@ To load classes defined in an external file, use the `use` keyword with a relati
 
     use filename.classes
 
-##### Morphological properties
+#### Morphological properties
 
 Morphological properties are described by the types given to linguistic units by the tokenizer.
 
@@ -100,7 +100,7 @@ For example, the types defined by the French tokenizer are:
 | `t_pattern`       | `t_sentence_brk`   | `t_small`           | `t_word_brk`      |
 
 
-##### Indication of the head of an expression
+#### Indication of the head of an expression
 
 The head of an expression is indicated by the character _`&`_ before the unit identified as the head.
 
@@ -108,7 +108,7 @@ _Example: _
 
     abondance:&corne$NC d'::IDIOM:corne d'abondance
 
-##### Constraints on numerical values
+#### Constraints on numerical values
 
 such constraints are particularly useful for the recognition of dates. They focus on digital forms of numbers and can indicate the desired specific value or range of desired values (between _m_ and _n_), with the following notation: `t_integer=n` or `t_integer>m<n`.
 
@@ -131,7 +131,7 @@ Sometimes, one wants to use some tokens in the rules because they are useful to 
 
 The trigger can itself not be part of the recognized expression. This is also indicating by placing brackets around it.
 
-#### Type of the expression
+### Type of the expression
 
 The list of possible types is defined in the ModEx defintion XML file.
 
@@ -169,11 +169,11 @@ For parsing, there is also only one type: `SYNTACTIC_RELATION`. The actual type 
 | `SUBSUBJUX` | Two juxtaposed nouns in French |
 | `TEMPCOMP` | Compound time (now replaced by the Universal Dependencies aux and auxpass) |
 
-#### Standardized form of the entity
+### Standardized form of the entity
 
 The normalized form of the expression is simply given as a string.
 
-##### Constraints and actions
+### Constraints and actions
 
 Constraints or actions may be attached to the expression recognition rules. Constraints can focus on one or two elements of the rule: they correspond to a function that will be called with the argument or two nodes corresponding elements and returns a boolean. Actions are functions called at the end of the application of the rule, depending on the success of the rule (is that the term was recognized or not). They do not use the elements of the rule. They can optionally use the result by the rule (this is determined to write the function, and is not directly stated in the rule).
 
@@ -223,7 +223,7 @@ The actions are defined following the rules (or in the following lines) by a _ =
 
 As with constraints, supplements can be passed to the function.
 
-#### Supplements syntax rules file
+## Other syntax elements
 
 The use of an escape character (\\) can be introduced in the definition of units syntax characters "() [] {} ^ | @ $ &", without being interpreted.
 
@@ -239,9 +239,9 @@ On the other hand, to allow to make more structured and readable rules files, th
 
    * In order to make it more generic application of the rules, it is possible to associate a default action to all the rules of a file. This is done with the original "_set defaultAction = _" followed by action name.
 
-### Formal specification rules
+## Rules formal specification 
 
-The EBNF grammar describing the definition of the rules presented in this section.
+This section presents the EBNF grammar describing formaly the rules format.
 
      <definition> :: = {<rule>}
      <rule> :: = <trigger> ":" <contexteGauche> ""
@@ -283,10 +283,10 @@ The EBNF grammar describing the definition of the rules presented in this sectio
      <MorphoNumeric> :: = 'i' | 'c' | 'd' | 'f' | 'o'
             
           
-### Limitations
+## Limitations
 
 
-#### Limits expressiveness rules
+### Limits on rules expressiveness
 
 The formalism defined here do not express:
 
@@ -300,9 +300,9 @@ The formalism defined here do not express:
 
    * The definition of sub-controllers would be a useful tool for the development of rules, but is not implemented.
 
-### Examples of rules
+## Examples of rules
 
-#### Rules of named entity recognition
+### Rules of named entity recognition
 
 Here is an example of a few simple rules for the recognition of the names of French newspapers:
     
@@ -335,7 +335,7 @@ Here is another example of rules for the recognition of dates, triggered on the 
      # October 31
      $ NC-NC_MOIS (T_Ni> 1 <31) :( next | last | next | (T_Ni> 1000 <3000 | T_Ni> 1 <99)) ?: TIMEX: N_DATE
 
-#### recognition rules idioms
+### Idioms recognition rules 
 
 Examples of rules for the recognition of French idioms:
     
