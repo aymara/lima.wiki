@@ -1,5 +1,3 @@
-**DOCUMENT INITIALLY IN FRENCH. TRANSLATION ONGOING, STARTED WITH A RAW TRANSLATION BY AN AUTOMATIC TOOL.**
-
 # Specification of the format for writing Modex rules 
 
 Initial author: Romaric Besancon
@@ -47,7 +45,7 @@ The elements that the rules must be able to describe for the recognition of the 
 ## Header
 
 Before rules, a header specifies some metadata
-* Encoding of the file. For example: `set encoding=utf8`. Supported values are `utf8` and `latin1`;
+* Encoding of the file. For example: `set encoding=utf8`. Supported values are `utf8` and `latin1` (the default);
 * Modex used by the rules. For example: `using modex DateTime-modex.xml,Numex-modex.xml`;
 * Modex groups to use, avoiding to prefix their entities with the group name. For example: `using groups DateTime,Numex`;
 * Default action setting. By specifying a default action, this one will automatically be added to all the rules. For example: `set defaultAction=>CreateSpecificEntity()`.
@@ -239,33 +237,26 @@ As with constraints, a complement can be passed to the function.
 
 ## Other syntax elements
 
-The use of an escape character (\\) can be introduced in the definition of units syntax characters "() [] {} ^ | @ $ &", without being interpreted.
+The use of an escape character (\\) allows to introduce in the definition of units the reserved characters of the format `() [] {} ^ | @ $ &`, without them being interpreted.
 
-On the other hand, to allow to make more structured and readable rules files, the following syntax elements were also identified:
-
-   * Lines starting with "_ _ #" are comments (a "_ # _" is not the beginning of the line is not interpreted as a comment)
-
-   * Primitive "_include_" followed by a file name (or more file names, separated by commas) allows the inclusion of external policy files (these files are interpreted completely independently: for example, the defined classes in included files are not accessible in the including file, or otherwise);
-
-   * Primitive "_use_" followed by a file name (or more file names, separated by commas) allows to include definitions of external word classes: classes
-
-   * An indication of the file encoding can be made at the beginning of the file, the original "_define encoding = _". The only possible encodings are currently "latin1" and "utf8". The default encoding is "latin1" (the indication should be placed before the first line could be wrong coded).
-
-   * In order to make it more generic application of the rules, it is possible to associate a default action to all the rules of a file. This is done with the original "_set defaultAction = _" followed by action name.
+To allow to make more structured and readable rules files, the following syntax elements are defined:
+* Lines starting with `#` are comments (a `#` not at the beginning of the line is not interpreted as a comment);
+* `include <file name>` (or more file names, separated by commas) allows the inclusion of external rules files. These files are interpreted completely independently: for example, the classes defined in included files are not accessible in the including file;
+* `use <file name>` (or more file names, separated by commas) allows to include definitions of external word classes;
 
 ## Rules formal specification 
 
 This section presents the EBNF grammar describing formaly the rules format.
 
      <definition> :: = {<rule>}
-     <rule> :: = <trigger> ":" <contexteGauche> ""
-                           <contexteDroit> ":" <type> ":" <formeNormalisée>
+     <rule> :: = <trigger> ":" <leftContext> ""
+                           <rightContext> ":" <type> ":" <normalizedForm>
                            [<constraint> *] [<action> *]
-     <trigger> :: = ["["] <unitéSimple> ["]"]
-     <contexteGauche> :: = {<item>}
-     <contexteDroit> :: = {<item>}
+     <trigger> :: = ["["] <simpleUnit> ["]"]
+     <leftContext> :: = {<item>}
+     <rightContext> :: = {<item>}
      <type> :: = <string> [<class>]
-     <formeNormalisée> :: = <string>
+     <normalizedForm> :: = <string>
      <constraint> :: = "+" <functionName> "(" <eltIndex> [, <eltIndex>]
                            [, "\" "<String>" \ ""] ")"
      <action> :: = "=" <actionAppl> <functionName>
@@ -275,92 +266,50 @@ This section presents the EBNF grammar describing formaly the rules format.
      <eltIndex> :: = <part> "." <index>
      <part> :: = "trigger" | "left" | "right"
      <index> :: = <integer>
-     <item> :: = ["["] [<modifieurPre>] <unitéComplexe>
-                           [<modifieurPost>] ["]"]
-     <unitéComplexe> :: = <unitéSimple> | <Group> | <alternative>
-     <group> :: = "(" <unitéComplexe> * ")"
-     <alternative> :: = "(" <unitéComplexe> ("|" <unitéComplexe>) + ")"
-     <unitéSimple> :: = ["&"] <motGénéralisé>
-     <motGénéralisé> :: = <motSimple> [<class>] | <category> |
+     <item> :: = ["["] [<preModifier>] <complexUnit>
+                           [<postModifier>] ["]"]
+     <complexUnit> :: = <simpleUnit> | <Group> | <alternative>
+     <group> :: = "(" <complexUnit> * ")"
+     <alternative> :: = "(" <complexUnit> ("|" <complexUnit>) + ")"
+     <simpleUnit> :: = ["&"] <generalizedWord>
+     <generalizedWord> :: = <simpleWord> [<class>] | <category> |
                            <class> | <Tstatus>
-     <modifieurPre> :: = "^"
-     <modifieurPost> :: = "?" | "{" <Cardinality> "-" <cardinality> "}"
+     <preModifier> :: = "^"
+     <postModifier> :: = "?" | "{" <cardinality> "-" <cardinality> "}"
      <cardinality> :: = <integer> | n '|' N '
-     <motSimple> :: = <ChaîneSansBlanc> | "*"
+     <simpleWord> :: = <NoSpaceString> | "*"
      <category> :: = "$" <string>
      <class> :: = "@" <string>
-     <Tstatus> :: = "" t_ "<string> | T_" <propriétéMorphologique>
-     <propriétéMorphologique> :: = 'A' <MorphoAlphaCap> <MorphoAlphaRoman> |
-                                  'N' <MorphoNumeric> | 'U' | 'P' | 'W' | 'S'
-     <MorphoAlphaCap> :: = 'c' | 's' | '1' | 'a' | 'm'
-     <MorphoAlphaRoman> :: = 'c' | 'o' | 'n'
-     <MorphoNumeric> :: = 'i' | 'c' | 'd' | 'f' | 'o'
-            
-          
-## Limitations
+     <Tstatus> :: = "" t_ "<string> 
 
+## Limitations
 
 ### Limits on rules expressiveness
 
 The formalism defined here do not express:
-
-   * Grouping several properties for a single unit: the current formalism does not specify that a unit must be of several types at once (one can not express such a unit must be a word beginning with a upper and a proper name). One can only add that into external constraints.
-
-   * The negation of a group of words: the negation of a complex group of words (estate or alternative) introduces additional problems because it is not just reflected in a distribution of the denial of property on each element (that because the current implementation)
-
-     * For alternatives: _not expression (a | b) is interpreted as _ _ (not (a) | not (b)) _, which is false. The implementation of this function therefore also request a combination of properties at a unit;
-
-     * For groups: the expression _not (ab) _ is _ interpétée like (not (a) not (b)) _ when it should be interpreted as _ (not (ab) | has not (b)) _ .dropoff window
-
-   * The definition of sub-controllers would be a useful tool for the development of rules, but is not implemented.
+* Grouping several properties for a single unit: the current formalism does not allow to  specify that a unit must be of several types at once (one can not express that a unit must be a word beginning with a uppercase letter and also a proper noun). One can only add that into constraints.
+* The negation of a group of words: the negation of a complex group of words (succession or alternative) introduces additional problems because it cannot be (for a logic theory reason) handled just as the  application of the property negation on each element, but this is how it is currently implemented. Thus the result is undefined;
+  * For alternatives: the expression _not(a | b)_ is interpreted as _(not(a) | not(b))_, which is false;
+  * For groups: the expression _not(a b)_ is interpreted as _(not(a) not(b))_ when it should be interpreted as _(not(ab)|a not(b))_;
 
 ## Examples of rules
 
-### Rules of named entity recognition
-
 Here is an example of a few simple rules for the recognition of the names of French newspapers:
     
-     ::: ORGANIZATION release:
-     World:: Diplomatic: ORGANIZATION:
-     World:: Education: ORGANIZATION:
-     World: :: ORGANIZATION:
-     Mail :: International: ORGANIZATION:
-     :: Chained Duck: ORGANIZATION:  
+     Libération:::ORGANIZATION:
+     Monde:Le:Diplomatique:ORGANIZATION:
+     Monde:Le:de l'Éducation:ORGANIZATION:
+     Monde:Le::ORGANIZATION:
+     Courrier::International:ORGANIZATION:
+     Canard::Enchaîné:ORGANIZATION:  
 
-Another example of rules more complex for the recognition of names of people: 
-    
-     Firstname [(@ Title |FunctionTitle)?] ((De | da | the) T_A1?) {1-2}: PERSON: N_PERSON
-     T_A1 [(@ Title |FunctionTitle)]: T_A1 {0-2}: PERSON: N_PERSON
-     T_A1 (T_A1 | T_Amh) {0-2} :,FunctionTitle: PERSON: N_PERSON
-            
+Another example of more complex rules for the recognition of names of people: 
 
-The first rule is triggered on a name (the first names of the list is explicitly defined in the rules file), the left context contains optional way, a title (Mr., Mrs., Dr., ...) or function (Chairman, MP, ...), which is not kept in the final rule; the context must be composed of one or two words capitalized, possibly preceded by "of", "da" or "the".
+     @Firstname:[(@Title|@FunctionTitle)?]:((de|da|le)? t_capital_1st){1-2}:PERSON:
+    t_capital_1st:[(@Title|@FunctionTitle)]:t_capital_1st{0-2}:PERSON:
 
-The second recognizes the names of persons introduced by titles or names of functions, but without a name.
+The first rule is triggered on a first name (the list of first names is explicitly defined in the rules file). The left context optionaly contains a title (Mr, Mrs, Dr, ...) or a function name (Chairman, MP, ...), which is not kept in the rule result. The right context must be composed of one or two capitalized words, possibly preceded by "de", "da" or "le".
 
-The third recognizes the names of people whose function is set after application (for example, "Sanjiv Sidhu, chairman of i2 Technologies").
+The second rule recognizes the names of persons introduced by titles or function names, but without a first name.
 
-Here is another example of rules for the recognition of dates, triggered on the names of days or months:
-
-     # Monday, May 22, 1968
-     $ NC-NC_JOUR :: T_Ni> 1 <$ 31 NC-NC_MOIS (T_Ni> 1000 <3000 | T_Ni> 1 <99) ?: TIMEX: N_DATE
-     # May 22, 1968
-     # 18 June 40
-     # October 31
-     $ NC-NC_MOIS (T_Ni> 1 <31) :( next | last | next | (T_Ni> 1000 <3000 | T_Ni> 1 <99)) ?: TIMEX: N_DATE
-
-### Idioms recognition rules 
-
-Examples of rules for the recognition of French idioms:
-    
-     & stop V $ $ PRON-PRON_REFLEXIFPronPrev [$?] :: IDIOM $ V: stop
-     + AgreementConstraint (trigger.1, left.1 "PERSON")
-     + AgreementConstraint (trigger.1, left.1, "NUMBER")
-     as: to: and when (of | of): $ IDIOM Sg: as and when
-     Iron: & Curtain :: IDIOM $ Nc:
-            
-
-where _ $ Sg_ indicates a general preposition.
-Please help Google Translate improve quality for your language here.
-Google Traduction pour les entreprises :Google Kit du traducteurGadget TraductionOutil d'aide à l'export
-Désactiver la traduction instantanéeÀ propos de Google TraductionMobileCommunautéConfidentialitéAideEnvoyer des commentaires
+You will find numerous other examples in the [lima_linguisticdata](https://github.com/aymara/lima/tree/master/lima_linguisticdata) subproject sources.
