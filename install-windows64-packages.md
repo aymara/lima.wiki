@@ -8,6 +8,8 @@ To install them, download LIMA packagesfrom:
 
 And install them.
 
+Before running LIMA, you must install a necessary dependency, [Python 3](https://www.python.org/ftp/python/3.5.2/python-3.5.2-amd64.exe) and then, add the path to the python library to the Windows path. Find where python is installed and then follow e.g. [these instructions](http://www.howtogeek.com/118594/how-to-edit-your-system-path-for-easy-command-line-access/) to find how to edit the PATH environment valiable.
+
 LIMA is then ready to be used. Refer to the [LIMA user manual](LIMA-User-Manual) for instructions.
 
 Note that the Windows port ans the packaging are quite new and untested, so problems will occur ! Please report them.
