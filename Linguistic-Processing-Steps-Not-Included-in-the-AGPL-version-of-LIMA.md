@@ -1,3 +1,14 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Linguistic processing modules not included in the AGPL version of LIMA](#linguistic-processing-modules-not-included-in-the-agpl-version-of-lima)
+  - [Desagglutination (allemand)](#desagglutination-allemand)
+  - [HyperwordStemmer (arabe)](#hyperwordstemmer-arabe)
+  - [ChineseSegmenter (chinois)](#chinesesegmenter-chinois)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 **DOCUMENT INITIALLY IN FRENCH. TRANSLATION ONGOING.**
 
 Linguistic processing modules not included in the AGPL version of LIMA

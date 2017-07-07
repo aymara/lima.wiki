@@ -1,3 +1,11 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Installing LIMA on Ubuntu 12.04](#installing-lima-on-ubuntu-1204)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 # Installing LIMA on Ubuntu 12.04
 
 LIMA uses the [Travis CI](https://travis-ci.org/) continuous integration service to build new Ubuntu 12.04 packages for each push to its [Github git repository](https://github.com/aymara/lima). These packages are then uploaded to the [Bintray](https://bintray.com/) binary files distribution platform. 

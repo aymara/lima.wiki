@@ -1,3 +1,30 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Linguistic resources](#linguistic-resources)
+  - [Resource](#resource)
+  - [Resource](#resource-1)
+  - [Resource](#resource-2)
+  - [Resource](#resource-3)
+  - [Resource](#resource-4)
+  - [Resource](#resource-5)
+  - [Resource](#resource-6)
+  - [Resource](#resource-7)
+  - [Resource](#resource-8)
+  - [Resource](#resource-9)
+  - [Resource](#resource-10)
+  - [Resource](#resource-11)
+  - [Resource](#resource-12)
+  - [Resource](#resource-13)
+  - [Resource](#resource-14)
+  - [Resource](#resource-15)
+  - [Resource](#resource-16)
+  - [Resource](#resource-17)
+  - [Resource](#resource-18)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 # Linguistic resources
 
 ## Resource

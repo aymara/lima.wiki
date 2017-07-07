@@ -1,3 +1,11 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Installing LIMA on Microsoft Windows](#installing-lima-on-microsoft-windows)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 # Installing LIMA on Microsoft Windows
 
 LIMA uses the [Appveyor CI](https://ci.appveyor.com/) continuous integration service to build new Microsoft Windows 64 bits packages for each push to its [Github git repository](https://github.com/aymara/lima). These packages are then uploaded to the [Bintray](https://bintray.com/) binary files distribution platform. 

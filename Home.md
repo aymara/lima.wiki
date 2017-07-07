@@ -1,3 +1,18 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [LIMA - The Libre Multilingual Analyzer, a Natural Language Processing (NLP) C++ toolkit](#lima---the-libre-multilingual-analyzer-a-natural-language-processing-nlp-c-toolkit)
+  - [FEATURES](#features)
+  - [DOWNLOAD and INSTALLATION](#download-and-installation)
+  - [DOCUMENTATION](#documentation)
+  - [CREDITS](#credits)
+  - [LICENCE](#licence)
+  - [CONTACT](#contact)
+  - [REFERENCES](#references)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 LIMA - The Libre Multilingual Analyzer, a Natural Language Processing (NLP) C++ toolkit
 ====================
 

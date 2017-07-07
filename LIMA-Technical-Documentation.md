@@ -3,9 +3,9 @@
 **Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
 
 - [LIMA configuration files](#lima-configuration-files)
-  - [lima-common-&lt;lang>.xml](#lima-common-&ltlangxml)
+  - [lima-common-&lt;lang>.xml](#lima-common-ltlangxml)
   - [lima-analysis.xml](#lima-analysisxml)
-  - [lima-lp-&lt;lang>.xml](#lima-lp-&ltlangxml)
+  - [lima-lp-&lt;lang>.xml](#lima-lp-ltlangxml)
     - [The `Processors` module](#the-processors-module)
     - [The `Resources` module](#the-resources-module)
   - [log4cpp.properties](#log4cppproperties)
@@ -14,7 +14,20 @@
   - [Plugins files](#plugins-files)
   - [DynamicLibrariesManager](#dynamiclibrariesmanager)
   - [Usage](#usage)
-- [The factories of factories design pattern](#the-factories-of-factories-design-pattern)
+- [LIMA Components](#lima-components)
+  - [Introduction and objectives](#introduction-and-objectives)
+  - [Rules and Regulations](#rules-and-regulations)
+    - [Independence](#independence)
+    - [Decoupling client / core of component](#decoupling-client--core-of-component)
+    - [Configuration](#configuration)
+    - [initialization](#initialization)
+    - [Public API](#public-api)
+  - [LIMA component skeleton](#lima-component-skeleton)
+    - [Organization of sub-projects](#organization-of-sub-projects)
+    - [ClientFactory](#clientfactory)
+      - [ClientFactory <ComponentClient>](#clientfactory-componentclient)
+      - [MainClientFactory <ComponentClient>](#mainclientfactory-componentclient)
+      - [Benefits of abstract clients](#benefits-of-abstract-clients)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 

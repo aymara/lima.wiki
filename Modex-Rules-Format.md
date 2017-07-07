@@ -1,3 +1,34 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Specification of the format for writing Modex rules](#specification-of-the-format-for-writing-modex-rules)
+  - [Goal](#goal)
+  - [Rules specification](#rules-specification)
+    - [Needed rules expressiveness](#needed-rules-expressiveness)
+  - [Header](#header)
+  - [Rules Format](#rules-format)
+    - [Automaton formalism for describing contexts](#automaton-formalism-for-describing-contexts)
+      - [Single units](#single-units)
+        - [Grammatical categories (part of speech tags)](#grammatical-categories-part-of-speech-tags)
+        - [Classes](#classes)
+      - [Subautomatons](#subautomatons)
+      - [Morphological properties](#morphological-properties)
+      - [Indication of the head of an expression](#indication-of-the-head-of-an-expression)
+      - [Constraints on numerical values](#constraints-on-numerical-values)
+      - [Operations on single units](#operations-on-single-units)
+      - [Boundaries of the expression](#boundaries-of-the-expression)
+    - [Type of the expression](#type-of-the-expression)
+    - [Standardized form of the entity](#standardized-form-of-the-entity)
+    - [Constraints and actions](#constraints-and-actions)
+  - [Other syntax elements](#other-syntax-elements)
+  - [Rules formal specification](#rules-formal-specification)
+  - [Limitations](#limitations)
+    - [Limits on rules expressiveness](#limits-on-rules-expressiveness)
+  - [Examples of rules](#examples-of-rules)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 # Specification of the format for writing Modex rules 
 
 Initial author: Romaric Besancon
