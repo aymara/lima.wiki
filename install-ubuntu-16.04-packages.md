@@ -1,0 +1,29 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Installing LIMA on Ubuntu 16.04](#installing-lima-on-ubuntu-1604)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
+# Installing LIMA on Ubuntu 16.04
+
+LIMA uses the [Travis CI](https://travis-ci.org/) continuous integration service to build new Ubuntu 16.04 packages for each push to its [Github git repository](https://github.com/aymara/lima). These packages are then uploaded to the [Bintray](https://bintray.com/) binary files distribution platform. 
+
+To install them, you have to install some dependencies:
+```bash
+$ sudo apt-get install qt5-default libqt5xmlpatterns5 libqt5quick5 libqt5declarative5 libboost-all-dev libenchant1c2a
+$ wget https://bintray.com/artifact/download/kleag/ubuntu-16.04/svmtool%2B%2B-1.1.7-Linux.deb
+$ sudo dpkg -i svmtool++-1.1.7-Linux.deb
+```
+
+Then, download LIMA packagesfrom: 
+
+[ ![Download](https://api.bintray.com/packages/kleag/ubuntu-16.04/lima/images/download.svg) ](https://bintray.com/kleag/ubuntu-16.04/lima/_latestVersion)
+
+And install them:
+```bash
+$ sudo dpkg -i lima*.deb
+```
+
+LIMA is then ready to be used. Refer to the [LIMA user manual](LIMA-User-Manual) for instructions.
