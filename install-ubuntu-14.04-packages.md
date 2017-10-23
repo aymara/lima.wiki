@@ -8,7 +8,7 @@
 
 # Installing LIMA on Ubuntu 14.04
 
-LIMA uses the [Travis CI](https://travis-ci.org/) continuous integration service to build new Ubuntu 14.04 packages for each push to its [Github git repository](https://github.com/aymara/lima). These packages are then uploaded to the [Bintray](https://bintray.com/) binary files distribution platform. 
+LIMA uses the [Semaphore CI](https://semaphoreci.com/) continuous integration service to build new Ubuntu 14.04 packages for each push to its [Github git repository](https://github.com/aymara/lima). These packages are then uploaded to the [Bintray](https://bintray.com/) binary files distribution platform. 
 
 To install them, you have to install some dependencies:
 ```bash
