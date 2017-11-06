@@ -10,19 +10,23 @@
 
 LIMA uses the [Semaphore CI](https://semaphoreci.com/) continuous integration service to build new Ubuntu 14.04 packages for each push to its [Github git repository](https://github.com/aymara/lima). These packages are then uploaded to the [Bintray](https://bintray.com/) binary files distribution platform. 
 
-To install them, you have to install some dependencies:
+## Install some dependencies
+
+### Ubuntu packages
 ```bash
 $ sudo apt-get install qt5-default libqt5xmlpatterns5 libqt5quick5 libqt5declarative5 libboost-all-dev libenchant1c2a 
 ```
-[ ![Download](https://api.bintray.com/packages/kleag/ubuntu-14.04/svmtool-cpp/images/download.svg) ](https://bintray.com/kleag/ubuntu-14.04/svmtool-cpp/_latestVersion)
 
+### Svmtool++
+
+Download the latest version of svmtool++: [ ![Download](https://api.bintray.com/packages/kleag/ubuntu-14.04/svmtool-cpp/images/download.svg) ](https://bintray.com/kleag/ubuntu-14.04/svmtool-cpp/_latestVersion)
+
+Install it:
 ```bash
 $ sudo dpkg -i svmtool++-1.1.7-Linux.deb
 ```
-
-Then, download LIMA packagesfrom: 
-
-[ ![Download](https://api.bintray.com/packages/kleag/ubuntu-14.04/lima/images/download.svg) ](https://bintray.com/kleag/ubuntu-14.04/lima/_latestVersion)
+## Install LIMA
+Download LIMA packages from: [ ![Download](https://api.bintray.com/packages/kleag/ubuntu-14.04/lima/images/download.svg) ](https://bintray.com/kleag/ubuntu-14.04/lima/_latestVersion)
 
 And install them:
 ```bash
