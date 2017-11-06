@@ -13,7 +13,10 @@ LIMA uses the [Semaphore CI](https://semaphoreci.com/) continuous integration se
 To install them, you have to install some dependencies:
 ```bash
 $ sudo apt-get install qt5-default libqt5xmlpatterns5 libqt5quick5 libqt5declarative5 libboost-all-dev libenchant1c2a 
-$ wget https://bintray.com/artifact/download/kleag/ubuntu-14.04/svmtool%2B%2B-1.1.7-Linux.deb
+```
+[ ![Download](https://api.bintray.com/packages/kleag/ubuntu-14.04/svmtool-cpp/images/download.svg) ](https://bintray.com/kleag/ubuntu-14.04/svmtool-cpp/_latestVersion)
+
+```bash
 $ sudo dpkg -i svmtool++-1.1.7-Linux.deb
 ```
 
