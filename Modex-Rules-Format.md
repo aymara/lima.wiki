@@ -114,7 +114,7 @@ Grammatical categories (or part-of-speech tags or tags) are defined using the sy
 
 ##### Classes
 
-Classes are explicitly defined in the rules file or an external file with the list of elements of the class. The syntax for defining a class of words is simply `@class = ( unit1, unit2 , unit3 ...)` The elements can be any unit defined in the previous section. The comma is the separator between the elements. There is no space after the comma but line breaks are allowed. For parsing, the definition of tags classes is possible.
+Classes are explicitly defined in the rules file or an external file with the list of elements of the class. The syntax for defining a class of words is simply `@class=(unit1,unit2,unit3,...,unitn)` The elements can be any unit defined in the previous section. The comma is the separator between the elements. There is no space after the comma but line breaks are allowed. For parsing, the definition of tags classes is possible. Note that very large classes (like thousands of place names for example) can be very efficiently parsed, but only when containing only simple strings. Very large classes containing categories or morphological properties will take a very long time to compile (due to a combinatorial explosion).
 
 To load classes defined in an external file, use the `use` keyword with a relative path   to the file:
 
