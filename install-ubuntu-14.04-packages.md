@@ -19,18 +19,22 @@ $ sudo apt-get install qt5-default libqt5xmlpatterns5 libqt5quick5 libqt5declara
 
 ### Svmtool++
 
-Download the latest version of svmtool++: [ ![Download](https://api.bintray.com/packages/kleag/ubuntu-14.04/svmtool-cpp/images/download.svg) ](https://bintray.com/kleag/ubuntu-14.04/svmtool-cpp/_latestVersion)
+Download the [latest version of svmtool++](https://github.com/aymara/svmtool-cpp/releases/latest).
+
+### Qhttpserver
+
+Download the [latest version of qhttpserver](https://github.com/aymara/qhttpserver/releases/latest).
 
 Install it:
 ```bash
-$ sudo dpkg -i svmtool++-1.1.7-Linux.deb
+$ sudo dpkg -i svmtool++-1.1.7-ubuntu14.deb
 ```
 ## Install LIMA
-Download LIMA packages from: [ ![Download](https://api.bintray.com/packages/kleag/ubuntu-14.04/lima/images/download.svg) ](https://bintray.com/kleag/ubuntu-14.04/lima/_latestVersion)
+Download [LIMA packages](https://github.com/aymara/lima/releases/latest).
 
 And install them:
 ```bash
-$ sudo dpkg -i lima*.deb
+$ sudo dpkg -i lima*-ubuntu14.deb
 ```
 
 LIMA is then ready to be used. Refer to the [LIMA user manual](LIMA-User-Manual) for instructions.
