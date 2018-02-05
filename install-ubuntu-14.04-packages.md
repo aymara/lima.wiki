@@ -8,7 +8,7 @@
 
 # Installing LIMA on Ubuntu 14.04
 
-LIMA uses the [Semaphore CI](https://semaphoreci.com/) continuous integration service to build new Ubuntu 14.04 packages for each push to its [Github git repository](https://github.com/aymara/lima). These packages are then uploaded to the [Bintray](https://bintray.com/) binary files distribution platform. 
+LIMA uses the [Travis CI](https://travis-ci.org/) or the [Semaphore CI](https://semaphoreci.com/) continuous integration service to build new Ubuntu 14.04 packages for each push to its [Github git repository](https://github.com/aymara/lima). These packages are then uploaded to GitHub as a new release. 
 
 ## Install some dependencies
 
@@ -21,13 +21,17 @@ $ sudo apt-get install qt5-default libqt5xmlpatterns5 libqt5quick5 libqt5declara
 
 Download the [latest version of svmtool++](https://github.com/aymara/svmtool-cpp/releases/latest).
 
+Install it:
+```bash
+$ sudo dpkg -i svmtool++-1.1.7-ubuntu14.deb
+```
 ### Qhttpserver
 
 Download the [latest version of qhttpserver](https://github.com/aymara/qhttpserver/releases/latest).
 
 Install it:
 ```bash
-$ sudo dpkg -i svmtool++-1.1.7-ubuntu14.deb
+$ sudo dpkg -i qhttpserver-0.0.1-ubuntu14.deb
 ```
 ## Install LIMA
 Download [LIMA packages](https://github.com/aymara/lima/releases/latest).
