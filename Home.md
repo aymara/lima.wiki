@@ -18,11 +18,11 @@ LIMA - The Libre Multilingual Analyzer, a Natural Language Processing (NLP) C++ 
 
 LIMA is a multilingual linguistic analyzer developed by the CEA LIST [1], LVIC laboratory [2] (Vision and Content Engineering Laboratory). LIMA is available under a dual licensing model. 
 
-The Free/Libre Open Source (FLOSS) version [available](https://github.com/aymara/lima) under the Affero General Public License (AGPL) is fully functional with modules and resources to analyse English and French texts. You can thus use LIMA for all purposes as soon as the software linked to it or running it through Web services is Free software too.
+The Free/Libre Open Source (FLOSS) version [available](https://github.com/aymara/lima) under the Affero General Public License (AGPL) is fully functional with modules and resources to analyse English and French texts. You can thus use LIMA to any purpose as soon as the software linked to it or running it through Web services is Free software too.
 
-The commercial version is completed on a one hand with modules useful only for some CEA LIST industrial partners and on the other hand with modules and resources necessary to analyze the other supported languages (Arabic, Chinese, German, Spanish, etc.). The commercial version is available directly from CEA LIST through R&D partnerships or through our partner ANT'inno [3] with offers including support and adaptation to one's needs.
+The commercial version is completed on the one hand with modules useful to some CEA LIST industrial partners and on the other hand with modules and resources necessary to analyze the other supported languages (Arabic, Chinese, German, Spanish, etc.). The commercial version is available directly from the CEA LIST through R&D partnerships or through our partner ANT'inno [3] with offers including support and adaptation to one's needs.
 
-We welcome external contributions in the form of comments, suggestions, bug reports, bugs corrections, resources, etc. But note that before merging your contributions, we will ask you to sign a Copyright Assignment Agreement in order to allow the proper functioning of the dual licensing model.
+We welcome external contributions in the form of comments, suggestions, bug reports, bugs corrections, resources, etc. However, let note that before merging your contributions, we will ask you to sign a Copyright Assignment Agreement in order to allow the proper functioning of the dual licensing model.
 
 LIMA is composed of the following modules:
 - lima_common: common usage libraries;
@@ -60,7 +60,7 @@ LIMA has never been tried under Max OS X, but as it uses only portable libraries
 ## DOCUMENTATION
 Most of the available documentation is currently distributed among the various doc folders of the different modules. It is usually DocBook files. Some are still in French and should be translated soon.
 
-There are nevertheless a number of information available on this Wiki:
+There is nevertheless a number of information available on this Wiki:
 * The [[LIMA User Manual]];
 * Explanation on the [[Linguistic Processing Steps]] in LIMA;
 * Explanation on [[Linguistic Processing Steps Not Included in the AGPL version of LIMA]].
