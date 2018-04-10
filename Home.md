@@ -50,8 +50,7 @@ LIMA is composed of the following modules:
 ## DOWNLOAD and INSTALLATION  
 
 We provide packages for two different Ubuntu GNU/Linux versions and Microsoft Windows. We also provide instructions for building from the source code under GNU/Linux:
-* [Packages for Ubuntu 12.04](install-ubuntu-12.04-packages)
-* [Packages for Ubuntu 14.04](install-ubuntu-14.04-packages)
+* [Packages for Ubuntu 16.04](install-ubuntu-14.04-packages)
 * [Packages for MS Windows 64](install-windows64-packages)
 * [Building from source code](install-source-code)
 
