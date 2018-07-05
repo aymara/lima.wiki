@@ -3,6 +3,9 @@
 **Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
 
 - [Installing LIMA on Ubuntu 16.04](#installing-lima-on-ubuntu-1604)
+    - [Svmtool++](#svmtool)
+    - [Qhttpserver](#qhttpserver)
+  - [Install LIMA](#install-lima)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 

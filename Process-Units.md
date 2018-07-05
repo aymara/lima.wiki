@@ -36,6 +36,7 @@
   - [AnnotDotGraphWriter](#annotdotgraphwriter)
   - [LinearTextRepresentationLogger](#lineartextrepresentationlogger)
   - [SyntacticAnalysisXmlLogger](#syntacticanalysisxmllogger)
+  - [AbstractTextualAnalysisDumper](#abstracttextualanalysisdumper)
   - [BowDumper](#bowdumper)
   - [GeoDumper](#geodumper)
   - [SimpleXmlDumper](#simplexmldumper)
