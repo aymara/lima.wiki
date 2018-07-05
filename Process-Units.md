@@ -1295,6 +1295,37 @@ Parameters |  |
     </group>
 ```
 
+## AbstractTextualAnalysisDumper
+
+**Class:** AbstractTextualAnalysisDumper
+
+**Role:**
+This is an abstract class. You cannot use it directly. Instead, use the other
+dumper classes. It is documented here because all dumpers can use its
+parameters.
+
+**Inputs:**
+
+Parameters |  |
+--- | --- |
+handler | the name of the handler process unit in the configuration file that will receive and handle the data written by the dumper |
+temporaryFileMetadata | the name of the analysis metadata entry that contains the name of the file where to write. It supercedes the outputFile option and the suffix handling options |
+outputFile | the name of the file where the dumper will write. It supercedes the suffix handling options |
+stripInputSuffix | whether to remove the suffix of the input file before using it (when outputFile is not set) |
+outputSuffix | the suffix to add to the name of the input file (when outputFile is not set) |
+append | whether we will append content to the output file or erase its content if it exists |
+ 
+
+**Outputs:** 
+No outputs. This is an abstract class. See the other dumpers documentation for
+details.
+
+**Preconditions:** 
+None
+
+**Effects:** 
+None
+
 ## BowDumper
 
 **Class:** BowDumper
@@ -1303,6 +1334,9 @@ Parameters |  |
 The role of this process unit is to .
 
 **Inputs:**
+
+See [AbstractTextualAnalysisDumper](#abstractTextualAnalysisDumper) for 
+parameters common to all dumpers.
 
 Parameters |  |
 --- | --- |
@@ -1433,9 +1467,12 @@ The role of this process unit is to .
 
 **Inputs:**
 
+See [AbstractTextualAnalysisDumper](#abstractTextualAnalysisDumper) for 
+parameters common to all dumpers.
+
 Parameters |  |
 --- | --- |
- |  |
+graph | PosGraph |
  |  |
 
 **Outputs:** 
@@ -1444,12 +1481,6 @@ Parameters |  |
 
 **Effects:** 
 
-```xml
-    <group name="geoDumper" class="GeoDumper">
-      <param key="handler" value="simpleStreamHandler"/>
-      <param key="graph" value="PosGraph"/>
-    </group>
-```
 
 ## SimpleXmlDumper
 
@@ -1460,6 +1491,9 @@ The role of this process unit is to .
 
 **Inputs:**
 
+See [AbstractTextualAnalysisDumper](#abstractTextualAnalysisDumper) for 
+parameters common to all dumpers.
+
 Parameters |  |
 --- | --- |
  |  |
@@ -1470,32 +1504,25 @@ Parameters |  |
 **Preconditions:** 
 
 **Effects:** 
-
-```xml
-    <group name="simpleXmlDumper" class="SimpleXmlDumper">
-      <param key="handler" value="xmlSimpleHandler"/>
-    </group>
-```
 
 ## NullDumper
 
 **Class:** NullDumper
 
 **Role:**
-The role of this process unit is to .
+The role of this process unit is to dump nothing.
 
 **Inputs:**
-
-Parameters |  |
---- | --- |
- |  |
- |  |
+See [AbstractTextualAnalysisDumper](#abstractTextualAnalysisDumper) for 
+parameters common to all dumpers.
 
 **Outputs:** 
-
+None.
 **Preconditions:** 
+None.
 
 **Effects:** 
+None.
 
 ```xml
     <group name="NullDumper" class="NullDumper"/>
@@ -1509,6 +1536,9 @@ Parameters |  |
 The role of this process unit is to .
 
 **Inputs:**
+
+See [AbstractTextualAnalysisDumper](#abstractTextualAnalysisDumper) for 
+parameters common to all dumpers.
 
 Parameters |  |
 --- | --- |
@@ -1557,6 +1587,9 @@ The role of this process unit is to .
 
 **Inputs:**
 
+See [AbstractTextualAnalysisDumper](#abstractTextualAnalysisDumper) for 
+parameters common to all dumpers.
+
 Parameters |  |
 --- | --- |
  |  |
@@ -1568,11 +1601,6 @@ Parameters |  |
 
 **Effects:** 
 
-```xml
-    <group name="fullXmlDumper" class="FullXmlDumper">
-      <param key="handler" value="fullXmlSimpleStreamHandler"/>
-    </group>
-```
 
 ## posGraphXmlDumper
 
@@ -1583,6 +1611,9 @@ The role of this process unit is to .
 
 **Inputs:**
 
+See [AbstractTextualAnalysisDumper](#abstractTextualAnalysisDumper) for 
+parameters common to all dumpers.
+
 Parameters |  |
 --- | --- |
  |  |
@@ -1594,11 +1625,6 @@ Parameters |  |
 
 **Effects:** 
 
-```xml
-    <group name="posGraphXmlDumper" class="posGraphXmlDumper">
-      <param key="handler" value="xmlSimpleStreamHandler"/>
-    </group>
-```
 
 ## ConllDumper
 
@@ -1609,9 +1635,12 @@ The role of this process unit is to .
 
 **Inputs:**
 
+See [AbstractTextualAnalysisDumper](#abstractTextualAnalysisDumper) for 
+parameters common to all dumpers.
+
 Parameters |  |
 --- | --- |
- |  |
+outputSuffix | default value is '.conll' |
  |  |
 
 **Outputs:** 
@@ -1620,12 +1649,6 @@ Parameters |  |
 
 **Effects:** 
 
-```xml
-    <group name="conllDumper" class="ConllDumper">
-      <param key="outputSuffix" value=".conll"/>
-      <param key="handler" value="simpleStreamHandler"/>
-    </group>
-```
 
 ## TextDumper
 
@@ -1636,9 +1659,12 @@ The role of this process unit is to .
 
 **Inputs:**
 
+See [AbstractTextualAnalysisDumper](#abstractTextualAnalysisDumper) for 
+parameters common to all dumpers.
+
 Parameters |  |
 --- | --- |
- |  |
+outputSuffix | defaultValue is '.out' |
  |  |
 
 **Outputs:** 
@@ -1646,14 +1672,6 @@ Parameters |  |
 **Preconditions:** 
 
 **Effects:** 
-
-```xml
-    <group name="textDumper" class="TextDumper">
-      <param key="outputSuffix" value=".out"/>
-      <param key="handler" value="simpleStreamHandler"/>
-    </group>
-```
-
 ## LTRDumper
 
 **Class:** LTRDumper
@@ -1663,9 +1681,12 @@ The role of this process unit is to .
 
 **Inputs:**
 
+See [AbstractTextualAnalysisDumper](#abstractTextualAnalysisDumper) for 
+parameters common to all dumpers.
+
 Parameters |  |
 --- | --- |
- |  |
+handler | default is 'simpleStreamHandler' |
  |  |
 
 **Outputs:** 
@@ -1673,12 +1694,6 @@ Parameters |  |
 **Preconditions:** 
 
 **Effects:** 
-
-```xml
-    <group name="ltrDumper" class="LTRDumper">
-      <param key="handler" value="simpleStreamHandler"/>
-    </group>
-```
 
 ## DepTripleDumper
 
@@ -1688,6 +1703,9 @@ Parameters |  |
 The role of this process unit is to .
 
 **Inputs:**
+
+See [AbstractTextualAnalysisDumper](#abstractTextualAnalysisDumper) for 
+parameters common to all dumpers.
 
 Parameters |  |
 --- | --- |
@@ -1742,6 +1760,9 @@ Parameters |  |
 The role of this process unit is to .
 
 **Inputs:**
+
+See [AbstractTextualAnalysisDumper](#abstractTextualAnalysisDumper) for 
+parameters common to all dumpers.
 
 Parameters |  |
 --- | --- |
