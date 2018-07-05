@@ -1762,7 +1762,7 @@ The role of this process unit is to .
 
 **Inputs:**
 
-See [AbstractTextualAnalysisDumper](#abstractTextualAnalysisDumper) for 
+See [AbstractTextualAnalysisDumper](#abstracttextualanalysisdumper) for 
 parameters common to all dumpers.
 
 Parameters |  |
