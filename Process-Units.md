@@ -36,19 +36,20 @@
   - [AnnotDotGraphWriter](#annotdotgraphwriter)
   - [LinearTextRepresentationLogger](#lineartextrepresentationlogger)
   - [SyntacticAnalysisXmlLogger](#syntacticanalysisxmllogger)
-  - [AbstractTextualAnalysisDumper](#abstracttextualanalysisdumper)
-  - [BowDumper](#bowdumper)
-  - [GeoDumper](#geodumper)
-  - [SimpleXmlDumper](#simplexmldumper)
-  - [NullDumper](#nulldumper)
-  - [AnnotationGraphXmlDumper](#annotationgraphxmldumper)
-  - [FullXmlDumper](#fullxmldumper)
-  - [posGraphXmlDumper](#posgraphxmldumper)
-  - [ConllDumper](#conlldumper)
-  - [TextDumper](#textdumper)
-  - [LTRDumper](#ltrdumper)
-  - [DepTripleDumper](#deptripledumper)
-  - [EasyXmlDumper](#easyxmldumper)
+  - [Dumpers](#dumpers)
+    - [AbstractTextualAnalysisDumper](#abstracttextualanalysisdumper)
+    - [AnnotationGraphXmlDumper](#annotationgraphxmldumper)
+    - [BowDumper](#bowdumper)
+    - [ConllDumper](#conlldumper)
+    - [DepTripleDumper](#deptripledumper)
+    - [EasyXmlDumper](#easyxmldumper)
+    - [FullXmlDumper](#fullxmldumper)
+    - [GeoDumper](#geodumper)
+    - [LTRDumper](#ltrdumper)
+    - [NullDumper](#nulldumper)
+    - [posGraphXmlDumper](#posgraphxmldumper)
+    - [SimpleXmlDumper](#simplexmldumper)
+    - [TextDumper](#textdumper)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
@@ -1296,7 +1297,9 @@ Parameters |  |
     </group>
 ```
 
-## AbstractTextualAnalysisDumper
+## Dumpers
+
+### AbstractTextualAnalysisDumper
 
 **Class:** AbstractTextualAnalysisDumper
 
@@ -1327,7 +1330,58 @@ None
 **Effects:** 
 None
 
-## BowDumper
+### AnnotationGraphXmlDumper
+
+**Class:** AnnotationGraphXmlDumper
+
+**Role:**
+The role of this process unit is to .
+
+**Inputs:**
+
+See [AbstractTextualAnalysisDumper](#abstracttextualanalysisdumper) for 
+parameters common to all dumpers.
+
+Parameters |  |
+--- | --- |
+ |  |
+ |  |
+
+**Outputs:** 
+
+**Preconditions:** 
+
+**Effects:** 
+
+```xml
+    <group name="agXmlDumper" class="AnnotationGraphXmlDumper">
+      <param key="handler" value="xmlSimpleStreamHandler"/>
+    </group>
+    <group name="normalizationBowDumper" class="BowDumper">
+      <param key="handler" value="bowTextWriter"/>
+      <param key="stopList" value="stopList"/>
+      <param key="useStopList" value="false"/>
+      <param key="useEmptyMacro" value="false"/>
+      <param key="useEmptyMicro" value="false"/>
+      <map name="NEmacroCategories">
+        <entry key="DateTime.DATE" value="NC"/>
+        <entry key="Numex.NUMBER" value="NC"/>
+        <entry key="Numex.UNIT" value="NC"/>
+        <entry key="Numex.NUMEX" value="NC"/>
+        <entry key="Organization.ORGANIZATION" value="NP"/>
+        <entry key="Location.LOCATION" value="NP"/>
+        <entry key="Person.PERSON" value="NP"/>
+        <entry key="Product.PRODUCT" value="NP"/>
+        <entry key="Event.EVENT" value="NP"/>
+      </map>
+      <param key="properNounCategory" value="NP"/>
+      <param key="commonNounCategory" value="NC"/>
+      <param key="NEnormalization" value="useNENormalizedForm"/>
+    </group>
+```
+
+
+### BowDumper
 
 **Class:** BowDumper
 
@@ -1459,175 +1513,8 @@ Parameters |  |
     </group>
 ```
 
-## GeoDumper
 
-**Class:** GeoDumper
-
-**Role:**
-The role of this process unit is to .
-
-**Inputs:**
-
-See [AbstractTextualAnalysisDumper](#abstracttextualanalysisdumper) for 
-parameters common to all dumpers.
-
-Parameters |  |
---- | --- |
-graph | PosGraph |
- |  |
-
-**Outputs:** 
-
-**Preconditions:** 
-
-**Effects:** 
-
-
-## SimpleXmlDumper
-
-**Class:** SimpleXmlDumper
-
-**Role:**
-The role of this process unit is to .
-
-**Inputs:**
-
-See [AbstractTextualAnalysisDumper](#abstracttextualanalysisdumper) for 
-parameters common to all dumpers.
-
-Parameters |  |
---- | --- |
- |  |
- |  |
-
-**Outputs:** 
-
-**Preconditions:** 
-
-**Effects:** 
-
-## NullDumper
-
-**Class:** NullDumper
-
-**Role:**
-The role of this process unit is to dump nothing.
-
-**Inputs:**
-See [AbstractTextualAnalysisDumper](#abstracttextualanalysisdumper) for 
-parameters common to all dumpers.
-
-**Outputs:** 
-None.
-**Preconditions:** 
-None.
-
-**Effects:** 
-None.
-
-```xml
-    <group name="NullDumper" class="NullDumper"/>
-```
-
-## AnnotationGraphXmlDumper
-
-**Class:** AnnotationGraphXmlDumper
-
-**Role:**
-The role of this process unit is to .
-
-**Inputs:**
-
-See [AbstractTextualAnalysisDumper](#abstracttextualanalysisdumper) for 
-parameters common to all dumpers.
-
-Parameters |  |
---- | --- |
- |  |
- |  |
-
-**Outputs:** 
-
-**Preconditions:** 
-
-**Effects:** 
-
-```xml
-    <group name="agXmlDumper" class="AnnotationGraphXmlDumper">
-      <param key="handler" value="xmlSimpleStreamHandler"/>
-    </group>
-    <group name="normalizationBowDumper" class="BowDumper">
-      <param key="handler" value="bowTextWriter"/>
-      <param key="stopList" value="stopList"/>
-      <param key="useStopList" value="false"/>
-      <param key="useEmptyMacro" value="false"/>
-      <param key="useEmptyMicro" value="false"/>
-      <map name="NEmacroCategories">
-        <entry key="DateTime.DATE" value="NC"/>
-        <entry key="Numex.NUMBER" value="NC"/>
-        <entry key="Numex.UNIT" value="NC"/>
-        <entry key="Numex.NUMEX" value="NC"/>
-        <entry key="Organization.ORGANIZATION" value="NP"/>
-        <entry key="Location.LOCATION" value="NP"/>
-        <entry key="Person.PERSON" value="NP"/>
-        <entry key="Product.PRODUCT" value="NP"/>
-        <entry key="Event.EVENT" value="NP"/>
-      </map>
-      <param key="properNounCategory" value="NP"/>
-      <param key="commonNounCategory" value="NC"/>
-      <param key="NEnormalization" value="useNENormalizedForm"/>
-    </group>
-```
-
-## FullXmlDumper
-
-**Class:** FullXmlDumper
-
-**Role:**
-The role of this process unit is to .
-
-**Inputs:**
-
-See [AbstractTextualAnalysisDumper](#abstracttextualanalysisdumper) for 
-parameters common to all dumpers.
-
-Parameters |  |
---- | --- |
- |  |
- |  |
-
-**Outputs:** 
-
-**Preconditions:** 
-
-**Effects:** 
-
-
-## posGraphXmlDumper
-
-**Class:** posGraphXmlDumper
-
-**Role:**
-The role of this process unit is to .
-
-**Inputs:**
-
-See [AbstractTextualAnalysisDumper](#abstracttextualanalysisdumper) for 
-parameters common to all dumpers.
-
-Parameters |  |
---- | --- |
- |  |
- |  |
-
-**Outputs:** 
-
-**Preconditions:** 
-
-**Effects:** 
-
-
-## ConllDumper
+### ConllDumper
 
 **Class:** ConllDumper
 
@@ -1651,52 +1538,7 @@ outputSuffix | default value is '.conll' |
 **Effects:** 
 
 
-## TextDumper
-
-**Class:** TextDumper
-
-**Role:**
-The role of this process unit is to .
-
-**Inputs:**
-
-See [AbstractTextualAnalysisDumper](#abstracttextualanalysisdumper) for 
-parameters common to all dumpers.
-
-Parameters |  |
---- | --- |
-outputSuffix | defaultValue is '.out' |
- |  |
-
-**Outputs:** 
-
-**Preconditions:** 
-
-**Effects:** 
-## LTRDumper
-
-**Class:** LTRDumper
-
-**Role:**
-The role of this process unit is to .
-
-**Inputs:**
-
-See [AbstractTextualAnalysisDumper](#abstracttextualanalysisdumper) for 
-parameters common to all dumpers.
-
-Parameters |  |
---- | --- |
-handler | default is 'simpleStreamHandler' |
- |  |
-
-**Outputs:** 
-
-**Preconditions:** 
-
-**Effects:** 
-
-## DepTripleDumper
+### DepTripleDumper
 
 **Class:** DepTripleDumper
 
@@ -1753,7 +1595,7 @@ Parameters |  |
     </group>
 ```
 
-## EasyXmlDumper
+### EasyXmlDumper
 
 **Class:** EasyXmlDumper
 
@@ -1843,3 +1685,169 @@ Parameters |  |
       </map>
     </group>
 ```
+
+
+### FullXmlDumper
+
+**Class:** FullXmlDumper
+
+**Role:**
+The role of this process unit is to .
+
+**Inputs:**
+
+See [AbstractTextualAnalysisDumper](#abstracttextualanalysisdumper) for 
+parameters common to all dumpers.
+
+Parameters |  |
+--- | --- |
+ |  |
+ |  |
+
+**Outputs:** 
+
+**Preconditions:** 
+
+**Effects:** 
+
+
+### GeoDumper
+
+**Class:** GeoDumper
+
+**Role:**
+The role of this process unit is to .
+
+**Inputs:**
+
+See [AbstractTextualAnalysisDumper](#abstracttextualanalysisdumper) for 
+parameters common to all dumpers.
+
+Parameters |  |
+--- | --- |
+graph | PosGraph |
+ |  |
+
+**Outputs:** 
+
+**Preconditions:** 
+
+**Effects:** 
+
+
+### LTRDumper
+
+**Class:** LTRDumper
+
+**Role:**
+The role of this process unit is to .
+
+**Inputs:**
+
+See [AbstractTextualAnalysisDumper](#abstracttextualanalysisdumper) for 
+parameters common to all dumpers.
+
+Parameters |  |
+--- | --- |
+handler | default is 'simpleStreamHandler' |
+ |  |
+
+**Outputs:** 
+
+**Preconditions:** 
+
+**Effects:** 
+
+
+### NullDumper
+
+**Class:** NullDumper
+
+**Role:**
+The role of this process unit is to dump nothing.
+
+**Inputs:**
+See [AbstractTextualAnalysisDumper](#abstracttextualanalysisdumper) for 
+parameters common to all dumpers.
+
+**Outputs:** 
+None.
+**Preconditions:** 
+None.
+
+**Effects:** 
+None.
+
+
+### posGraphXmlDumper
+
+**Class:** posGraphXmlDumper
+
+**Role:**
+The role of this process unit is to .
+
+**Inputs:**
+
+See [AbstractTextualAnalysisDumper](#abstracttextualanalysisdumper) for 
+parameters common to all dumpers.
+
+Parameters |  |
+--- | --- |
+ |  |
+ |  |
+
+**Outputs:** 
+
+**Preconditions:** 
+
+**Effects:** 
+
+
+### SimpleXmlDumper
+
+**Class:** SimpleXmlDumper
+
+**Role:**
+The role of this process unit is to .
+
+**Inputs:**
+
+See [AbstractTextualAnalysisDumper](#abstracttextualanalysisdumper) for 
+parameters common to all dumpers.
+
+Parameters |  |
+--- | --- |
+ |  |
+ |  |
+
+**Outputs:** 
+
+**Preconditions:** 
+
+**Effects:** 
+
+
+### TextDumper
+
+**Class:** TextDumper
+
+**Role:**
+The role of this process unit is to .
+
+**Inputs:**
+
+See [AbstractTextualAnalysisDumper](#abstracttextualanalysisdumper) for 
+parameters common to all dumpers.
+
+Parameters |  |
+--- | --- |
+outputSuffix | defaultValue is '.out' |
+ |  |
+
+**Outputs:** 
+
+**Preconditions:** 
+
+**Effects:** 
+
+
