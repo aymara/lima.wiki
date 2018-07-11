@@ -4,6 +4,7 @@
 
 - [Process units documentation](#process-units-documentation)
   - [FlatTokenizer](#flattokenizer)
+  - [EnchantSpellingAlternatives](#enchantspellingalternatives)
   - [RegexMatcher](#regexmatcher)
   - [SimpleWord](#simpleword)
   - [CoreferencesSolving](#coreferencessolving)
