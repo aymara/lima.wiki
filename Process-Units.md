@@ -86,6 +86,8 @@ charChart | The name of a group in the Resources module. This defines a resource
 **Effects:** the AnalysisContent will contain an AnalysisData of type AnalysisGraph named "AnalysisGraph" which is a linear graph (a string) containing one vertex for each detected token.
 
 
+## EnchantSpellingAlternatives
+
 **Class:** EnchantSpellingAlternatives
 
 **Role:**
