@@ -86,6 +86,24 @@ charChart | The name of a group in the Resources module. This defines a resource
 **Effects:** the AnalysisContent will contain an AnalysisData of type AnalysisGraph named "AnalysisGraph" which is a linear graph (a string) containing one vertex for each detected token.
 
 
+**Class:** EnchantSpellingAlternatives
+
+**Role:**
+Use the enchant spell checker to find corrections for tokens not found in the dictionary.
+
+**Inputs:** the AnalysisGraph.
+
+Parameters |  |
+--- | --- |
+dictionary | the LIMA dictionary resource (usually mainDictionary) where to search for suggestions by Enchant |
+
+**Outputs:** the same AnalysisGraph enriched with spelling corrections
+
+**Preconditions:** the AnalysisGraph must already exist
+
+**Effects:** the AnalysisGraph will tokens that had no linguistic information are enriched with spelling alternatives.
+
+
 
 ## RegexMatcher
 
