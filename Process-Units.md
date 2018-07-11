@@ -105,6 +105,9 @@ dictionary | the LIMA dictionary resource (usually mainDictionary) where to sear
 
 **Effects:** the AnalysisGraph will tokens that had no linguistic information are enriched with spelling alternatives.
 
+**Notes:**
+
+  * This process unit is available only if the Enchant spell checker has been found at compile time.
 
 
 ## RegexMatcher
