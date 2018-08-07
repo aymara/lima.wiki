@@ -175,9 +175,14 @@ The following table gives the possible operations. Elements noted _elt_ are eith
 
 #### Boundaries of the expression
 
-Sometimes, one wants to use some tokens in the rules because they are useful to indicate a context but they must not be part of the recognised expression. This is indicated vy surrounding these portions of expressions by brackets `[...]`. These brackets can be placed around single units or complex expressions.
+Sometimes, one wants to use some tokens in the rules because they are useful to indicate a context but they must not be part of the recognized expression. This is indicated by surrounding these portions of expressions by square brackets `[...]`. These brackets can be placed around single units or complex expressions: in case of a complex expression, the whole expression must be enclosed in parentheses, as in the following example:
 
-The trigger can itself not be part of the recognized expression. This is also indicating by placing brackets around it.
+```
+[(word1 word2 (@A|$NOUN))]
+```
+Failing to put the expression in parentheses will lead to a message error "got confused while reading expression".
+
+The trigger itself can be excluded from the recognized expression. This is also indicating by placing brackets around it.
 
 ### Type of the expression
 
