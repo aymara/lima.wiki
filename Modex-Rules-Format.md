@@ -132,6 +132,12 @@ One can define a pattern and use it in several rules. For example:
     $PREP:%NounGroup:%NounGroup:SYNTACTIC_RELATION:
     ...
 
+#### Named entity types
+
+Entities can contain other entities. For example, a measure can be defined as a number followed by a unit. If we have the named entity types NUMBER, UNIT and MEASURE, we can write the rule:
+
+    <NUMBER>::<UNIT>:MEASURE:
+
 
 #### Morphological properties
 
