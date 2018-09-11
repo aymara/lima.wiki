@@ -106,6 +106,7 @@ Both the _`<left context>`_ and _`<right context>`_ use the formalism defined in
 | Morphological Properties | `t_alphanumeric` |
 | Classes                  | `@Surnames`      |
 | Subautomatons            | `%NounGroup`     |
+| Named entity types       | `<TypeName>`     |
 | Any word                 | `*`              |
 
 ##### Grammatical categories (part of speech tags)
