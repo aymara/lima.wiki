@@ -9,11 +9,11 @@
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
-# Installing LIMA on Ubuntu 16.04
+# Installing LIMA on Linux
 
-LIMA uses the [Travis CI](https://travis-ci.org/) continuous integration service to build new Ubuntu 16.04 packages for each push to its [Github git repository](https://github.com/aymara/lima). These packages are then uploaded to GitHub as a new release. 
+LIMA uses the [Travis CI](https://travis-ci.org/) continuous integration service to build new Linux packages for each push to its [Github git repository](https://github.com/aymara/lima). These packages are then uploaded to GitHub as a new release. Currently (January 2019), packages are built for Debian 9.4, Ubuntu 16.04 and Ubuntu 18.04.
 
-To install them, you have to install some dependencies:
+To install them, you have to install some dependencies. Under Ubuntu 16.04, this is done with:
 ```bash
 $ sudo apt-get install qt5-default libqt5xmlpatterns5 libqt5quick5 libqt5declarative5 libboost-all-dev libenchant1c2a libtre5
 ```
@@ -35,11 +35,11 @@ Install it:
 $ sudo dpkg -i qhttpserver-0.0.1-ubuntu16.deb
 ```
 ## Install LIMA
-Download [LIMA packages](https://github.com/aymara/lima/releases/latest).
+Download [LIMA package](https://github.com/aymara/lima/releases/latest).
 
 And install them:
 ```bash
-$ sudo dpkg -i lima*-ubuntu16.deb
+$ sudo dpkg -i lima-*-Ubuntu16.04-x86_64.deb
 ```
 
 LIMA is then ready to be used. Refer to the [LIMA user manual](LIMA-User-Manual) for instructions.
