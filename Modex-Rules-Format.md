@@ -13,6 +13,7 @@
         - [Grammatical categories (part of speech tags)](#grammatical-categories-part-of-speech-tags)
         - [Classes](#classes)
       - [Subautomatons](#subautomatons)
+      - [Named entity types](#named-entity-types)
       - [Morphological properties](#morphological-properties)
       - [Indication of the head of an expression](#indication-of-the-head-of-an-expression)
       - [Constraints on numerical values](#constraints-on-numerical-values)
