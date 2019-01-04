@@ -44,7 +44,7 @@ We welcome external contributions in the form of comments, suggestions, bug repo
 ## DOWNLOAD and INSTALLATION  
 
 We provide packages for several different GNU/Linux versions (Debian and Ubuntu 16.04 and 18.04) and Microsoft Windows. We also provide instructions for building from the source code under GNU/Linux:
-* [Packages for Ubuntu 16.04](install-ubuntu-16.04-packages)
+* [Packages for various Linux distributions](Install-Linux-packages)
 * [Packages for MS Windows 64](install-windows64-packages)
 * [Building from source code](install-source-code)
 
