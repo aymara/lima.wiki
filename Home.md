@@ -13,25 +13,19 @@
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
-LIMA - The Libre Multilingual Analyzer, a Natural Language Processing (NLP) C++ toolkit
+LIMA - The Libre Multilingual Analyzer, a Natural Language Processing (NLP) toolkit
 ====================
 
-LIMA is a multilingual linguistic analyzer developed by the CEA LIST [1], LVIC laboratory [2] (Vision and Content Engineering Laboratory). LIMA is available under a dual licensing model. 
+LIMA is a multilingual linguistic analyzer developed by the CEA LIST [1], LASTI laboratory [2] (French acronym for Text and Image Semantic Analysis Laboratory). LIMA is available under a dual licensing model. 
 
-The Free/Libre Open Source (FLOSS) version [available](https://github.com/aymara/lima) under the Affero General Public License (AGPL) is fully functional with modules and resources to analyse English and French texts. You can thus use LIMA to any purpose as soon as the software linked to it or running it through Web services is Free software too.
+The Free/Libre Open Source (FLOSS) version [available](https://github.com/aymara/lima) under the Affero General Public License (AGPL) is fully functional with modules and resources to analyse English, French and Portuguese texts. You can thus use LIMA to any purpose as soon as any software linked to it or running it through Web services is Free software too.
 
-The commercial version is completed on the one hand with modules useful to some CEA LIST industrial partners and on the other hand with modules and resources necessary to analyze the other supported languages (Arabic, Chinese, German, Spanish, etc.). The commercial version is available directly from the CEA LIST through R&D partnerships or through our partner ANT'inno [3] with offers including support and adaptation to one's needs.
+The commercial version is completed on the one hand with modules useful to some CEA LIST industrial partners and on the other hand with modules and resources necessary to analyze the other supported languages (Arabic, Chinese, German, Spanish, etc.). The commercial version is available directly from CEA LIST through R&D partnerships or through our partner ANT'inno [3] with offers including support and adaptation to one's needs.
 
 We welcome external contributions in the form of comments, suggestions, bug reports, bugs corrections, resources, etc. However, let note that before merging your contributions, we will ask you to sign a Copyright Assignment Agreement in order to allow the proper functioning of the dual licensing model.
 
-LIMA is composed of the following modules:
-- lima_common: common usage libraries;
-- lima_linguisticprocessing: linguistic processing libraries;
-- lima_linguisticdata: linguistic resources (dictionaries, rules,...);
-- lima_pelf: evaluation tools and resources editing tool;
-- lima_annoqt: a corpus annotation graphical user interface.
-
 ## FEATURES
+- easy to use simple GUI ;
 - tokenization ;
 - morphologic analysis including:
   - full-form dictionaries;
@@ -39,9 +33,9 @@ LIMA is composed of the following modules:
   - concatenated words splitting (we're,...);
   - idiomatic expression recognizing;
   - part of speech tagging (two taggers are available. The LIMA legacy one, which is a little bit less performant but very useful for resources development, and a SVMTool++-based one [4]);
-- Named Entities Recognition:
+- Named Entities Recognition (standard rule-based and neural network-based):
 - coreference resolution;
-- syntactic analysis (surface rule-based dependency parsing);
+- parsing (surface rule-based dependency parsing and soon neural network-based);
 - semantic analysis (disambiguation and semantic role labeling);
 - manual corpus annotation GUI;
 - regression testing;
@@ -49,7 +43,7 @@ LIMA is composed of the following modules:
 
 ## DOWNLOAD and INSTALLATION  
 
-We provide packages for two different Ubuntu GNU/Linux versions and Microsoft Windows. We also provide instructions for building from the source code under GNU/Linux:
+We provide packages for several different GNU/Linux versions (Debian and Ubuntu 16.04 and 18.04) and Microsoft Windows. We also provide instructions for building from the source code under GNU/Linux:
 * [Packages for Ubuntu 16.04](install-ubuntu-16.04-packages)
 * [Packages for MS Windows 64](install-windows64-packages)
 * [Building from source code](install-source-code)
@@ -71,7 +65,7 @@ LIMA uses several open source libraries and linguistic resources. See the COPYIN
 The Free/Libre Open Source (FLOSS) version of LIMA is available under the Affero General Public License (AGPL). A commercial version exists too.
 
 ## CONTACT
-For any discussion, please use [the mailing list](https://groups.google.com/d/forum/aymara-lima)
+For any discussion, please use [the mailing list](https://groups.google.com/d/forum/aymara-lima). Or open a GitHub issue.
 
 You can also contact directly [the LIMA maintainer](mailto:gael DOT de-chalendar AT cea DOT fr)
 
