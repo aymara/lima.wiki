@@ -32,8 +32,7 @@
 
 We provide packages for two different Ubuntu GNU/Linux versions and Microsoft Windows. 
 
-* [Packages for Ubuntu 12.04](install-ubuntu-12.04-packages)
-* [Packages for Ubuntu 14.04](install-ubuntu-14.04-packages)
+* [Packages for Linux](install-Linux-packages)
 * [Packages for MS Windows 64](install-windows64-packages)
 
 ## Sources compilation
@@ -42,6 +41,14 @@ See the [INSTALL file](https://github.com/aymara/lima/blob/master/INSTALL.md) at
 
 
 # Running LIMA for the first time
+
+The simplest way to start is to use the LIMA graphical user interface by running the command `lima` from the shell or by clicking on `lima.exe` under Windows (Note that this currently does not work under Windows). Hit the 'Analyze some text' button in the top toolbar. Write or paste some text. Then select 'English', 'CONLL Format' and 'main' in the bottom drop-down menus. Then hit the 'Analyze' button. You should get something like that:
+
+![LIMA GUI snapshot](https://raw.githubusercontent.com/wiki/aymara/lima/lima-gui.png) 
+
+As you can see, you obtain for each token (word) its part of speech, its type if it is a named entity and its syntactic dependee (HEAD and DEPREL columns).
+
+This GUI is still very simple and to exploit LIMA for a real use, you will have to use command-line programs and to manually edit its configuration files. Let's have a look at that...
 
 Choose UTF-8 encoded text files in one language supported by your LIMA
 version (English in this example) and run the following commands in a terminal or command prompt:
