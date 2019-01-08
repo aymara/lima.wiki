@@ -42,7 +42,7 @@ See the [INSTALL file](https://github.com/aymara/lima/blob/master/INSTALL.md) at
 
 # Running LIMA for the first time
 
-The simplest way to start is to use the LIMA graphical user interface by running the command `lima` from the shell or by clicking on `lima.exe` under Windows (Note that this currently does not work under Windows). Hit the 'Analyze some text' button in the top toolbar. Write or paste some text. Then select 'English', 'CONLL Format' and 'main' in the bottom drop-down menus. Then hit the 'Analyze' button. You should get something like that:
+The simplest way to start is to use the LIMA graphical user interface by running the command `lima` from the shell or by clicking on `lima.exe` under Windows. Hit the 'Analyze some text' button in the top toolbar (Note that the 'Analyze file' button does not work under Windows currently). Write or paste some text. Then select 'English', 'CONLL Format' and 'main' in the bottom drop-down menus. Then hit the 'Analyze' button. You should get something like that:
 
 ![LIMA GUI snapshot](https://raw.githubusercontent.com/wiki/aymara/lima/lima-gui.png) 
 
