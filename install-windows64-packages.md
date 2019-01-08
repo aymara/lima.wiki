@@ -8,7 +8,7 @@
 
 # Installing LIMA on Microsoft Windows
 
-LIMA uses the [Appveyor CI](https://ci.appveyor.com/) continuous integration service to build new Microsoft Windows 64 bits packages for each push to its [Github git repository](https://github.com/aymara/lima). These packages are then uploaded to GitHub as a new release.
+LIMA uses the [Appveyor CI](https://ci.appveyor.com/) continuous integration service to build new Microsoft Windows 64 bits packages for each push to its [Github git repository](https://github.com/aymara/lima). These packages are then uploaded to GitHub [as a new release](https://github.com/aymara/lima/releases/latest). Download the latest Windows installer and execute it.
 
 Before running LIMA, you must install a necessary dependency, [Python 3](https://www.python.org/ftp/python/3.5.2/python-3.5.2-amd64.exe) and then, add the path to the python library to the Windows path. Find where python is installed and then follow e.g. [these instructions](http://www.howtogeek.com/118594/how-to-edit-your-system-path-for-easy-command-line-access/) to find how to edit the PATH environment valiable.
 
