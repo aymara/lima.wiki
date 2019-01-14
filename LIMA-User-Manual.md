@@ -107,20 +107,15 @@ API allows to manipulate bags of words.
 
 # Configuring LIMA
 
-If you want to configure LIMA for your own needs, you will have to make
-a copy of the configuration directory and define the environment
-variable`LIMA_CONF` to point to this copy:
+To configure LIMA for your own needs, you will have to copy the configuration and resources files you want to modify in dedicated folders and define the environment variables `LIMA_CONF` and `LIMA_RESOURCES` with these new folders before system ones:
 
-    mkdir ~/MyLima
-    cp -R /usr/share/config/lima ~/MyLima/conf
-    setenv LIMA_CONF=~/MyLima/conf
+    install -d ~/MyLima/conf
+    install -d ~/MyLima/resources
+    export LIMA_CONF=~/MyLima/conf:/usr/share/config/lima
+    export LIMA_RESOURCES=~/MyLima/resources:/usr/share/apps/lima/resources
 
 The "[LIMA Technical Documentation](LIMA-Technical-Documentation)" page describes in details the various
-configuration possibilities, but suppose for now that you don't need the
-named entities extracted by LIMA. Then, you only have to disable
-their computing. To do that for English,
-edit the file `$LIMA_CONF/lima-lp-eng.xml` and comment out the following
-line in the `main` group of the `Processors` module:
+configuration possibilities, but suppose for now that you don't need the named entities extracted by LIMA in English. Then, you only copy the `lima-lp-eng.xml` file to your `MyLima/conf` folder and edit it by commenting out the following line in the `main` group of the `Processors` module:
 
     <item value="SpecificEntitiesModex"/>
 
