@@ -284,10 +284,10 @@ name\>):
         </group>
         <group name="TwitterMicros" class="SpecificEntitiesMicros">
           <list name="Twitter.TWITTERID">
-            <item value="L_NOM_PROPRE"/>
+            <item value="PROPN"/>
           </list>
           <list name="Twitter.TWITTERHASH">
-            <item value="L_NOM_PROPRE"/>
+            <item value="PROPN"/>
           </list>
         </group>
       </module>
