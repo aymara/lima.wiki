@@ -189,12 +189,18 @@ available for this Modex. These processing units can be pipelines (class
 ProcessUnitPipeline), which allows to define a global process unit for
 the Modex chaining up several rules application.
 
-    <module name="Processors">
+      <module name="Processors">
         <group name="TwitterModex" class="ProcessUnitPipeline" >
           <list name="processUnitSequence">
             <item value="TwitterRecognition"/>
           </list>
         </group>
+        <group name="TwitterRecognition" class="ApplyRecognizer">
+          <param key="automaton" value="TwitterRules"/>
+          <param key="applyOnGraph" value="AnalysisGraph"/>
+          <param key="useSentenceBounds" value="no"/>
+        </group>
+      </module>
 
 As in the analysis configuration file, each process unit is defined in
 its own group with its parameters. For an ApplyRecognizer process unit,
