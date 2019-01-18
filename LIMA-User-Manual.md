@@ -340,6 +340,13 @@ stated in the configuration file).
 In the analysis configuration file (`lima-lp-xyz.xml`), a Modex is
 included by including explicitly its processings and its resources :
 
+    <module name="entities">
+      <group name="include">
+        <list name="includeList">
+          <item value="Twitter-modex.xml/entities"/>
+        </list>
+      </group>
+    </module>
     <module name="Processors">
         <group name="include">
           <list name="includeList">
