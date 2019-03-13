@@ -1543,7 +1543,15 @@ Parameters |  |
 **Class:** ConllDumper
 
 **Role:**
-The role of this process unit is to .
+The role of this process unit is to dump in a stream the result of the syntaxic analysis of sentences following the CoNLL-U format.
+
+See [Universal Dependencies](https://universaldependencies.org/format.html) for details on the CoNLL-U format.
+
+The `UPOS` and `XPOS` values of the LIMA ConllDumper are not exactly compliant with the vanilla format.
+
+For each language, see in `lima_linguisticdata/analysisDictionary/<lang>/code/code-<lang>.xml` the possible values of `MACRO` and `MICRO` tags that LIMA will dump respectively as the `UPOS` and `XPOS` tags.
+
+The ConllDumper can be configured via the boolean `withColsHeader` option to write header lines giving the column names of the CoNLL-U format as a reminder.
 
 **Inputs:**
 
