@@ -43,12 +43,14 @@ We welcome external contributions in the form of comments, suggestions, bug repo
 
 ## DOWNLOAD and INSTALLATION  
 
-We provide packages for several different GNU/Linux versions (Debian and Ubuntu 16.04 and 18.04) and Microsoft Windows. We also provide instructions for building from the source code under GNU/Linux:
+We provide a Docker container. We also provide packages for several different GNU/Linux versions (Debian and Ubuntu 16.04 and 18.04) and Microsoft Windows. There is finally instructions for building from the source code under GNU/Linux:
+
+* [Docker container](Install-a-Docker-container)
 * [Packages for various Linux distributions](Install-Linux-packages)
 * [Packages for MS Windows 64](install-windows64-packages)
 * [Building from source code](install-source-code)
 
-LIMA has never been tried under Max OS X, but as it uses only portable libraries and code, it should work. Please report any success or failure !
+LIMA has never been tried under Max OS X, but as it uses only portable libraries and code, it should work. Please report any success or failure!
 
 ## DOCUMENTATION
 Most of the available documentation is currently distributed among the various doc folders of the different modules. It is usually DocBook files. Some are still in French and should be translated soon.
