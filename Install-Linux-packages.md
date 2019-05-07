@@ -5,6 +5,7 @@
 - [Installing LIMA on Linux](#installing-lima-on-linux)
     - [Svmtool++](#svmtool)
     - [Qhttpserver](#qhttpserver)
+    - [TensorFlow](#tensorflow)
   - [Install LIMA](#install-lima)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
