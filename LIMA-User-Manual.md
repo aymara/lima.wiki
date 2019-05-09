@@ -105,6 +105,21 @@ This text representation of BoW is not designed to be used later by
 other programs. It's just to get an idea of its content. A dedicated C++
 API allows to manipulate bags of words.
 
+# Running the LIMA Docker container
+
+If you have installed the LIMA Docker container (see the Install page), you can run LIMA either as a simple executable (analyzeText), a GUI (lima) or a server (limaserver).
+
+To run the GUI, execute:
+    sudo docker run -e DISPLAY=:0 -v /tmp/.X11-unix:/tmp/.X11-unix aymara/lima lima
+
+For example, to make LIMA accessible from anywhere, start limaserver like that:
+    sudo docker run -p <host-ip>:8080:8080/tcp aymara/lima limaserver
+
+The LIMA server will be accessible on the port 8080 of the host. For example, run the command:
+    curl http://<host-ip>:8080/?lang=eng\&pipeline=deep -d @file.txt   
+
+To change the configuration of LIMA inside the container, you can create your own configuration files in a dedicated folder of your host, mount this folder in your container and set the LIMA_CONF variable point to it, like in other parts of this manual. To do that, please refer to the Docker manual.
+
 # Configuring LIMA
 
 To configure LIMA for your own needs, you will have to copy the configuration and resources files you want to modify in dedicated folders and define the environment variables `LIMA_CONF` and `LIMA_RESOURCES` with these new folders before system ones:
