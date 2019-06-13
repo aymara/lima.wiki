@@ -124,6 +124,32 @@ The LIMA server will be accessible on the port 8080 of the host. For example, ru
 
 To change the configuration of LIMA inside the container, you can create your own configuration files in a dedicated folder of your host, mount this folder in your container and set the LIMA_CONF variable point to it, like in other parts of this manual. To do that, please refer to the Docker manual.
 
+# Running LIMA from Python
+
+Thanks to the LIMA Docker container and to the `requests` python module, it is simple do use LIMA from Python. Simply launch the LIMA Docker container (see above), and then:
+
+```python
+$ pip install requests
+$ python
+>>> import requests 
+>>> url = 'http://10.8.29.125:8080/?lang=eng&pipeline=deep'             
+>>> data = 'Please help me!' 
+>>> r = requests.post(url, data = data) 
+>>> print(r.text) 
+{ 
+   "tokens": [ 
+       "# sent_id = 1", 
+       "# text = Please help me!", 
+       "1\tPlease\tplease\tVERB\t_\t_\t_\t_\t_\tPos=1|Len=6", 
+       "2\thelp\thelp\tVERB\t_\t_\t1\tCOD_V\t_\tPos=8|Len=4", 
+       "3\tme\tme\tPRON\t_\t_\t2\tSujInv\t_\tPos=13|Len=2|SpaceAfter=No", 
+       "4\t!\t!\tSENT\t_\t_\t_\t_\t_\tPos=15|Len=1", 
+       "", 
+       "" 
+   ] 
+}
+```
+
 # Configuring LIMA
 
 To configure LIMA for your own needs, you will have to copy the configuration and resources files you want to modify in dedicated folders and define the environment variables `LIMA_CONF` and `LIMA_RESOURCES` with these new folders before system ones:
