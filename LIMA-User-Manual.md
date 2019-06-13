@@ -132,7 +132,7 @@ Thanks to the LIMA Docker container and to the `requests` python module, it is s
 $ pip install requests
 $ python
 >>> import requests 
->>> url = 'http://10.8.29.125:8080/?lang=eng&pipeline=deep'             
+>>> url = 'http://<host-ip>:8080/?lang=eng&pipeline=deep'             
 >>> data = 'Please help me!' 
 >>> r = requests.post(url, data = data) 
 >>> print(r.text) 
