@@ -126,29 +126,28 @@ To change the configuration of LIMA inside the container, you can create your ow
 
 # Running LIMA from Python
 
-Thanks to the LIMA Docker container and to the `requests` python module, it is simple do use LIMA from Python. Simply launch the LIMA Docker container (see above), and then:
+The aymara python package (available on PyPi) uses the LIMA REST server to make LIMA simple to use LIMA in Python. Simply launch the LIMA Docker container (see above), and then:
 
 ```python
-$ pip install requests
+$ pip install aymara
 $ python
->>> import requests 
->>> url = 'http://<host-ip>:8080/?lang=eng&pipeline=deep'             
->>> data = 'Please help me!' 
->>> r = requests.post(url, data = data) 
->>> print(r.text) 
-{ 
-   "tokens": [ 
-       "# sent_id = 1", 
-       "# text = Please help me!", 
-       "1\tPlease\tplease\tVERB\t_\t_\t_\t_\t_\tPos=1|Len=6", 
-       "2\thelp\thelp\tVERB\t_\t_\t1\tCOD_V\t_\tPos=8|Len=4", 
-       "3\tme\tme\tPRON\t_\t_\t2\tSujInv\t_\tPos=13|Len=2|SpaceAfter=No", 
-       "4\t!\t!\tSENT\t_\t_\t_\t_\t_\tPos=15|Len=1", 
-       "", 
-       "" 
-   ] 
-}
+>>> import aymara.lima
+>>> l = aymara.lima.Lima(host='localhost', port='8080')
+>>> sentences = l.analyzeText('Hello, World!', lang='eng', pipeline='deep')
+>>> print(sentences[0][0].lemma)
+hello
+>>> print(sentences.conll())
+# sent_id = 1
+# text = Hello, World!
+1       Hello   hello   PROPN   _       _       2       Dummy   _       Len=5|NE=Person.PERSON|Pos=1|SpaceAfter=No
+2       ,       ,       COMMA   _       _       3       Dummy   _       Len=1|Pos=6
+3       World!  world!  NOUN    _       _       _       _       _       Len=6|NE=Miscellaneous.MISCELLANEOUS|Pos=8
+
+
+>>> 
 ```
+
+Note that the result is an instance of the Conll class from the pyconll 2.0 module.
 
 # Configuring LIMA
 
