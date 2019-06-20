@@ -126,7 +126,7 @@ To change the configuration of LIMA inside the container, you can create your ow
 
 # Running LIMA from Python
 
-The aymara python package (available on PyPi) uses the LIMA REST server to make LIMA simple to use LIMA in Python. Simply launch the LIMA Docker container (see above), and then:
+The aymara python package (available on PyPI) uses the LIMA REST server to make LIMA simple to use in Python. Simply launch the LIMA Docker container (see above), and then:
 
 ```python
 $ pip install aymara
