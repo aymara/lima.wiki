@@ -7,6 +7,7 @@
   - [Sources compilation](#sources-compilation)
 - [Running LIMA for the first time](#running-lima-for-the-first-time)
 - [Running the LIMA Docker container](#running-the-lima-docker-container)
+- [Running LIMA from Python](#running-lima-from-python)
 - [Configuring LIMA](#configuring-lima)
 - [Linguistic processing steps](#linguistic-processing-steps)
 - [Creating a Modex: extracting new kind of entities](#creating-a-modex-extracting-new-kind-of-entities)
