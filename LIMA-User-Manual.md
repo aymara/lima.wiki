@@ -122,7 +122,7 @@ The aymara python package (available on PyPI) uses the LIMA REST server to make 
 $ pip install aymara
 $ python
 >>> import aymara.lima
->>> l = aymara.lima.Lima(host='localhost', port='8080')
+>>> l = aymara.lima.Client(host='localhost', port='8080')
 >>> sentences = l.analyzeText('Hello, World!', lang='eng', pipeline='deep')
 >>> print(sentences[0][0].lemma)
 hello
