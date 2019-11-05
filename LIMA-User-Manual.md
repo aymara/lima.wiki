@@ -116,7 +116,9 @@ API allows to manipulate bags of words.
 
 # Using the LIMA Python module
 
-The aymara python package (available on PyPI) uses the LIMA REST server to make LIMA simple to use in Python. You just have to be able to run docker commands. The aymara python package will by itself pull the LIMA Docker image if necessary and, also if necessary, run a LIMA container automatically:
+The aymara python package (available on PyPI) uses the LIMA REST server to make LIMA simple to use in Python. You just have to be able to run docker commands. The aymara python package will by itself pull the LIMA Docker image if necessary and, also if necessary, run a LIMA container automatically. 
+
+**Note:** if your user cannot run docker without *sudo* or if docker is not installed, the client instanciation will fail with an unclear error message about connection failure. For more information on Docker, see https://www.docker.com
 
 ```python
 $ pip install aymara
@@ -145,11 +147,11 @@ If you have installed the LIMA Docker container (see the Install page), you can 
 
 To run the GUI, execute:
 
-    sudo docker run -e DISPLAY=:0 -v /tmp/.X11-unix:/tmp/.X11-unix aymara/lima lima
+    docker run -e DISPLAY=:0 -v /tmp/.X11-unix:/tmp/.X11-unix aymara/lima lima
 
 For example, to make LIMA accessible from anywhere, start limaserver like that:
 
-    sudo docker run -p <host-ip>:8080:8080/tcp aymara/lima limaserver
+    docker run -p <host-ip>:8080:8080/tcp aymara/lima limaserver
 
 The LIMA server will be accessible on the port 8080 of the host. For example, run the command:
 
