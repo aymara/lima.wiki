@@ -8,12 +8,14 @@
 
 # Install a Docker container
 
+This section suppose that you are able to pull and run docker containers. For more information on Docker, see https://www.docker.com/
+
 To install the LIMA Docker container, just run:
 
-```$ sudo docker pull aymara/lima:latest```
+```$ docker pull aymara/lima:latest```
 
 Then run your container with:
 
-```$ sudo docker run -it aymara/lima```
+```$ docker run -it aymara/lima```
 
 This is a very basic example. Please refer to Docker documentation for more details on running programs in Docker containers and to the LIMA User Manual for details on LIMA usage.
