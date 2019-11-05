@@ -118,7 +118,11 @@ API allows to manipulate bags of words.
 
 The aymara python package (available on PyPI) uses the LIMA REST server to make LIMA simple to use in Python. You just have to be able to run docker commands. The aymara python package will by itself pull the LIMA Docker image if necessary and, also if necessary, run a LIMA container automatically. 
 
-**Note:** if your user cannot run docker without *sudo* or if docker is not installed, the client instanciation will fail with an unclear error message about connection failure. For more information on Docker, see https://www.docker.com
+**Note:** if your user cannot run docker without *sudo* or if docker is not installed, the client instantiation will fail with an unclear error message about connection failure. For more information on Docker, see https://www.docker.com
+
+**Note2:** if the LIMA docker container is not previously present on your system, the first client instantiation will take some time (from one minute to one hour depending on your internet connection speed), pulling several gigabytes from the Docker Hub.
+
+**Note3:** if instantiation fail, try to manually pull the *aymara/lima:latest* docker image from the outside of python in order to be able to see the error messages.
 
 ```python
 $ pip install aymara
