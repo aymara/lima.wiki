@@ -56,3 +56,15 @@ $ sudo apt install lima-XXX.deb
 ```
 
 LIMA is then ready to be used. Refer to the [LIMA user manual](LIMA-User-Manual) for instructions.
+
+### Install language models
+Download corresponding language packages from [Releases section](https://github.com/aymara/lima-models/releases) of lima-models repository. You can use as many language packages simultaneously as you need. Install each language package with dpkg command. For example:
+
+```bash
+$ sudo dpkg -i lima-deep-models-english_0.1.4_all.deb
+```
+Use 3 letters ISO639-3 language code to choose required language while using analyzeText:
+
+```bash
+$ analyzeText -l ud -p deepud --opts udlang:eng your-text-file.txt
+```
