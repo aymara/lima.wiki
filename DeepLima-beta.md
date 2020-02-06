@@ -9,6 +9,8 @@ The LIMA features (configurability, pipelines…) making it very versatile and q
 :warning: **Note:** This is a beta version. Please note the following know problems:
 * **Lemmatizer**: the lemmatization module is buggy. It will be corrected in a few days;
 * **Speed**: current speed is not acceptable for everyday use. This will be solved before 3.0 final is released.
+* **RAM consumption**: depends on the particular language model and word embeddings file size (see details below). Can take up to 32Gb of RAM.
+* **UD Features**: currently LIMA can't output all UD features even if they were present in training files.
 
 ## Performance
 
@@ -94,6 +96,20 @@ Download the language packages you need from the [Releases section](https://gith
 ```bash
 $ sudo apt install ./lima-deep-models-english_0.1.4_all.deb
 ```
+
+#### Trade off between word embedding size and analysis quality
+
+Published models include [fastText word embeddings with subword information](https://fasttext.cc/docs/en/crawl-vectors.html). Original binary files are ~7Gb per languages and this seems to be too much for practical usage. In [lima-models](https://github.com/aymara/lima-models) repository we distribute compressed (quantized) versions of these files (~600Mb per language). The quantization process slightly affects analysis quality:
+
+```
+Embedding size |  1.2Gb |  0.6Gb 
+---------------+--------+--------
+         UPOS  |  0.01  |  0.03
+          UAS  |  0.02  |  0.05
+          LAS  |  0.03  |  0.1
+```
+
+You can manually replace word embeddings with original binary (i.e. with subword information) files from fastText.cc or with less compressed ones we've [published separately](https://doi.org/10.5281/zenodo.3629537). In order to do this you have to put downloaded file to /usr/share/apps/lima/resources/TensorFlowMorphoSyntax/ud/ with the name fasttext-xxx.bin where xxx is a corresponding ISO639-3 language code.
 
 ## Running LIMA 3.0 beta - DeepLIMA
 
