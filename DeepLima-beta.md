@@ -97,7 +97,7 @@ Download the language packages you need from the [Releases section](https://gith
 $ sudo apt install ./lima-deep-models-english_0.1.4_all.deb
 ```
 
-#### Trade off between word embedding size and analysis quality
+#### Tradeoff between word embedding size and analysis quality
 
 Published models include [fastText word embeddings with subword information](https://fasttext.cc/docs/en/crawl-vectors.html). Original binary files are ~7Gb per languages and this seems to be too much for practical usage. In [lima-models](https://github.com/aymara/lima-models) repository we distribute compressed (quantized) versions of these files (~600Mb per language). The quantization process slightly affects analysis quality:
 
