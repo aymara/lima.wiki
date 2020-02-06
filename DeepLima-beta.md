@@ -99,7 +99,7 @@ $ sudo apt install ./lima-deep-models-english_0.1.4_all.deb
 
 #### Tradeoff between word embedding size and analysis quality
 
-Published models include [fastText word embeddings with subword information](https://fasttext.cc/docs/en/crawl-vectors.html). Original binary files are ~7Gb per languages and this seems to be too much for practical usage. In [lima-models](https://github.com/aymara/lima-models) repository we distribute compressed (quantized) versions of these files (~600Mb per language). The quantization process slightly affects analysis quality:
+Published models include [fastText word embeddings with subword information](https://fasttext.cc/docs/en/crawl-vectors.html). Original binary files are ~7Gb per languages and this seems to be too much for practical usage. In [lima-models](https://github.com/aymara/lima-models) repository we distribute compressed (quantized) versions of these files (~600Mb per language). The quantization process slightly affects analysis quality. In the following table a averaged difference of metrics calculated with original and compressed embeddings is given.
 
 ```
 Embedding size |  1.2Gb |  0.6Gb 
