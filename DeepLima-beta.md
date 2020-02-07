@@ -2,19 +2,19 @@
 
 We are pleased to present the first beta of the new major version of LIMA, the LIbre Multilingual Analyzer, with state of the art performance and now fully multilingual with more than 60 language models available.
 
-This was possible thanks to the [Universal Dependencies](https://universaldependencies.org/) initiative offering training corpora for numerous languages and to new deep learning-based neural models.
+It was possible thanks to the [Universal Dependencies](https://universaldependencies.org/) initiative offering training corpora for numerous languages and to new deep learning-based neural models.
 
 The LIMA features (configurability, pipelines…) making it very versatile and quick to adapt to new domains remain available with this version. In particular, the powerful [Modex (Extraction Modules) feature](https://github.com/aymara/lima/wiki/LIMA-User-Manual#creating-a-modex-extracting-new-kind-of-entities) can still be used in the same way.
 
-:warning: **Note:** This is a beta version. Please note the following know problems:
+:warning: **Note:** This is a beta version. Please note the following known problems:
 * **Lemmatizer**: the lemmatization module is buggy. It will be corrected in a few days;
-* **Speed**: current speed is not acceptable for everyday use. This will be solved before 3.0 final is released.
+* **Speed**: current speed is not acceptable for everyday use. This will be solved before the final release of version 3.0.
 * **RAM consumption**: depends on the particular language model and word embeddings file size (see details below). Can take up to 32Gb of RAM.
-* **UD Features**: currently LIMA can't output all UD features even if they were present in training files.
+* **UD Features**: currently LIMA can not output all UD features, even if they were present in training files.
 
 ## Performance
 
-Current performance of LIMA in all supported languages is reported in [a dedicated page](eval). Let's just report here some data for English and French:
+Current performance of LIMA in all supported languages is reported in [a dedicated page](eval). We report some of them below, for English and French only:
 
 ### English
 
@@ -70,9 +70,9 @@ $ sudo apt install ./qhttpserver-0.0.1-ubuntu16.deb
 ```
 ### TensorFlow
 
-For its neural network based modules, LIMA depends on a specifically built version of TensorFlow. This was necessary due to the fact that by default TensorFlow uses a non-standard build system and do not generate dynamically-linked libraries, which is a problem as soon as we have several plugins using it.
+For its neural network based modules, LIMA depends on a specifically built version of TensorFlow. This was necessary because the default TensorFlow uses a non-standard build system and do not generate dynamically-linked libraries, which is a problem as soon as we have several plugins using it.
 
-To make easy the installation of our own version of TF, we have set up a dedicated PPA (Ubuntu apt repository). From Ubuntu 18.04 up, you just have to run:
+To make easy the installation of our own version of TF, we have set up a dedicated PPA (Ubuntu apt repository). From Ubuntu 18.04, you just have to run:
 
 ```bash
 $ sudo apt-get install -y software-properties-common
@@ -99,7 +99,7 @@ $ sudo apt install ./lima-deep-models-english_0.1.4_all.deb
 
 #### Tradeoff between word embedding size and analysis quality
 
-Published models include [fastText word embeddings with subword information](https://fasttext.cc/docs/en/crawl-vectors.html). Original binary files are ~7Gb per languages and this seems to be too much for practical usage. In [lima-models](https://github.com/aymara/lima-models) repository we distribute compressed (quantized) versions of these files (~600Mb per language). The quantization process slightly affects analysis quality. In the following table a averaged difference of metrics calculated with original and compressed embeddings is given.
+Published models include [fastText word embeddings with subword information](https://fasttext.cc/docs/en/crawl-vectors.html). Original binary files are ~7Gb per languages and this seems to be too much for practical usage. In [lima-models](https://github.com/aymara/lima-models) repository we distribute compressed (quantized) versions of these files (~600Mb per language). The quantization process slightly affects analysis quality. The following table reports an average difference of metrics calculated with original and compressed embeddings is given.
 
 ```
 Embedding size |  1.2Gb |  0.6Gb 
@@ -109,7 +109,7 @@ Embedding size |  1.2Gb |  0.6Gb
           LAS  |  0.03  |  0.1
 ```
 
-You can manually replace word embeddings with original binary (i.e. with subword information) files from fastText.cc or with less compressed ones we've [published separately](https://doi.org/10.5281/zenodo.3629537). In order to do this you have to put downloaded file to /usr/share/apps/lima/resources/TensorFlowMorphoSyntax/ud/ with the name fasttext-xxx.bin where xxx is a corresponding ISO639-3 language code.
+You can manually replace word embeddings with original binary (i.e. with subword information) files from fastText.cc or with less compressed ones we've [published separately](https://doi.org/10.5281/zenodo.3629537). In order to do this you have to put downloaded file to /usr/share/apps/lima/resources/TensorFlowMorphoSyntax/ud/ with the name fasttext-xxx.bin where xxx is a corresponding ISO639-3 language code (eng, fra...).
 
 ## Running LIMA 3.0 beta - DeepLIMA
 
