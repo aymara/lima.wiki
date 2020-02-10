@@ -8,7 +8,7 @@ The LIMA features (configurability, pipelines…) making it very versatile and q
 
 :warning: **Note:** This is a beta version. Please note the following known problems:
 * **Lemmatizer**: the lemmatization module is buggy. It will be corrected in a few days;
-* **Speed**: current speed is not acceptable for everyday use. This will be solved before the final release of version 3.0.
+* **Speed**: current speed (around 100 w/s) is not acceptable for everyday use. This will be solved before the final release of version 3.0.
 * **RAM consumption**: depends on the particular language model and word embeddings file size (see details below). Can take up to 32Gb of RAM.
 * **UD Features**: currently LIMA can not output all UD features, even if they were present in training files.
 
