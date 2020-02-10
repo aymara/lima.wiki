@@ -14,30 +14,30 @@ The LIMA features (configurability, pipelines…) making it very versatile and q
 
 ## Performance
 
-Current performance of LIMA in all supported languages is reported in [a dedicated page](DeepLima-evaluation). We report some of them below, for English and French only:
+Current performance of LIMA in all supported languages is reported in [a dedicated page](DeepLima-evaluation). We report some of them below, for English and French only. The last column is the UDPipe F1 value reported [http://ufal.mff.cuni.cz/udpipe/models#universal_dependencies_25_models_performance](here) (accessed en 2020/02/10).
 
 ### English
 
 ```
-Metric     | Precision |    Recall |  F1 Score | AligndAcc
+Metric     | Precision |    Recall |  F1 Score | UDPipe F1
 -----------+-----------+-----------+-----------+-----------
-Tokens     |     98.88 |     98.74 |     98.81 |
-Sentences  |     81.14 |     74.58 |     77.72 |
-UPOS       |     94.95 |     94.81 |     94.88 |     96.02
-UFeats     |     90.93 |     90.80 |     90.86 |     91.96
-LAS        |     80.78 |     80.67 |     80.72 |     81.70
+Tokens     |     98.88 |     98.74 |     98.81 |      98.9
+Sentences  |     81.14 |     74.58 |     77.72 |      77.4
+UPOS       |     94.95 |     94.81 |     94.88 |      93.3
+UFeats     |     90.93 |     90.80 |     90.86 |      94.2
+LAS        |     80.78 |     80.67 |     80.72 |      77.0
 ```
 
 ## French
 
 ```
-Metric     | Precision |    Recall |  F1 Score | AligndAcc
+Metric     | Precision |    Recall |  F1 Score | UDPipe F1
 -----------+-----------+-----------+-----------+-----------
-Tokens     |     99.63 |     99.60 |     99.61 |
-Sentences  |     86.65 |     81.14 |     83.81 |
-UPOS       |     96.60 |     95.48 |     96.04 |     98.13
-UFeats     |     89.87 |     88.83 |     89.35 |     91.30
-LAS        |     82.85 |     81.90 |     82.37 |     84.17
+Tokens     |     99.63 |     99.60 |     99.61 |      99.1
+Sentences  |     86.65 |     81.14 |     83.81 |      87.5
+UPOS       |     96.60 |     95.48 |     96.04 |      96.1
+UFeats     |     89.87 |     88.83 |     89.35 |      95.0
+LAS        |     82.85 |     81.90 |     82.37 |      82.1
 ```
 
 
