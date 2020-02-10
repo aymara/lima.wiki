@@ -14,7 +14,7 @@ The LIMA features (configurability, pipelines…) making it very versatile and q
 
 ## Performance
 
-Current performance of LIMA in all supported languages is reported in [a dedicated page](eval). We report some of them below, for English and French only:
+Current performance of LIMA in all supported languages is reported in [a dedicated page](DeepLima-evaluation). We report some of them below, for English and French only:
 
 ### English
 
