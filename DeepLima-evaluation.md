@@ -1,4 +1,7 @@
 # LIMA 3.0 (aka DeepLIMA) performance
+
+UDPipe values are from [[http://ufal.mff.cuni.cz/udpipe/models#universal_dependencies_25_models_performance]] (accessed on 20200210).
+
 ## af_afribooms
 ```
 Metric     | LIMA F1 | UDPipe F1
