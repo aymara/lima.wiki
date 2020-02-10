@@ -14,7 +14,7 @@ The LIMA features (configurability, pipelines…) making it very versatile and q
 
 ## Performance
 
-Current performance of LIMA in all supported languages is reported in [a dedicated page](DeepLima-evaluation). We report some of them below, for English and French only. The last column is the UDPipe F1 value reported [http://ufal.mff.cuni.cz/udpipe/models#universal_dependencies_25_models_performance](here) (accessed en 2020/02/10).
+Current performance of LIMA in all supported languages is reported in [a dedicated page](DeepLima-evaluation). We report some of them below, for English and French only. The last column is the UDPipe F1 value reported [here](http://ufal.mff.cuni.cz/udpipe/models#universal_dependencies_25_models_performance) (accessed 2020/02/10).
 
 ### English
 
