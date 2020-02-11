@@ -9,7 +9,7 @@ The LIMA features (configurability, pipelines…) making it very versatile and q
 :warning: **Note:** This is a beta version. Please note the following known problems:
 * **Lemmatizer**: the lemmatization module is buggy. It will be corrected in a few days;
 * **Speed**: current speed (around 100 w/s) is not acceptable for everyday use. This will be solved before the final release of version 3.0.
-* **RAM consumption**: depends on the particular language model and word embeddings file size (see details below). Can take up to 32Gb of RAM.
+* **RAM consumption**: depending on the particular language model and word embeddings file size (see details below), it can take up to 32Gb of RAM.
 * **UD Features**: currently LIMA can not output all UD features, even if they were present in training files.
 
 ## Performance
@@ -72,7 +72,7 @@ $ sudo apt install ./qhttpserver-0.0.1-ubuntu16.deb
 
 For its neural network based modules, LIMA depends on a specifically built version of TensorFlow. This was necessary because the default TensorFlow uses a non-standard build system and do not generate dynamically-linked libraries, which is a problem as soon as we have several plugins using it.
 
-To make easy the installation of our own version of TF, we have set up a dedicated PPA (Ubuntu apt repository). From Ubuntu 18.04, you just have to run:
+To make easy the installation of our own version of TF, we have set up a dedicated PPA (Ubuntu apt repository). For Ubuntu 18.04, you just have to run:
 
 ```bash
 $ sudo apt-get install -y software-properties-common
@@ -99,22 +99,21 @@ $ sudo apt install ./lima-deep-models-english_0.1.4_all.deb
 
 #### Tradeoff between word embedding size and analysis quality
 
-Published models include [fastText word embeddings with subword information](https://fasttext.cc/docs/en/crawl-vectors.html). Original binary files are ~7Gb per languages and this seems to be too much for practical usage. In [lima-models](https://github.com/aymara/lima-models) repository we distribute compressed (quantized) versions of these files (~600Mb per language). The quantization process slightly affects analysis quality. The following table reports an average difference of metrics calculated with original and compressed embeddings is given.
+[fastText models published by Facebook](https://fasttext.cc/docs/en/crawl-vectors.html) include word embeddings with subword information. Original binary files are ~7Gb per language and this seems to be too much for practical usage. In [lima-models](https://github.com/aymara/lima-models) repository we distribute compressed (quantized) versions of these files (~600Mb per language). The quantization process slightly affects analysis quality. The following table reports the average effect on metrics calculated with original and two compressed embeddings.
 
 ```
-Embedding size |  1.2Gb |  0.6Gb 
----------------+--------+--------
-         UPOS  |  0.01  |  0.03
-          UAS  |  0.02  |  0.05
-          LAS  |  0.03  |  0.1
+Embedding size |   1.2Gb |   0.6Gb 
+---------------+---------+---------
+         UPOS  |  -0.01  |  -0.03
+          UAS  |  -0.02  |  -0.05
+          LAS  |  -0.03  |  -0.1
 ```
 
-You can manually replace word embeddings with original binary (i.e. with subword information) files from fastText.cc or with less compressed ones we've [published separately](https://doi.org/10.5281/zenodo.3629537). In order to do this you have to put downloaded file to /usr/share/apps/lima/resources/TensorFlowMorphoSyntax/ud/ with the name fasttext-xxx.bin where xxx is a corresponding ISO639-3 language code (eng, fra...).
+You can manually replace word embeddings with original binary (i.e. with subword information) files from fastText.cc or with less compressed ones we've [published separately](https://doi.org/10.5281/zenodo.3629537). In order to do this you have to put downloaded files to /usr/share/apps/lima/resources/TensorFlowMorphoSyntax/ud/ with the name fasttext-xxx.bin where xxx is a corresponding ISO639-3 language code (eng, fra...).
 
 ## Running LIMA 3.0 beta - DeepLIMA
 
-Refer to the [LIMA user manual](LIMA-User-Manual) for detailed instructions. But in short, use the ud pipeline and the 3 letters ISO639-3 language code to choose required language while using analyzeText:
-
+Refer to the [LIMA user manual](LIMA-User-Manual) for detailed instructions. But in short, use the ud "language", the deepud pipeline and the 3 letters ISO639-3 language code to choose required language while using analyzeText:
 
 ```bash
 $ analyzeText -l ud -p deepud --opts udlang:eng your-text-file.txt
