@@ -2,9 +2,7 @@
 
 UDPipe values are from [[http://ufal.mff.cuni.cz/udpipe/models#universal_dependencies_25_models_performance]] (accessed on 20200210).
 
-<details>
-<summary>Show direct links to all evaluations</summary>
-<div class="linelist" markdown=1>
+List of available languages :
 
 [Afrikaans](#afrikaans)
 [Arabic](#arabic)
@@ -68,8 +66,6 @@ UDPipe values are from [[http://ufal.mff.cuni.cz/udpipe/models#universal_depende
 [Turkish](#turkish)
 [Uyghur](#uyghur)
 
-</div>
-</details>
 
 ## Afrikaans
 - Dataset: af_afribooms
