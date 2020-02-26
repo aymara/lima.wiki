@@ -2,7 +2,78 @@
 
 UDPipe values are from [[http://ufal.mff.cuni.cz/udpipe/models#universal_dependencies_25_models_performance]] (accessed on 20200210).
 
-## Afrikaans : af_afribooms
+<details>
+<summary>Show direct links to all evaluations</summary>
+<div class="linelist" markdown=1>
+
+[Afrikaans](#afrikaans)
+[Arabic](#arabic)
+[Belarusian](#belarusian)
+[Bulgarian](#bulgarian)
+[Catalan](#catalan)
+[Coptic](#coptic)
+[Czech](#czech)
+[Danish](#danish)
+[German](#german)
+[Greek](#greek)
+[English](#english)
+[Spanish](#spanish)
+[Estonian](#estonian)
+[Persian](#persian)
+[French](#french)
+[Galician](#galician)
+[Hebrew](#hebrew)
+[Hindi](#hindi)
+[Serbian](#serbian)
+[Armenian](#armenian)
+[Indonesian](#indonesian)
+[Japanese](#japanese)
+[Korean](#korean)
+[Latin](#latin)
+[Lithuanian](#lithuanian)
+[Latvian](#latvian)
+[Dutch](#dutch)
+[Norwegian Bokmål](#norwegian-bokmål)
+[Norwegian Nynorsk](#norwegian-nynorsk)
+[Polish](#polish)
+[Portuguese](#portuguese)
+[Romanian](#romanian)
+[Russian](#russian)
+[Slovenian](#slovenian)
+[Serbian](#serbian)
+[Swedish](#swedish)
+[Ukrainian](#ukrainian)
+[Uyghur](#uyghur)
+[Vietnamese](#vietnamese)
+[Chinese simplified](#chinese-simplified)
+[Chinese](#chinese)
+[Old Church Slavonic](#old-church-slavonic)
+[Basque](#basque)
+[Finnish](#finnish)
+[Old French](#old-french)
+[Irish](#irish)
+[Hungarian](#hungarian)
+[Italian](#italian)
+[Kazakh](#kazakh)
+[Kurmanji](#kurmanji)
+[Classical Chinese](#classical-chinese)
+[Marathi](#marathi)
+[Maltese](#maltese)
+[Old Russian](#old-russian)
+[Slovak](#slovak)
+[North Sami](#north-sami)
+[Tamil](#tamil)
+[Telugu](#telugu)
+[TBD](#tbd)
+[Turkish](#turkish)
+[Uyghur](#uyghur)
+
+</div>
+</details>
+
+## Afrikaans
+- Dataset: af_afribooms
+- Trigram: afr ???
 ```
 Metric     | LIMA F1 | UDPipe F1
 -----------+---------+----------
@@ -13,7 +84,8 @@ UFeats     |   77.86 |     94.60
 LAS        |   82.39 |     77.60
 ```
 
-## Arabic : ar_padt
+## Arabic
+- Dataset: ar_padt
 ```
 Metric     | LIMA F1 | UDPipe F1
 -----------+---------+----------
@@ -24,7 +96,8 @@ UFeats     |   66.70 |     84.20
 LAS        |   50.82 |     68.10
 ```
 
-## Belarusian : be_hse
+## Belarusian
+- Dataset: be_hse
 ```
 Metric     | LIMA F1 | UDPipe F1
 -----------+---------+----------
@@ -35,7 +108,8 @@ UFeats     |   64.18 |     65.30
 LAS        |   57.17 |     52.90
 ```
 
-## Bulgarian : bg_btb
+## Bulgarian
+- Dataset: bg_btb
 ```
 Metric     | LIMA F1 | UDPipe F1
 -----------+---------+----------
@@ -46,7 +120,8 @@ UFeats     |   90.80 |     95.40
 LAS        |   87.24 |     85.10
 ```
 
-## Catalan : ca_ancora
+## Catalan
+- Dataset: ca_ancora
 ```
 Metric     | LIMA F1 | UDPipe F1
 -----------+---------+----------
@@ -57,7 +132,8 @@ UFeats     |   92.93 |     97.70
 LAS        |   88.19 |     85.90
 ```
 
-## Coptic : cop_scriptorium
+## Coptic
+- Dataset: cop_scriptorium
 ```
 Metric     | LIMA F1 | UDPipe F1
 -----------+---------+----------
@@ -68,7 +144,8 @@ UFeats     |   19.59 |     50.20
 LAS        |    1.40 |     41.80
 ```
 
-## Czech : cs_pdt
+## Czech
+- Dataset: cs_pdt
 ```
 Metric     | LIMA F1 | UDPipe F1
 -----------+---------+----------
@@ -79,7 +156,8 @@ UFeats     |   36.23 |     92.40
 LAS        |   89.17 |     84.00
 ```
 
-## Danish : da_ddt
+## Danish
+- Dataset: da_ddt
 ```
 Metric     | LIMA F1 | UDPipe F1
 -----------+---------+----------
@@ -90,7 +168,8 @@ UFeats     |   92.72 |     94.80
 LAS        |   79.72 |     76.00
 ```
 
-## German : de_hdt
+## German
+- Dataset: de_hdt
 ```
 Metric     | LIMA F1 | UDPipe F1
 -----------+---------+----------
@@ -101,7 +180,8 @@ UFeats     |   32.77 |     91.40
 LAS        |   81.06 |     92.30
 ```
 
-## Greek : el_gdt
+## Greek
+- Dataset: el_gdt
 ```
 Metric     | LIMA F1 | UDPipe F1
 -----------+---------+----------
@@ -112,7 +192,8 @@ UFeats     |   84.42 |     90.30
 LAS        |   81.13 |     83.00
 ```
 
-## English : en_ewt
+## English
+- Dataset: en_ewt
 ```
 Metric     | LIMA F1 | UDPipe F1
 -----------+---------+----------
@@ -123,7 +204,8 @@ UFeats     |   90.86 |     94.20
 LAS        |   80.72 |     77.00
 ```
 
-## Spanish : es_ancora
+## Spanish
+- Dataset: es_ancora
 ```
 Metric     | LIMA F1 | UDPipe F1
 -----------+---------+----------
@@ -134,7 +216,8 @@ UFeats     |   87.28 |     98.10
 LAS        |   70.70 |     85.10
 ```
 
-## Estonian : et_edt
+## Estonian
+- Dataset: et_edt
 ```
 Metric     | LIMA F1 | UDPipe F1
 -----------+---------+----------
@@ -145,7 +228,8 @@ UFeats     |   90.05 |     93.40
 LAS        |   81.96 |     75.80
 ```
 
-## Persian : fa_seraji
+## Persian
+- Dataset: fa_seraji
 ```
 Metric     | LIMA F1 | UDPipe F1
 -----------+---------+----------
@@ -156,7 +240,8 @@ UFeats     |   86.92 |     96.10
 LAS        |   83.12 |     79.60
 ```
 
-## French : fr_sequoia
+## French
+- Dataset: fr_sequoia
 ```
 Metric     | LIMA F1 | UDPipe F1
 -----------+---------+----------
@@ -167,7 +252,8 @@ UFeats     |   89.35 |     95.00
 LAS        |   82.37 |     82.10
 ```
 
-## Galician : gl_ctg
+## Galician
+- Dataset: gl_ctg
 ```
 Metric     | LIMA F1 | UDPipe F1
 -----------+---------+----------
@@ -178,7 +264,8 @@ UFeats     |   96.13 |     99.00
 LAS        |   72.38 |     76.20
 ```
 
-## Hebrew : he_htb
+## Hebrew
+- Dataset: he_htb
 ```
 Metric     | LIMA F1 | UDPipe F1
 -----------+---------+----------
@@ -189,7 +276,8 @@ UFeats     |   42.32 |     78.70
 LAS        |   31.43 |     58.30
 ```
 
-## Hindi : hi_hdtb
+## Hindi
+- Dataset: hi_hdtb
 ```
 Metric     | LIMA F1 | UDPipe F1
 -----------+---------+----------
@@ -200,18 +288,20 @@ UFeats     |   84.10 |     90.40
 LAS        |   90.12 |     87.20
 ```
 
-## Serbian : hr_set
+## Serbian
+- Dataset: hr_set
 ```
 Metric     | LIMA F1 | UDPipe F1
 -----------+---------+----------
-Tokens     |   99.86 | 
-Sentences  |   94.15 | 
-UPOS       |   97.66 | 
-UFeats     |   81.44 | 
-LAS        |   82.03 | 
+Tokens     |   99.86 |
+Sentences  |   94.15 |
+UPOS       |   97.66 |
+UFeats     |   81.44 |
+LAS        |   82.03 |
 ```
 
-## Armenian : hy_armtdp
+## Armenian
+- Dataset: hy_armtdp
 ```
 Metric     | LIMA F1 | UDPipe F1
 -----------+---------+----------
@@ -222,7 +312,8 @@ UFeats     |   70.73 |     84.70
 LAS        |   70.42 |     68.50
 ```
 
-## Indonesian : id_gsd
+## Indonesian
+- Dataset: id_gsd
 ```
 Metric     | LIMA F1 | UDPipe F1
 -----------+---------+----------
@@ -233,7 +324,8 @@ UFeats     |   89.68 |     93.90
 LAS        |   75.36 |     74.60
 ```
 
-## Japanese : ja_gsd
+## Japanese
+- Dataset: ja_gsd
 ```
 Metric     | LIMA F1 | UDPipe F1
 -----------+---------+----------
@@ -244,7 +336,8 @@ UFeats     |   88.92 |     90.60
 LAS        |   74.56 |     73.70
 ```
 
-## Korean : ko_kaist
+## Korean
+- Dataset: ko_kaist
 ```
 Metric     | LIMA F1 | UDPipe F1
 -----------+---------+----------
@@ -255,7 +348,8 @@ UFeats     |   99.90 |      0.00
 LAS        |   83.85 |     70.60
 ```
 
-## Latin : la_proiel
+## Latin
+- Dataset: la_proiel
 ```
 Metric     | LIMA F1 | UDPipe F1
 -----------+---------+----------
@@ -266,7 +360,8 @@ UFeats     |   82.31 |     86.70
 LAS        |   65.73 |     60.10
 ```
 
-## Lithuanian : lt_alksnis
+## Lithuanian
+- Dataset: lt_alksnis
 ```
 Metric     | LIMA F1 | UDPipe F1
 -----------+---------+----------
@@ -277,7 +372,8 @@ UFeats     |   74.17 |     82.30
 LAS        |   72.61 |     62.50
 ```
 
-## Latvian : lv_lvtb
+## Latvian
+- Dataset: lv_lvtb
 ```
 Metric     | LIMA F1 | UDPipe F1
 -----------+---------+----------
@@ -288,7 +384,8 @@ UFeats     |   73.21 |     89.50
 LAS        |   82.47 |     74.20
 ```
 
-## Dutch : nl_lassysmall
+## Dutch
+- Dataset: nl_lassysmall
 ```
 Metric     | LIMA F1 | UDPipe F1
 -----------+---------+----------
@@ -299,7 +396,8 @@ UFeats     |   92.61 |     93.70
 LAS        |   78.35 |     75.00
 ```
 
-## Norwegian Bokmål : no_bokmaal
+## Norwegian Bokmål
+- Dataset: no_bokmaal
 ```
 Metric     | LIMA F1 | UDPipe F1
 -----------+---------+----------
@@ -310,7 +408,8 @@ UFeats     |   87.65 |     95.40
 LAS        |   88.55 |     84.40
 ```
 
-## Norwegian Nynorsk : no_nynorsk
+## Norwegian Nynorsk
+- Dataset: no_nynorsk
 ```
 Metric     | LIMA F1 | UDPipe F1
 -----------+---------+----------
@@ -321,7 +420,8 @@ UFeats     |   38.79 |     94.90
 LAS        |    2.80 |     82.80
 ```
 
-## Polish : pl_pdb
+## Polish
+- Dataset: pl_pdb
 ```
 Metric     | LIMA F1 | UDPipe F1
 -----------+---------+----------
@@ -332,7 +432,8 @@ UFeats     |   84.78 |     88.60
 LAS        |   85.48 |     82.70
 ```
 
-## Portuguese : pt_gsd
+## Portuguese
+- Dataset: pt_gsd
 ```
 Metric     | LIMA F1 | UDPipe F1
 -----------+---------+----------
@@ -343,7 +444,8 @@ UFeats     |   94.33 |     99.70
 LAS        |   85.32 |     85.90
 ```
 
-## Romanian : ro_nonstandard
+## Romanian
+- Dataset: ro_nonstandard
 ```
 Metric     | LIMA F1 | UDPipe F1
 -----------+---------+----------
@@ -354,7 +456,8 @@ UFeats     |   49.63 |     88.40
 LAS        |   81.09 |     77.10
 ```
 
-## Russian : ru_syntagrus
+## Russian
+- Dataset: ru_syntagrus
 ```
 Metric     | LIMA F1 | UDPipe F1
 -----------+---------+----------
@@ -365,7 +468,8 @@ UFeats     |   96.09 |     93.50
 LAS        |   90.19 |     85.00
 ```
 
-## Slovenian : sl_ssj
+## Slovenian
+- Dataset: sl_ssj
 ```
 Metric     | LIMA F1 | UDPipe F1
 -----------+---------+----------
@@ -376,7 +480,8 @@ UFeats     |   77.52 |     86.50
 LAS        |   81.94 |     76.40
 ```
 
-## Serbian : sr_set
+## Serbian
+- Dataset: sr_set
 ```
 Metric     | LIMA F1 | UDPipe F1
 -----------+---------+----------
@@ -387,7 +492,8 @@ UFeats     |   80.36 |     91.10
 LAS        |   85.51 |     81.80
 ```
 
-## Swedish : sv_talbanken
+## Swedish
+- Dataset: sv_talbanken
 ```
 Metric     | LIMA F1 | UDPipe F1
 -----------+---------+----------
@@ -398,7 +504,8 @@ UFeats     |   92.01 |     94.50
 LAS        |   82.15 |     78.60
 ```
 
-## Ukrainian : uk_iu
+## Ukrainian
+- Dataset: uk_iu
 ```
 Metric     | LIMA F1 | UDPipe F1
 -----------+---------+----------
@@ -409,7 +516,8 @@ UFeats     |   82.06 |     84.30
 LAS        |   81.26 |     74.80
 ```
 
-## Uyghur : ur_udtb
+## Uyghur
+- Dataset: ur_udtb
 ```
 Metric     | LIMA F1 | UDPipe F1
 -----------+---------+----------
@@ -420,7 +528,8 @@ UFeats     |   75.08 |     80.80
 LAS        |   78.46 |     76.90
 ```
 
-## Vietnamese : vi_vtb
+## Vietnamese
+- Dataset: vi_vtb
 ```
 Metric     | LIMA F1 | UDPipe F1
 -----------+---------+----------
@@ -431,7 +540,8 @@ UFeats     |   80.27 |     85.00
 LAS        |   39.90 |     40.60
 ```
 
-## Chinese simplified : zh_gsdsimp
+## Chinese simplified
+- Dataset: zh_gsdsimp
 ```
 Metric     | LIMA F1 | UDPipe F1
 -----------+---------+----------
@@ -442,7 +552,8 @@ UFeats     |   86.47 |     89.00
 LAS        |   67.67 |     58.70
 ```
 
-## Chinese : zh_gsd
+## Chinese
+- Dataset: zh_gsd
 ```
 Metric     | LIMA F1 | UDPipe F1
 -----------+---------+----------
@@ -453,7 +564,8 @@ UFeats     |   85.85 |     89.00
 LAS        |   67.66 |     57.80
 ```
 
-## Old Church Slavonic : cu_proiel
+## Old Church Slavonic
+- Dataset: cu_proiel
 ```
 Metric     | LIMA F1 | UDPipe F1
 -----------+---------+----------
@@ -464,7 +576,8 @@ UFeats     |   76.87 |     86.80
 LAS        |   67.91 |     65.30
 ```
 
-## Basque??? : eu_bdt
+## Basque
+- Dataset: eu_bdt
 ```
 Metric     | LIMA F1 | UDPipe F1
 -----------+---------+----------
@@ -475,7 +588,8 @@ UFeats     |   83.16 |     87.30
 LAS        |   77.89 |     69.90
 ```
 
-## Finnish : fi_tdt
+## Finnish
+- Dataset: fi_tdt
 ```
 Metric     | LIMA F1 | UDPipe F1
 -----------+---------+----------
@@ -486,7 +600,8 @@ UFeats     |   91.25 |     92.00
 LAS        |   84.92 |     76.80
 ```
 
-## Old French : fro_srcmf
+## Old French
+- Dataset: fro_srcmf
 ```
 Metric     | LIMA F1 | UDPipe F1
 -----------+---------+----------
@@ -497,7 +612,8 @@ UFeats     |   87.27 |     96.00
 LAS        |   81.43 |     79.30
 ```
 
-## Irish : ga_idt
+## Irish
+- Dataset: ga_idt
 ```
 Metric     | LIMA F1 | UDPipe F1
 -----------+---------+----------
@@ -508,7 +624,8 @@ UFeats     |   58.61 |     77.70
 LAS        |   63.38 |     66.40
 ```
 
-## Hungarian : hu_szeged
+## Hungarian
+- Dataset: hu_szeged
 ```
 Metric     | LIMA F1 | UDPipe F1
 -----------+---------+----------
@@ -519,7 +636,8 @@ UFeats     |   85.31 |     88.10
 LAS        |   71.82 |     67.20
 ```
 
-## Italian : it_isdt
+## Italian
+- Dataset: it_isdt
 ```
 Metric     | LIMA F1 | UDPipe F1
 -----------+---------+----------
@@ -530,29 +648,32 @@ UFeats     |   93.77 |     97.10
 LAS        |   86.68 |     86.20
 ```
 
-## ??? : kk_ktb
+## Kazakh
+- Dataset: kk_ktb
 ```
 Metric     | LIMA F1 | UDPipe F1
 -----------+---------+----------
-Tokens     |   93.28 | 
-Sentences  |   81.35 | 
-UPOS       |   53.46 | 
-UFeats     |   39.88 | 
-LAS        |   22.31 | 
+Tokens     |   93.28 |
+Sentences  |   81.35 |
+UPOS       |   53.46 |
+UFeats     |   39.88 |
+LAS        |   22.31 |
 ```
 
-## ??? : kmr_mg
+## Kurmanji
+- Dataset: kmr_mg
 ```
 Metric     | LIMA F1 | UDPipe F1
 -----------+---------+----------
-Tokens     |   95.18 | 
-Sentences  |   90.28 | 
-UPOS       |   51.70 | 
-UFeats     |   32.12 | 
-LAS        |   22.12 | 
+Tokens     |   95.18 |
+Sentences  |   90.28 |
+UPOS       |   51.70 |
+UFeats     |   32.12 |
+LAS        |   22.12 |
 ```
 
-## Classical Chinese : lzh_kyoto
+## Classical Chinese
+- Dataset: lzh_kyoto
 ```
 Metric     | LIMA F1 | UDPipe F1
 -----------+---------+----------
@@ -563,7 +684,8 @@ UFeats     |   77.90 |     92.30
 LAS        |   62.14 |     62.90
 ```
 
-## Marathi : mr_ufal
+## Marathi
+- Dataset: mr_ufal
 ```
 Metric     | LIMA F1 | UDPipe F1
 -----------+---------+----------
@@ -574,7 +696,8 @@ UFeats     |   43.96 |     60.80
 LAS        |   33.80 |     49.50
 ```
 
-## Maltese : mt_mudt
+## Maltese
+- Dataset: mt_mudt
 ```
 Metric     | LIMA F1 | UDPipe F1
 -----------+---------+----------
@@ -585,7 +708,8 @@ UFeats     |   99.75 |      0.00
 LAS        |   65.42 |     71.80
 ```
 
-## Old Russian : orv_torot
+## Old Russian
+- Dataset: orv_torot
 ```
 Metric     | LIMA F1 | UDPipe F1
 -----------+---------+----------
@@ -596,7 +720,8 @@ UFeats     |   71.33 |     81.80
 LAS        |   58.71 |     56.90
 ```
 
-## Slovak : sk_snk
+## Slovak
+- Dataset: sk_snk
 ```
 Metric     | LIMA F1 | UDPipe F1
 -----------+---------+----------
@@ -607,7 +732,8 @@ UFeats     |   71.96 |     80.30
 LAS        |   83.21 |     76.30
 ```
 
-## North Sami : sme_giella
+## North Sami
+- Dataset: sme_giella
 ```
 Metric     | LIMA F1 | UDPipe F1
 -----------+---------+----------
@@ -618,7 +744,8 @@ UFeats     |   75.99 |     82.50
 LAS        |   59.48 |     57.90
 ```
 
-## Tamil : ta_ttb
+## Tamil
+- Dataset: ta_ttb
 ```
 Metric     | LIMA F1 | UDPipe F1
 -----------+---------+----------
@@ -629,7 +756,8 @@ UFeats     |   46.52 |     80.50
 LAS        |   40.71 |     52.00
 ```
 
-## Telugu : te_mtg
+## Telugu
+- Dataset: te_mtg
 ```
 Metric     | LIMA F1 | UDPipe F1
 -----------+---------+----------
@@ -640,18 +768,20 @@ UFeats     |   98.34 |     98.50
 LAS        |   77.25 |     75.80
 ```
 
-## ??? : th_pud
+## TBD
+- Dataset: th_pud
 ```
 Metric     | LIMA F1 | UDPipe F1
 -----------+---------+----------
-Tokens     |   91.31 | 
-Sentences  |   61.68 | 
-UPOS       |   83.30 | 
-UFeats     |   86.27 | 
-LAS        |   67.19 | 
+Tokens     |   91.31 |
+Sentences  |   61.68 |
+UPOS       |   83.30 |
+UFeats     |   86.27 |
+LAS        |   67.19 |
 ```
 
-## Turkish : tr_imst
+## Turkish
+- Dataset: tr_imst
 ```
 Metric     | LIMA F1 | UDPipe F1
 -----------+---------+----------
@@ -662,7 +792,8 @@ UFeats     |   65.06 |     88.50
 LAS        |   54.43 |     55.10
 ```
 
-## Uyghur : ug_udt
+## Uyghur
+- Dataset: ug_udt
 ```
 Metric     | LIMA F1 | UDPipe F1
 -----------+---------+----------
@@ -672,4 +803,3 @@ UPOS       |   85.58 |     87.70
 UFeats     |   72.98 |     84.00
 LAS        |   54.26 |     56.70
 ```
-
