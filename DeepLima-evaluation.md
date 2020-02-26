@@ -69,7 +69,7 @@ List of available languages :
 
 ## Afrikaans
 - Dataset: af_afribooms
-- udlang code: afr ???
+- udlang code: afr
 ```
 Metric     | LIMA F1 | UDPipe F1
 -----------+---------+----------
@@ -82,7 +82,7 @@ LAS        |   82.39 |     77.60
 
 ## Arabic
 - Dataset: ar_padt
-- udlang code: ara ???
+- udlang code: ara
 ```
 Metric     | LIMA F1 | UDPipe F1
 -----------+---------+----------
@@ -95,6 +95,7 @@ LAS        |   50.82 |     68.10
 
 ## Belarusian
 - Dataset: be_hse
+- udlang code: bel
 ```
 Metric     | LIMA F1 | UDPipe F1
 -----------+---------+----------
@@ -107,6 +108,7 @@ LAS        |   57.17 |     52.90
 
 ## Bulgarian
 - Dataset: bg_btb
+- udlang code: bul
 ```
 Metric     | LIMA F1 | UDPipe F1
 -----------+---------+----------
@@ -119,6 +121,7 @@ LAS        |   87.24 |     85.10
 
 ## Catalan
 - Dataset: ca_ancora
+- udlang code: cat
 ```
 Metric     | LIMA F1 | UDPipe F1
 -----------+---------+----------
@@ -131,6 +134,7 @@ LAS        |   88.19 |     85.90
 
 ## Coptic
 - Dataset: cop_scriptorium
+- udlang code: cop
 ```
 Metric     | LIMA F1 | UDPipe F1
 -----------+---------+----------
@@ -143,6 +147,7 @@ LAS        |    1.40 |     41.80
 
 ## Czech
 - Dataset: cs_pdt
+- udlang code: ces
 ```
 Metric     | LIMA F1 | UDPipe F1
 -----------+---------+----------
@@ -155,6 +160,7 @@ LAS        |   89.17 |     84.00
 
 ## Danish
 - Dataset: da_ddt
+- udlang code: dan
 ```
 Metric     | LIMA F1 | UDPipe F1
 -----------+---------+----------
@@ -167,6 +173,7 @@ LAS        |   79.72 |     76.00
 
 ## German
 - Dataset: de_hdt
+- udlang code: deu
 ```
 Metric     | LIMA F1 | UDPipe F1
 -----------+---------+----------
@@ -179,6 +186,7 @@ LAS        |   81.06 |     92.30
 
 ## Greek
 - Dataset: el_gdt
+- udlang code: ell
 ```
 Metric     | LIMA F1 | UDPipe F1
 -----------+---------+----------
@@ -191,6 +199,7 @@ LAS        |   81.13 |     83.00
 
 ## English
 - Dataset: en_ewt
+- udlang code: eng
 ```
 Metric     | LIMA F1 | UDPipe F1
 -----------+---------+----------
@@ -203,6 +212,7 @@ LAS        |   80.72 |     77.00
 
 ## Spanish
 - Dataset: es_ancora
+- udlang code: spa
 ```
 Metric     | LIMA F1 | UDPipe F1
 -----------+---------+----------
@@ -215,6 +225,7 @@ LAS        |   70.70 |     85.10
 
 ## Estonian
 - Dataset: et_edt
+- udlang code: est
 ```
 Metric     | LIMA F1 | UDPipe F1
 -----------+---------+----------
@@ -227,6 +238,7 @@ LAS        |   81.96 |     75.80
 
 ## Persian
 - Dataset: fa_seraji
+- udlang code: fas
 ```
 Metric     | LIMA F1 | UDPipe F1
 -----------+---------+----------
@@ -239,6 +251,7 @@ LAS        |   83.12 |     79.60
 
 ## French
 - Dataset: fr_sequoia
+- udlang code: fra
 ```
 Metric     | LIMA F1 | UDPipe F1
 -----------+---------+----------
@@ -251,6 +264,7 @@ LAS        |   82.37 |     82.10
 
 ## Galician
 - Dataset: gl_ctg
+- udlang code: gla
 ```
 Metric     | LIMA F1 | UDPipe F1
 -----------+---------+----------
@@ -263,6 +277,7 @@ LAS        |   72.38 |     76.20
 
 ## Hebrew
 - Dataset: he_htb
+- udlang code: heb
 ```
 Metric     | LIMA F1 | UDPipe F1
 -----------+---------+----------
@@ -275,6 +290,7 @@ LAS        |   31.43 |     58.30
 
 ## Hindi
 - Dataset: hi_hdtb
+- udlang code: hin
 ```
 Metric     | LIMA F1 | UDPipe F1
 -----------+---------+----------
@@ -287,6 +303,7 @@ LAS        |   90.12 |     87.20
 
 ## Serbian
 - Dataset: hr_set
+- udlang code: srp
 ```
 Metric     | LIMA F1 | UDPipe F1
 -----------+---------+----------
@@ -299,6 +316,7 @@ LAS        |   82.03 |
 
 ## Armenian
 - Dataset: hy_armtdp
+- udlang code: hye
 ```
 Metric     | LIMA F1 | UDPipe F1
 -----------+---------+----------
@@ -311,6 +329,7 @@ LAS        |   70.42 |     68.50
 
 ## Indonesian
 - Dataset: id_gsd
+- udlang code: ind
 ```
 Metric     | LIMA F1 | UDPipe F1
 -----------+---------+----------
@@ -323,6 +342,7 @@ LAS        |   75.36 |     74.60
 
 ## Japanese
 - Dataset: ja_gsd
+- udlang code: jpn
 ```
 Metric     | LIMA F1 | UDPipe F1
 -----------+---------+----------
@@ -335,6 +355,7 @@ LAS        |   74.56 |     73.70
 
 ## Korean
 - Dataset: ko_kaist
+- udlang code: kor
 ```
 Metric     | LIMA F1 | UDPipe F1
 -----------+---------+----------
@@ -347,6 +368,7 @@ LAS        |   83.85 |     70.60
 
 ## Latin
 - Dataset: la_proiel
+- udlang code: lat
 ```
 Metric     | LIMA F1 | UDPipe F1
 -----------+---------+----------
@@ -359,6 +381,7 @@ LAS        |   65.73 |     60.10
 
 ## Lithuanian
 - Dataset: lt_alksnis
+- udlang code: lit
 ```
 Metric     | LIMA F1 | UDPipe F1
 -----------+---------+----------
@@ -371,6 +394,7 @@ LAS        |   72.61 |     62.50
 
 ## Latvian
 - Dataset: lv_lvtb
+- udlang code: lat
 ```
 Metric     | LIMA F1 | UDPipe F1
 -----------+---------+----------
@@ -383,6 +407,7 @@ LAS        |   82.47 |     74.20
 
 ## Dutch
 - Dataset: nl_lassysmall
+- udlang code: nld
 ```
 Metric     | LIMA F1 | UDPipe F1
 -----------+---------+----------
@@ -395,6 +420,7 @@ LAS        |   78.35 |     75.00
 
 ## Norwegian Bokmål
 - Dataset: no_bokmaal
+- udlang code: nob
 ```
 Metric     | LIMA F1 | UDPipe F1
 -----------+---------+----------
@@ -407,6 +433,7 @@ LAS        |   88.55 |     84.40
 
 ## Norwegian Nynorsk
 - Dataset: no_nynorsk
+- udlang code: nno
 ```
 Metric     | LIMA F1 | UDPipe F1
 -----------+---------+----------
@@ -419,6 +446,7 @@ LAS        |    2.80 |     82.80
 
 ## Polish
 - Dataset: pl_pdb
+- udlang code: pol
 ```
 Metric     | LIMA F1 | UDPipe F1
 -----------+---------+----------
@@ -431,6 +459,7 @@ LAS        |   85.48 |     82.70
 
 ## Portuguese
 - Dataset: pt_gsd
+- udlang code: por
 ```
 Metric     | LIMA F1 | UDPipe F1
 -----------+---------+----------
@@ -443,6 +472,7 @@ LAS        |   85.32 |     85.90
 
 ## Romanian
 - Dataset: ro_nonstandard
+- udlang code: ron
 ```
 Metric     | LIMA F1 | UDPipe F1
 -----------+---------+----------
@@ -455,6 +485,7 @@ LAS        |   81.09 |     77.10
 
 ## Russian
 - Dataset: ru_syntagrus
+- udlang code: rus
 ```
 Metric     | LIMA F1 | UDPipe F1
 -----------+---------+----------
@@ -467,6 +498,7 @@ LAS        |   90.19 |     85.00
 
 ## Slovenian
 - Dataset: sl_ssj
+- udlang code: slv
 ```
 Metric     | LIMA F1 | UDPipe F1
 -----------+---------+----------
@@ -479,6 +511,7 @@ LAS        |   81.94 |     76.40
 
 ## Serbian
 - Dataset: sr_set
+- udlang code: srp
 ```
 Metric     | LIMA F1 | UDPipe F1
 -----------+---------+----------
@@ -491,6 +524,7 @@ LAS        |   85.51 |     81.80
 
 ## Swedish
 - Dataset: sv_talbanken
+- udlang code: swe
 ```
 Metric     | LIMA F1 | UDPipe F1
 -----------+---------+----------
@@ -503,6 +537,7 @@ LAS        |   82.15 |     78.60
 
 ## Ukrainian
 - Dataset: uk_iu
+- udlang code: ukr
 ```
 Metric     | LIMA F1 | UDPipe F1
 -----------+---------+----------
@@ -515,6 +550,7 @@ LAS        |   81.26 |     74.80
 
 ## Uyghur
 - Dataset: ur_udtb
+- udlang code: uig
 ```
 Metric     | LIMA F1 | UDPipe F1
 -----------+---------+----------
@@ -527,6 +563,7 @@ LAS        |   78.46 |     76.90
 
 ## Vietnamese
 - Dataset: vi_vtb
+- udlang code: vie
 ```
 Metric     | LIMA F1 | UDPipe F1
 -----------+---------+----------
@@ -539,6 +576,7 @@ LAS        |   39.90 |     40.60
 
 ## Chinese simplified
 - Dataset: zh_gsdsimp
+- udlang code: zho-simp
 ```
 Metric     | LIMA F1 | UDPipe F1
 -----------+---------+----------
@@ -551,6 +589,7 @@ LAS        |   67.67 |     58.70
 
 ## Chinese
 - Dataset: zh_gsd
+- udlang code: zho
 ```
 Metric     | LIMA F1 | UDPipe F1
 -----------+---------+----------
@@ -563,6 +602,7 @@ LAS        |   67.66 |     57.80
 
 ## Old Church Slavonic
 - Dataset: cu_proiel
+- udlang code: slv
 ```
 Metric     | LIMA F1 | UDPipe F1
 -----------+---------+----------
@@ -587,6 +627,7 @@ LAS        |   77.89 |     69.90
 
 ## Finnish
 - Dataset: fi_tdt
+- udlang code: fin
 ```
 Metric     | LIMA F1 | UDPipe F1
 -----------+---------+----------
@@ -599,6 +640,7 @@ LAS        |   84.92 |     76.80
 
 ## Old French
 - Dataset: fro_srcmf
+- udlang code: fro
 ```
 Metric     | LIMA F1 | UDPipe F1
 -----------+---------+----------
@@ -611,6 +653,7 @@ LAS        |   81.43 |     79.30
 
 ## Irish
 - Dataset: ga_idt
+- udlang code: gle
 ```
 Metric     | LIMA F1 | UDPipe F1
 -----------+---------+----------
@@ -623,6 +666,7 @@ LAS        |   63.38 |     66.40
 
 ## Hungarian
 - Dataset: hu_szeged
+- udlang code: hun
 ```
 Metric     | LIMA F1 | UDPipe F1
 -----------+---------+----------
@@ -635,6 +679,7 @@ LAS        |   71.82 |     67.20
 
 ## Italian
 - Dataset: it_isdt
+- udlang code: ita
 ```
 Metric     | LIMA F1 | UDPipe F1
 -----------+---------+----------
@@ -647,6 +692,7 @@ LAS        |   86.68 |     86.20
 
 ## Kazakh
 - Dataset: kk_ktb
+- udlang code: kaz
 ```
 Metric     | LIMA F1 | UDPipe F1
 -----------+---------+----------
@@ -659,6 +705,7 @@ LAS        |   22.31 |
 
 ## Kurmanji
 - Dataset: kmr_mg
+- udlang code: kmr
 ```
 Metric     | LIMA F1 | UDPipe F1
 -----------+---------+----------
@@ -671,6 +718,7 @@ LAS        |   22.12 |
 
 ## Classical Chinese
 - Dataset: lzh_kyoto
+- udlang code: lzh
 ```
 Metric     | LIMA F1 | UDPipe F1
 -----------+---------+----------
@@ -683,6 +731,7 @@ LAS        |   62.14 |     62.90
 
 ## Marathi
 - Dataset: mr_ufal
+- udlang code: mar
 ```
 Metric     | LIMA F1 | UDPipe F1
 -----------+---------+----------
@@ -695,6 +744,7 @@ LAS        |   33.80 |     49.50
 
 ## Maltese
 - Dataset: mt_mudt
+- udlang code: mlt
 ```
 Metric     | LIMA F1 | UDPipe F1
 -----------+---------+----------
@@ -707,6 +757,7 @@ LAS        |   65.42 |     71.80
 
 ## Old Russian
 - Dataset: orv_torot
+- udlang code: orv
 ```
 Metric     | LIMA F1 | UDPipe F1
 -----------+---------+----------
@@ -719,6 +770,7 @@ LAS        |   58.71 |     56.90
 
 ## Slovak
 - Dataset: sk_snk
+- udlang code: slv
 ```
 Metric     | LIMA F1 | UDPipe F1
 -----------+---------+----------
@@ -731,6 +783,7 @@ LAS        |   83.21 |     76.30
 
 ## North Sami
 - Dataset: sme_giella
+- udlang code: sme
 ```
 Metric     | LIMA F1 | UDPipe F1
 -----------+---------+----------
@@ -743,6 +796,7 @@ LAS        |   59.48 |     57.90
 
 ## Tamil
 - Dataset: ta_ttb
+- udlang code: tam
 ```
 Metric     | LIMA F1 | UDPipe F1
 -----------+---------+----------
@@ -755,6 +809,7 @@ LAS        |   40.71 |     52.00
 
 ## Telugu
 - Dataset: te_mtg
+- udlang code: tel
 ```
 Metric     | LIMA F1 | UDPipe F1
 -----------+---------+----------
@@ -767,6 +822,7 @@ LAS        |   77.25 |     75.80
 
 ## Thai
 - Dataset: th_pud
+- udlang code: tha
 ```
 Metric     | LIMA F1 | UDPipe F1
 -----------+---------+----------
@@ -779,6 +835,7 @@ LAS        |   67.19 |
 
 ## Turkish
 - Dataset: tr_imst
+- udlang code: tur
 ```
 Metric     | LIMA F1 | UDPipe F1
 -----------+---------+----------
@@ -791,6 +848,7 @@ LAS        |   54.43 |     55.10
 
 ## Uyghur
 - Dataset: ug_udt
+- udlang code: uig
 ```
 Metric     | LIMA F1 | UDPipe F1
 -----------+---------+----------
