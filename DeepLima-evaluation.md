@@ -69,7 +69,7 @@ List of available languages :
 
 ## Afrikaans
 - Dataset: af_afribooms
-- Trigram: afr ???
+- udlang code: afr ???
 ```
 Metric     | LIMA F1 | UDPipe F1
 -----------+---------+----------
@@ -82,6 +82,7 @@ LAS        |   82.39 |     77.60
 
 ## Arabic
 - Dataset: ar_padt
+- udlang code: ara ???
 ```
 Metric     | LIMA F1 | UDPipe F1
 -----------+---------+----------
