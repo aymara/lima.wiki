@@ -64,7 +64,7 @@ UDPipe values are from [[http://ufal.mff.cuni.cz/udpipe/models#universal_depende
 [North Sami](#north-sami)
 [Tamil](#tamil)
 [Telugu](#telugu)
-[TBD](#tbd)
+[Thai](#thai)
 [Turkish](#turkish)
 [Uyghur](#uyghur)
 
@@ -768,7 +768,7 @@ UFeats     |   98.34 |     98.50
 LAS        |   77.25 |     75.80
 ```
 
-## TBD
+## Thai
 - Dataset: th_pud
 ```
 Metric     | LIMA F1 | UDPipe F1
