@@ -1,3 +1,23 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [LIMA 3.0 beta : 60+ languages with Deep Learning models](#lima-30-beta--60-languages-with-deep-learning-models)
+  - [Performance](#performance)
+    - [English](#english)
+  - [French](#french)
+  - [Installation](#installation)
+    - [System dependencies](#system-dependencies)
+    - [Svmtool++](#svmtool)
+    - [Qhttpserver](#qhttpserver)
+    - [TensorFlow](#tensorflow)
+    - [Install LIMA](#install-lima)
+    - [Install language models](#install-language-models)
+      - [Tradeoff between word embedding size and analysis quality](#tradeoff-between-word-embedding-size-and-analysis-quality)
+  - [Running LIMA 3.0 beta - DeepLIMA](#running-lima-30-beta---deeplima)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 # LIMA 3.0 beta : 60+ languages with Deep Learning models
 
 We are pleased to present the first beta of the new major version of LIMA, the LIbre Multilingual Analyzer, with state of the art performance and now fully multilingual with more than 60 language models available.

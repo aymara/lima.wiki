@@ -7,6 +7,7 @@
     - [Qhttpserver](#qhttpserver)
     - [TensorFlow](#tensorflow)
   - [Install LIMA](#install-lima)
+    - [Install language models](#install-language-models)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
