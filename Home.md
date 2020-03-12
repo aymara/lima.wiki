@@ -50,7 +50,7 @@ We provide a Docker container. We also provide packages for several different GN
 * [Packages for MS Windows 64](install-windows64-packages)
 * [Building from source code](install-source-code)
 
-LIMA has never been tried under Max OS X, but as it uses only portable libraries and code, it should work. Please report any success or failure!
+LIMA is known to work under Max OS X, but there is currently no binary package available and no detailed build instructions. If you know how to build cmake/c++/qt/boost-based software under MacOS, you should be able to build it by yourself!
 
 ## DOCUMENTATION
 Most of the available documentation is currently distributed among the various doc folders of the different modules. It is usually DocBook files. Some are still in French and should be translated soon.
