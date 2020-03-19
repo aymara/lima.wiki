@@ -17,7 +17,7 @@ LIMA uses the [Travis CI](https://travis-ci.org/) continuous integration service
 
 To install them, you have to install some dependencies. Under Ubuntu 18.04, this is done with:
 ```bash
-$ sudo apt-get install qt5-default libqt5xmlpatterns5 libqt5quick5 libqt5declarative5 libboost-all-dev libenchant1c2a libtre5
+$ sudo apt-get install qt5-default libqt5xmlpatterns5 libqt5quick5 libboost-all-dev libenchant1c2a libtre5
 ```
 
 ### Svmtool++
