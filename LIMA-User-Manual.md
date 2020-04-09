@@ -32,7 +32,7 @@
 
 ## Installers and binary packages
 
-We provide packages for two different Ubuntu GNU/Linux versions and Microsoft Windows. 
+We provide packages for two different Ubuntu GNU/Linux versions and Microsoft Windows.
 
 * [Packages for Linux](install-Linux-packages)
 * [Packages for MS Windows 64](install-windows64-packages)
@@ -53,7 +53,7 @@ See the [INSTALL file](https://github.com/aymara/lima/blob/master/INSTALL.md) at
 
 The simplest way to start is to use the LIMA graphical user interface by running the command `lima` from the shell or by clicking on `lima.exe` under Windows. Hit the 'Analyze some text' button in the top toolbar (Note that the 'Analyze file' button does not work under Windows currently). Write or paste some text. Then select 'English', 'CONLL Format' and 'main' in the bottom drop-down menus. Then hit the 'Analyze' button. You should get something like that:
 
-![LIMA GUI snapshot](https://raw.githubusercontent.com/wiki/aymara/lima/lima-gui.png) 
+![LIMA GUI snapshot](https://raw.githubusercontent.com/wiki/aymara/lima/lima-gui.png)
 
 As you can see, you obtain for each token (word) its part of speech, its type if it is a named entity and its syntactic dependee (HEAD and DEPREL columns).
 
@@ -66,21 +66,22 @@ version (English in this example) and run the following commands in a terminal o
 
 `analyzeText -l eng file.txt`[^1]
 
-This will write the result of  the analysis on standard output in a modified [CONLL-X format](http://ilk.uvt.nl/conll/#dataformat). The table below is from the former Web site but adapted for LIMA :
+This will write the result of  the analysis on standard output in [CoNLL-U Plus format](https://universaldependencies.org/ext-format.html). The table below is from the former Web site but adapted for LIMA :
 
-Field number | 	Field name | 	Description 
+Field number | 	Field name | 	Description
 ------------ | ------------- | -------------
-1 |	ID |	Token counter, starting at 1 for each new sentence.
-2 |	FORM |	Word form or punctuation symbol.
-3 |	LEMMA |	Lemma or stem (depending on particular data set) of word form, or an underscore if not available.
-4 |	CPOSTAG |	Coarse-grained part-of-speech tag, where tagset depends on the language. Macro category in LIMA terminology.
-5 |	POSTAG |	Fine-grained part-of-speech tag, where the tagset depends on the language, or identical to the coarse-grained part-of-speech tag if not available.Micro category in LIMA terminology.
-6 |	NE |	The named entity type of this token. An underscore if the token is not a named entity .
-7 |	FEATS |	Unordered set of syntactic and/or morphological features (depending on the particular language), separated by a vertical bar (|), or an underscore if not available. Currently unavailable in LIMA but  the necessary data is internaly available.
-8 |	HEAD | Head of the current token, which is either an ID value, zero ('0') or an underscore to denote the absence of a dependency. Note that depending on the original treebank annotation, there may be multiple tokens with a zero value.
-9 |	DEPREL |	Dependency relation to the HEAD. The set of dependency relations depends on the particular language.
-10 |	PHEAD |	Projective head of current token, which is an underscore as it is not available in LIMA.
-11 |	PDEPREL | Dependency relation to the PHEAD, which is an underscore as it is not available in LIMA.
+1   |   ID  | Word index, integer starting at 1 for each new sentence; may be a range for multiword tokens; may be a decimal number for empty nodes (decimal numbers can be lower than 1 but must be greater than 0).
+2   |   FORM    | Word form or punctuation symbol.
+3   |   LEMMA   | Lemma or stem of word form, or an underscore if not available.
+4   |   UPOS    | Part-of-speech tag. Will be in the future a Universal Part of Speech tag but is currently specific to LIMA.
+5   |   XPOS    | Language-specific part-of-speech tag; underscore if not available.
+6   |   FEATS   | List of morphological features from the universal feature inventory or from a defined language-specific extension; underscore if not available. Currently unavailable in LIMA but  the necessary data is internaly available.
+7   |   HEAD    | Head of the current word, which is either a value of ID or zero (0).
+8   |   DEPREL  | Dependency relation to the HEAD. The set of dependency relations depends on the particular language.
+9   |   DEPS    | Enhanced dependency graph in the form of a list of head-deprel pairs, which is an underscore as it is not available in LIMA.
+10  |   MISC    | Any other annotation. Pipe-separated list of key=value pairs.
+
+The MISC field includes annotations for named entities. In this case, the key is "NE" and the value the type of the entity. Other field are Pos and Len for the token absolute position and length in the text. And SpaceAfter=No if there is no space between this token and the next one.
 
 Tokens can be simple, idioms, named entities, etc.
 
@@ -116,7 +117,7 @@ API allows to manipulate bags of words.
 
 # Using the LIMA Python module
 
-The aymara python package (available on PyPI) uses the LIMA REST server to make LIMA simple to use in Python. You just have to be able to run docker commands. The aymara python package will by itself pull the LIMA Docker image if necessary and, also if necessary, run a LIMA container automatically. 
+The aymara python package (available on PyPI) uses the LIMA REST server to make LIMA simple to use in Python. You just have to be able to run docker commands. The aymara python package will by itself pull the LIMA Docker image if necessary and, also if necessary, run a LIMA container automatically.
 
 **Note:** if your user cannot run docker without *sudo* or if docker is not installed, the client instantiation will fail with an unclear error message about connection failure. For more information on Docker, see https://www.docker.com
 
@@ -140,7 +141,7 @@ hello
 3       World!  world!  NOUN    _       _       _       _       _       Len=6|NE=Miscellaneous.MISCELLANEOUS|Pos=8
 
 
->>> 
+>>>
 ```
 
 Note that the result is an instance of the Conll class from the pyconll 2.0 module.
@@ -159,8 +160,8 @@ For example, to make LIMA accessible from anywhere, start limaserver like that:
 
 The LIMA server will be accessible on the port 8080 of the host. For example, run the command:
 
-    curl http://<host-ip>:8080/?lang=eng\&pipeline=deep --data-binary @file.txt   
- 
+    curl http://<host-ip>:8080/?lang=eng\&pipeline=deep --data-binary @file.txt
+
 To change the configuration of LIMA inside the container, you can create your own configuration files in a dedicated folder of your host, mount this folder in your container and set the LIMA_CONF variable point to it, like in other parts of this manual. To do that, please refer to the Docker manual.
 
 # Configuring LIMA
@@ -277,14 +278,14 @@ these parameters are:
     "sentenceBoundariesFinder" process unit. Defaults to no;
 -   updateGraph: (yes or no, optional) Defaults to no;
 -   resolveOverlappingEntities: (yes or no, optional) Defaults to no;
--   overlappingEntitiesStrategy: (IgnoreSmallest (default), IgnoreFirst or IgnoreSecond, optional) 
+-   overlappingEntitiesStrategy: (IgnoreSmallest (default), IgnoreFirst or IgnoreSecond, optional)
 -   testAllVertices: (yes or no, optional) Defaults to no;
 -   stopAtFirstSuccess: (yes or no, optional) Defaults to yes;
 -   onlyOneSuccessPerType: (yes or no, optional) Defaults to no;
 -   storeInData: (default to empty string)
 
 The details of each process unit inputs, outputs, dependencies and configuration are described in their [reference documentation page](Process-Units).
-    
+
 #### Resources
 
 The resources definition modules for each language are called
@@ -353,7 +354,7 @@ name\>):
 
 ### The rules files
 
-The full syntax of rules files is described on the 
+The full syntax of rules files is described on the
 [Modex Rules Format](Modex-Rules-Format) page. Here, we just describe the following
 example:
 
