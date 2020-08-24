@@ -27,39 +27,30 @@ It was possible thanks to the [Universal Dependencies](https://universaldependen
 The LIMA features (configurability, pipelines…) making it very versatile and quick to adapt to new domains remain available with this version. In particular, the powerful [Modex (Extraction Modules) feature](https://github.com/aymara/lima/wiki/LIMA-User-Manual#creating-a-modex-extracting-new-kind-of-entities) can still be used in the same way.
 
 :warning: **Note:** This is a beta version. Please note the following known problems:
-* **Lemmatizer**: the lemmatization module is buggy. It will be corrected in a few days;
 * **Speed**: current speed (around 100 w/s) is not acceptable for everyday use. This will be solved before the final release of version 3.0.
 * **RAM consumption**: depending on the particular language model and word embeddings file size (see details below), it can take up to 32Gb of RAM.
-* **UD Features**: currently LIMA can not output all UD features, even if they were present in training files.
 
 ## Performance
 
-Current performance of LIMA in all supported languages is reported in [a dedicated page](DeepLima-evaluation). We report some of them below, for English and French only. The last column is the UDPipe F1 value reported [here](http://ufal.mff.cuni.cz/udpipe/models#universal_dependencies_25_models_performance) (accessed 2020/02/10).
+Current performance of LIMA in all supported languages is reported in [a dedicated page](https://github.com/aymara/lima-models/blob/master/eval.md). We report some of them below, for English and French only.
 
-### English
+### eng English-EWT
+| Tool | Mode | Tokens | Sentences | Words | UPOS | UFeats | Lemmas | UAS | LAS | Speed |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| lima | raw | 98.85 | 85.14 | 98.85 | 94.89 | 90.81 | 94.17 | 85.15 | 82.06 | 245 |
+| lima | gold-tok | 100 | 100 | 100 | 95.95 | 91.86 | 95.09 | 87.91 | 84.65 | 254 |
+| udpipe | raw | 98.9 | 86.92 | 98.9 | 93.34 | 94.3 | 95.45 | 81.83 | 78.64 | 1793 |
+| udpipe | gold-tok | 100 | 100 | 100 | 94.43 | 95.37 | 96.41 | 84.4 | 81.08 | **2281** |
+| udify | gold-tok | 100 | 100 | 100 | **96.29** | **96.19** | **97.39** | **91.12** | **88.53** | 92 |
 
-```
-Metric     | Precision |    Recall |  F1 Score | UDPipe F1
------------+-----------+-----------+-----------+-----------
-Tokens     |     98.88 |     98.74 |     98.81 |      98.9
-Sentences  |     81.14 |     74.58 |     77.72 |      77.4
-UPOS       |     94.95 |     94.81 |     94.88 |      93.3
-UFeats     |     90.93 |     90.80 |     90.86 |      94.2
-LAS        |     80.78 |     80.67 |     80.72 |      77.0
-```
-
-## French
-
-```
-Metric     | Precision |    Recall |  F1 Score | UDPipe F1
------------+-----------+-----------+-----------+-----------
-Tokens     |     99.63 |     99.60 |     99.61 |      99.1
-Sentences  |     86.65 |     81.14 |     83.81 |      87.5
-UPOS       |     96.60 |     95.48 |     96.04 |      96.1
-UFeats     |     89.87 |     88.83 |     89.35 |      95.0
-LAS        |     82.85 |     81.90 |     82.37 |      82.1
-```
-
+### fra French-Sequoia
+| Tool | Mode | Tokens | Sentences | Words | UPOS | UFeats | Lemmas | UAS | LAS | Speed |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| lima | raw | 99.69 | 84.22 | 97.94 | 96.06 | 89.28 | 94.91 | 85.09 | 82.4 | 291 |
+| lima | gold-tok | 100 | 100 | 100 | **98.25** | 91.33 | 96.91 | 89.1 | 86.48 | 300 |
+| udpipe | raw | 99.79 | 87.5 | 99.09 | 96.1 | 94.93 | 96.93 | 84.85 | 82.09 | **3349** |
+| udpipe | gold-tok | 100 | 100 | 100 | 97.08 | **95.84** | **97.82** | 86.83 | 84.13 | **3349** |
+| udify | gold-tok | 100 | 100 | 100 | 97.93 | 89.41 | 97.24 | **92.07** | **89.22** | 86 |
 
 ## Installation
 
@@ -117,6 +108,14 @@ Download the language packages you need from the [Releases section](https://gith
 $ sudo apt install ./lima-deep-models-english_0.1.4_all.deb
 ```
 
+Alternatively you can use install_models.py script to download and install models to user's home directory (i.e. without sudo):
+
+```bash
+$ install_models.py -l english
+```
+
+This [README.md](https://github.com/aymara/lima-models/blob/master/README.md) explains how to make models in ~/.lima visible for analyzeText.
+
 #### Tradeoff between word embedding size and analysis quality
 
 [fastText models published by Facebook](https://fasttext.cc/docs/en/crawl-vectors.html) include word embeddings with subword information. Original binary files are ~7Gb per language and this seems to be too much for practical usage. In [lima-models](https://github.com/aymara/lima-models) repository we distribute compressed (quantized) versions of these files (~600Mb per language). The quantization process slightly affects analysis quality. The following table reports the average effect on metrics calculated with original and two compressed embeddings.
@@ -137,4 +136,10 @@ Refer to the [LIMA user manual](LIMA-User-Manual) for detailed instructions. But
 
 ```bash
 $ analyzeText -l ud -p deepud --opts udlang:eng your-text-file.txt
+```
+
+To analyze tokenized text (.conllu input file) use deepud-pretok pipeline:
+
+```bash
+$ analyzeText -l ud -p deepud-pretok --opts udlang:eng your-text-file.conllu
 ```
