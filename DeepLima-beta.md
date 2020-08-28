@@ -57,7 +57,7 @@ Regarding the speed it's important to note that LIMA and UDify do multithread co
 
 ## Installation
 
-LIMA 3.0 beta is available for Ubuntu 18.04 only.
+LIMA 3.0 beta is available for Ubuntu 18.04 and later Ubuntu releases officially maintained by Canonical.
 
 ### System dependencies
 
@@ -86,7 +86,7 @@ $ sudo apt install ./qhttpserver-0.0.1-ubuntu16.deb
 
 For its neural network based modules, LIMA depends on a specifically built version of TensorFlow. This was necessary because the default TensorFlow uses a non-standard build system and do not generate dynamically-linked libraries, which is a problem as soon as we have several plugins using it.
 
-To make easy the installation of our own version of TF, we have set up a dedicated PPA (Ubuntu apt repository). For Ubuntu 18.04, you just have to run:
+To make easy the installation of our own version of TF, we have set up a dedicated PPA (Ubuntu apt repository). For Ubuntu 18.04 and later, you just have to run:
 
 ```bash
 $ sudo apt-get install -y software-properties-common
