@@ -11,6 +11,8 @@ LIMA includes predefined pipelines implementing Named Entities Recognition for E
 
 \* Pipelines can be configured for CoNLL-U output (see conllDumperNer processing unit configuration in [`lima_linguisticprocessing/conf/lima-lp-$LANG-CODE.xml`](https://github.com/aymara/lima/tree/master/lima_linguisticprocessing/conf)).
 
+Rule-based NER is implemented using [Modex rules](https://github.com/aymara/lima/wiki/Modex-Rules-Format). The corresponding source code (rules) is in the [`lima_linguisticdata/SpecificEntities/$LANG-CODE`](https://github.com/aymara/lima/tree/master/lima_linguisticdata/SpecificEntities/) directory.
+
 RNN-based model for English is trained on CoNLL-03 dataset. RNN-based model for French - on WikiNER.
 
 # Installation
