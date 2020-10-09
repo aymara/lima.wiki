@@ -25,9 +25,17 @@ For RNN-based processing units to be available LIMA must be compiled with Tensor
 # Examples
 
 ```
-analyzeText -l fre -p ner-rules input_file.txt
+analyzeText -l LANG-CODE -p PIPELINE input_file.txt
 ```
 
+`LANG-CODE` - `eng` or `fre`
+
+`PIPELINE` - one of pipelines mentioned above. 
+
+For rule-based processing of English text type:
+```
+analyzeText -l eng -p ner-rules input_file.txt
+```
 # Processing units used
 | | ner-rules | ner-deep | ner-fusion | ner-rules-pretok | ner-deep-pretok | ner-fusion-pretok |
 | --- | --- | --- | --- | --- | --- | --- |
