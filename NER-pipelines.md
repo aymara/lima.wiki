@@ -102,7 +102,12 @@ accuracy:  92.12%; precision:  60.52%; recall:  43.25%; FB1:  50.45
 ```
 #### RNN only (ner-deep-pretok)
 ```
-
+processed 3499655 tokens with 296413 phrases; found: 295295 phrases; correct: 186492.
+accuracy:  94.80%; precision:  63.15%; recall:  62.92%; FB1:  63.04
+              LOC: precision:  68.52%; recall:  76.16%; FB1:  72.14  93855
+             MISC: precision:  50.49%; recall:  36.02%; FB1:  42.05  48138
+              ORG: precision:  44.16%; recall:  60.41%; FB1:  51.02  63500
+              PER: precision:  77.77%; recall:  71.21%; FB1:  74.34  89802
 ```
 #### RNN + Rules (ner-fusion-pretok)
 ```
