@@ -109,7 +109,12 @@ accuracy:  92.67%; precision:  72.02%; recall:  40.62%; FB1:  51.95
 ```
 #### RNN only (ner-deep-pretok)
 ```
-
+processed 3499679 tokens with 251726 phrases; found: 251529 phrases; correct: 234393.
+accuracy:  99.18%; precision:  93.19%; recall:  93.11%; FB1:  93.15
+              LOC: precision:  92.84%; recall:  92.85%; FB1:  92.85  111958
+             MISC: precision:  89.94%; recall:  86.71%; FB1:  88.29  37592
+              ORG: precision:  91.13%; recall:  90.52%; FB1:  90.82  24305
+              PER: precision:  95.90%; recall:  97.60%; FB1:  96.75  77674
 ```
 #### RNN + Rules (ner-fusion-pretok)
 ```
@@ -120,3 +125,12 @@ accuracy:  98.66%; precision:  90.11%; recall:  91.82%; FB1:  90.96
               ORG: precision:  89.69%; recall:  89.71%; FB1:  89.70  24474
               PER: precision:  95.77%; recall:  97.55%; FB1:  96.65  77738
 ```
+# Computation speed
+| | ner-rules | ner-deep | ner-fusion |
+| --- | --- | --- | --- |
+| tokens / user time | 6400 tok/sec | 295 tok/sec | 285 tok/sec |
+| tokens / real time | 6400 tok/sec | 1900 tok/sec | 1500 tok/sec |
+
+Rule-based NER does the single-thread processing.
+
+RNN-based NER used TensorFlow for computations and uses all available CPU cores.
