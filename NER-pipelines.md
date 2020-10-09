@@ -111,7 +111,12 @@ accuracy:  94.80%; precision:  63.15%; recall:  62.92%; FB1:  63.04
 ```
 #### RNN + Rules (ner-fusion-pretok)
 ```
-
+processed 3499655 tokens with 296413 phrases; found: 302747 phrases; correct: 190013.
+accuracy:  94.88%; precision:  62.76%; recall:  64.10%; FB1:  63.43
+              LOC: precision:  67.66%; recall:  76.30%; FB1:  71.72  95222
+             MISC: precision:  50.38%; recall:  36.03%; FB1:  42.01  48264
+              ORG: precision:  43.62%; recall:  61.13%; FB1:  50.91  65060
+              PER: precision:  77.38%; recall:  74.33%; FB1:  75.82  94201
 ```
 ## French
 ### WikiNER (aij-wikiner-fr-wp2)
