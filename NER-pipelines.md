@@ -93,7 +93,12 @@ accuracy:  97.69%; precision:  87.74%; recall:  89.32%; FB1:  88.52
 ### WikiNER (aij-wikiner-en-wp2)
 #### Rules only (ner-rules-pretok)
 ```
-
+processed 3499655 tokens with 296413 phrases; found: 211853 phrases; correct: 128203.
+accuracy:  92.12%; precision:  60.52%; recall:  43.25%; FB1:  50.45
+              LOC: precision:  64.89%; recall:  55.78%; FB1:  59.99  72577
+             MISC: precision:  57.84%; recall:   1.84%; FB1:   3.56  2144
+              ORG: precision:  41.70%; recall:  36.84%; FB1:  39.12  41009
+              PER: precision:  65.30%; recall:  64.00%; FB1:  64.64  96123
 ```
 #### RNN only (ner-deep-pretok)
 ```
