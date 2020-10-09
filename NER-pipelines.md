@@ -1,13 +1,15 @@
 LIMA includes predefined pipelines implementing Named Entities Recognition for English and French. These pipelines are available out of the box.
 
-| Pipeline | Input | Rules | RNN |
-| --- | --- | --- | --- |
-| ner-rules | plain text | + | |
-| ner-deep | plain text | | + |
-| ner-fusion | plain text | + | + |
-| ner-rules-pretok | CoNLL-U | + | |
-| ner-deep-pretok | CoNLL-U | | + |
-| ner-fusion-pretok | CoNLL-U | + | + |
+| Pipeline | Input | Output* | Rules | RNN |
+| --- | --- | --- | --- | --- |
+| ner-rules | plain text | CoNLL-03 | + | |
+| ner-deep | plain text | CoNLL-03 | | + |
+| ner-fusion | plain text | CoNLL-03 | + | + |
+| ner-rules-pretok | CoNLL-U | CoNLL-03 | + | |
+| ner-deep-pretok | CoNLL-U | CoNLL-03 | | + |
+| ner-fusion-pretok | CoNLL-U | CoNLL-03 | + | + |
+
+\* Pipelines can be configured for CoNLL-U output (see conllDumperNer processing unit configuration in [`lima_linguisticprocessing/conf/lima-lp-$LANG-CODE.xml`](https://github.com/aymara/lima/tree/master/lima_linguisticprocessing/conf)).
 
 RNN-based model for English is trained on CoNLL-03 dataset. RNN-based model for French - on WikiNER.
 
@@ -41,7 +43,7 @@ analyzeText -l fre -p ner-rules input_file.txt
 | SpecificEntitiesModex | + | | + | + | | + |
 | sentenceBoundariesUpdater | + | | + | + | | + |
 | **Output:** |
-| conllDumperFake | + | + | + | + | + | + |
+| conllDumperNer | + | + | + | + | + | + |
 
 For the up-to-date definitions of these pipelines please check the corresponding configuration files: [`lima_linguisticprocessing/conf/lima-lp-$LANG-CODE.xml`](https://github.com/aymara/lima/tree/master/lima_linguisticprocessing/conf).
 
