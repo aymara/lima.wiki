@@ -1,0 +1,118 @@
+LIMA includes predefined pipelines implementing Named Entities Recognition for English and French. These pipelines are available out of the box.
+
+| Pipeline | Input | Rules | RNN |
+| --- | --- | --- | --- |
+| ner-rules | plain text | + | |
+| ner-deep | plain text | | + |
+| ner-fusion | plain text | + | + |
+| ner-rules-pretok | CoNLL-U | + | |
+| ner-deep-pretok | CoNLL-U | | + |
+| ner-fusion-pretok | CoNLL-U | + | + |
+
+RNN-based model for English is trained on CoNLL-03 dataset. RNN-based model for French - on WikiNER.
+
+# Installation
+The ordinary LIMA installation is enough for pipelines with CoNLL-U input (treating pre-tokenized text).
+
+The tokenization models are required for the pipelines treating plain text. These models can be installed with `install_models.py` script following [the instruction in lima-models repository](https://github.com/aymara/lima-models).
+
+For RNN-based processing units to be available LIMA must be compiled with TensorFlow enabled. This is the default mode. If you are building LIMA from sources please check 'Installation' section on the [DeepLIMA page](https://github.com/aymara/lima/wiki/DeepLima-beta).
+
+# Examples
+
+```
+analyzeText -l fre -p ner-rules input_file.txt
+```
+
+# Processing units used
+| | ner-rules | ner-deep | ner-fusion | ner-rules-pretok | ner-deep-pretok | ner-fusion-pretok |
+| --- | --- | --- | --- | --- | --- | --- |
+| **Input:** |
+| cpptftokenizer | + | + | + | | | |
+| conllureader | | | | + | + | + |
+| **Pre-processing:** |
+| simpleWord | + | + | + | + | + | + |
+| hyphenWordAlternatives | + | + | + | + | + | + |
+| defaultProperties | + | + | + | + | + | + |
+| **RNN-based NER:** |
+| tensorflowSpecificEntitiesFusion | | + | + | | + | + |
+| sentenceBoundariesUpdater | | + | + | | + | + |
+| **Rule-based NER:** |
+| SpecificEntitiesModex | + | | + | + | | + |
+| sentenceBoundariesUpdater | + | | + | + | | + |
+| **Output:** |
+| conllDumperFake | + | + | + | + | + | + |
+
+For the up-to-date definitions of these pipelines please check the corresponding configuration files: [`lima_linguisticprocessing/conf/lima-lp-$LANG-CODE.xml`](https://github.com/aymara/lima/tree/master/lima_linguisticprocessing/conf).
+
+# Evaluation
+
+NER pipelines are evaluated in their pre-tokenized version (i.e. with CoNLL-U input).
+
+## English
+### CoNLL-03 dataset (eng.testb)
+#### Rules only (ner-rules-pretok)
+```
+processed 46435 tokens with 5616 phrases; found: 4440 phrases; correct: 2984.
+accuracy:  92.45%; precision:  67.21%; recall:  53.13%; FB1:  59.35
+              LOC: precision:  64.31%; recall:  84.99%; FB1:  73.22  2202
+             MISC: precision:  90.32%; recall:   3.99%; FB1:   7.65  31
+              ORG: precision:  57.07%; recall:  20.10%; FB1:  29.73  580
+              PER: precision:  74.31%; recall:  75.47%; FB1:  74.88  1627
+```
+#### RNN only (ner-deep-pretok)
+```
+processed 46435 tokens with 5616 phrases; found: 5651 phrases; correct: 5021.
+accuracy:  97.81%; precision:  88.85%; recall:  89.41%; FB1:  89.13
+              LOC: precision:  89.64%; recall:  93.46%; FB1:  91.51  1737
+             MISC: precision:  75.76%; recall:  78.03%; FB1:  76.88  722
+              ORG: precision:  86.68%; recall:  85.37%; FB1:  86.02  1622
+              PER: precision:  96.24%; recall:  94.32%; FB1:  95.27  1570
+```
+#### RNN + Rules (ner-fusion-pretok)
+```
+processed 46435 tokens with 5616 phrases; found: 5717 phrases; correct: 5016.
+accuracy:  97.69%; precision:  87.74%; recall:  89.32%; FB1:  88.52
+              LOC: precision:  89.19%; recall:  93.64%; FB1:  91.36  1749
+             MISC: precision:  75.76%; recall:  78.03%; FB1:  76.88  722
+              ORG: precision:  85.09%; recall:  85.91%; FB1:  85.50  1663
+              PER: precision:  94.38%; recall:  93.26%; FB1:  93.81  1583
+```
+### WikiNER (aij-wikiner-en-wp2)
+#### Rules only (ner-rules-pretok)
+```
+
+```
+#### RNN only (ner-deep-pretok)
+```
+
+```
+#### RNN + Rules (ner-fusion-pretok)
+```
+
+```
+## French
+### WikiNER (aij-wikiner-fr-wp2)
+
+#### Rules only (ner-rules-pretok)
+```
+processed 3499679 tokens with 251726 phrases; found: 141976 phrases; correct: 102255.
+accuracy:  92.67%; precision:  72.02%; recall:  40.62%; FB1:  51.95
+              LOC: precision:  68.93%; recall:  45.60%; FB1:  54.89  74057
+             MISC: precision:  45.09%; recall:   4.74%; FB1:   8.57  4096
+              ORG: precision:  53.15%; recall:  33.15%; FB1:  40.84  15262
+              PER: precision:  84.94%; recall:  54.04%; FB1:  66.06  48561
+```
+#### RNN only (ner-deep-pretok)
+```
+
+```
+#### RNN + Rules (ner-fusion-pretok)
+```
+processed 3499679 tokens with 251726 phrases; found: 256512 phrases; correct: 231141.
+accuracy:  98.66%; precision:  90.11%; recall:  91.82%; FB1:  90.96
+              LOC: precision:  86.82%; recall:  90.16%; FB1:  88.46  116249
+             MISC: precision:  88.85%; recall:  86.71%; FB1:  87.77  38051
+              ORG: precision:  89.69%; recall:  89.71%; FB1:  89.70  24474
+              PER: precision:  95.77%; recall:  97.55%; FB1:  96.65  77738
+```
