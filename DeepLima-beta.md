@@ -146,3 +146,15 @@ To analyze tokenized text (.conllu input file) use deepud-pretok pipeline:
 ```bash
 $ analyzeText -l ud -p deepud-pretok --opts udlang:eng your-text-file.conllu
 ```
+
+Short command-line syntax is also available and it works for all languages except English and French. 
+
+```bash
+$ analyzeText -l spa -p deepud your-text-file.conllu
+```
+
+Short command-line syntax for English and French requires UD to be mentioned as a part of language code. This form equally works for all languages.
+
+```bash
+$ analyzeText -l ud-eng -p deepud your-text-file.conllu
+```
