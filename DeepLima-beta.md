@@ -138,13 +138,13 @@ You can manually replace word embeddings with original binary (i.e. with subword
 Refer to the [LIMA user manual](LIMA-User-Manual) for detailed instructions. But in short, use the ud "language", the deepud pipeline and the 3 letters ISO639-3 language code to choose required language while using analyzeText:
 
 ```bash
-$ analyzeText -l ud -p deepud --opts udlang:eng your-text-file.txt
+$ analyzeText -l ud -p deepud --meta udlang:eng your-text-file.txt
 ```
 
 To analyze tokenized text (.conllu input file) use deepud-pretok pipeline:
 
 ```bash
-$ analyzeText -l ud -p deepud-pretok --opts udlang:eng your-text-file.conllu
+$ analyzeText -l ud -p deepud-pretok --meta udlang:eng your-text-file.conllu
 ```
 
 Short command-line syntax is also available and it works for all languages except English and French. 
