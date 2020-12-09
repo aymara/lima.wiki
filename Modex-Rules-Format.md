@@ -175,7 +175,7 @@ The following table gives the possible operations. Elements noted _elt_ are eith
 | _Operations_ | |
 | --- | --- |
 | sequence (one after another) | `(elt1 elt2 ...)` | 
-| alternative (one or the other) | `(elt1 | elt2 | ...)` |
+| alternative (one or the other) | `(elt1 \| elt2 \| ...)` |
 | optional element | `elt?` |
 | cardinality of the occurrence of an element between _i_ and _j_ times | `elt {i-j}` |
 | cardinality of the occurrence of an element between _i_ and an infinite number of times | `elt{i-n} or (...){i-n}` |
