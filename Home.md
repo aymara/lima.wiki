@@ -2,6 +2,8 @@
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
 **Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
 
+![LIMA logo](https://github.com/aymara/lima/raw/master/pics/lima-logo.png)
+
 - [LIMA - The Libre Multilingual Analyzer, a Natural Language Processing (NLP) toolkit](#lima---the-libre-multilingual-analyzer-a-natural-language-processing-nlp-toolkit)
   - [FEATURES](#features)
   - [DOWNLOAD and INSTALLATION](#download-and-installation)
