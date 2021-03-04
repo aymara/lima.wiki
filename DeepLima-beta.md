@@ -105,26 +105,32 @@ $ sudo apt install ./lima-3.0.0-beta.1+202002060001400100-0b91f210-Ubuntu18.04-x
 
 ### Install language models
 
-Download the language packages you need from the [Releases section](https://github.com/aymara/lima-models/releases) of lima-models repository. You can use as many language packages simultaneously as you need. Install each language package with `apt`. E.g.:
+Use the `lima_models.py` script to download and install models to user's home directory (we follow the [XDG specification](https://specifications.freedesktop.org/basedir-spec/basedir-spec-latest.html) to install and search for LIMA models):
+
+```bash
+$ lima_models.py -l english
+```
+
+This [README.md](https://github.com/aymara/lima-models/blob/master/README.md) explains how to make models in `~/.local/share/lima` visible for analyzeText.
+
+To get information about the available models, use the `-i` switch:
+
+```bash
+$ lima_models.py -i
+```
+
+Alternatively, you can manually download the language packages you need from the [Releases section](https://github.com/aymara/lima-models/releases) of lima-models repository. You can use as many language packages simultaneously as you need. Install each language package with `apt`. E.g.:
 
 ```bash
 $ sudo apt install ./lima-deep-models-english_0.1.4_all.deb
 ```
-
-Alternatively you can use install_models.py script to download and install models to user's home directory (i.e. without sudo):
-
-```bash
-$ install_models.py -l english
-```
-
-This [README.md](https://github.com/aymara/lima-models/blob/master/README.md) explains how to make models in ~/.lima visible for analyzeText.
 
 #### Tradeoff between word embedding size and analysis quality
 
 [fastText models published by Facebook](https://fasttext.cc/docs/en/crawl-vectors.html) include word embeddings with subword information. Original binary files are ~7Gb per language and this seems to be too much for practical usage. In [lima-models](https://github.com/aymara/lima-models) repository we distribute compressed (quantized) versions of these files (~600Mb per language). The quantization process slightly affects analysis quality. The following table reports the average effect on metrics calculated with original and two compressed embeddings.
 
 ```
-Embedding size |   1.2Gb |   0.6Gb 
+Embedding size |   1.2Gb |   0.6Gb
 ---------------+---------+---------
          UPOS  |  -0.01  |  -0.03
           UAS  |  -0.02  |  -0.05
@@ -147,7 +153,7 @@ To analyze tokenized text (.conllu input file) use deepud-pretok pipeline:
 $ analyzeText -l ud -p deepud-pretok --meta udlang:eng your-text-file.conllu
 ```
 
-Short command-line syntax is also available and it works for all languages except English and French. 
+Short command-line syntax is also available and it works for all languages except English and French.
 
 ```bash
 $ analyzeText -l spa -p deepud your-text-file.conllu
