@@ -111,8 +111,6 @@ Use the `lima_models.py` script to download and install models to user's home di
 $ lima_models.py -l english
 ```
 
-This [README.md](https://github.com/aymara/lima-models/blob/master/README.md) explains how to make models in `~/.local/share/lima` visible for analyzeText.
-
 To get information about the available models, use the `-i` switch:
 
 ```bash
