@@ -96,11 +96,11 @@ $ sudo apt-get install -y libtensorflow-for-lima-dev
 ```
 ### Install LIMA
 
-Download [LIMA package](https://github.com/aymara/lima/releases/download/20200206000140-0b91f210/lima-3.0.0-beta.1+202002060001400100-0b91f210-Ubuntu18.04-x86_64.deb).
+Download [LIMA package](https://github.com/aymara/lima/releases/).
 
 And install it:
 ```bash
-$ sudo apt install ./lima-3.0.0-beta.1+202002060001400100-0b91f210-Ubuntu18.04-x86_64.deb
+$ sudo apt install ./lima-3.0.0-*.deb
 ```
 
 ### Install language models
@@ -120,7 +120,7 @@ $ lima_models.py -i
 Alternatively, you can manually download the language packages you need from the [Releases section](https://github.com/aymara/lima-models/releases) of lima-models repository. You can use as many language packages simultaneously as you need. Install each language package with `apt`. E.g.:
 
 ```bash
-$ sudo apt install ./lima-deep-models-english_0.1.4_all.deb
+$ sudo apt install ./lima-deep-models-english_0.1.5_all.deb
 ```
 
 #### Tradeoff between word embedding size and analysis quality
