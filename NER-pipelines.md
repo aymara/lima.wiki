@@ -20,7 +20,7 @@ The ordinary LIMA installation is enough for pipelines with CoNLL-U input (treat
 
 The tokenization models are required for the pipelines treating plain text. These models can be installed with `lima_models.py` script following [the instruction in lima-models repository](https://github.com/aymara/lima-models).
 
-For RNN-based processing units to be available LIMA must be compiled with TensorFlow enabled. This is the default mode. If you are building LIMA from sources please check 'Installation' section on the [DeepLIMA page](https://github.com/aymara/lima/wiki/DeepLima-beta).
+For RNN-based processing units to be available LIMA must be compiled with TensorFlow enabled. This is the default mode. If you are building LIMA from sources please check 'Installation' section on the [UD pipelines page](https://github.com/aymara/lima/wiki/UD-pipelines).
 
 # Examples
 
