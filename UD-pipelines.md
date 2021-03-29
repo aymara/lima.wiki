@@ -18,14 +18,14 @@
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
-This page describes multilingual text analysis according to [Universal Dependencies](https://universaldependencies.org/) guidelines. Models for more than 60 languages are available. Following two pipelines are intended for UD analysis.
+This page describes multilingual text analysis that follows [Universal Dependencies](https://universaldependencies.org/) guidelines. Models for more than 60 languages are available. Following two pipelines are intended for UD analysis:
 
 | Pipeline | Description | Input | Output* |
 | --- | --- | --- | --- |
 | deepud | Full pipeline that includes tokenization and sentence segmentation. | plain text | CoNLL-U |
 | deepud-pretok | Pipeline that starts from pretokenized text. | CoNLL-U | CoNLL-U |
 
-\* Pipelines can be configured for CoNLL-03 output (see conllDumperNer processing unit configuration in [`lima_linguisticprocessing/conf/lima-lp-$LANG-CODE.xml`](https://github.com/aymara/lima/tree/master/lima_linguisticprocessing/conf)).
+\* Pipelines can be configured for CoNLL-03 output (see conllDumper processing unit configuration in [`lima_linguisticprocessing/conf/lima-lp-ud.xml`](https://github.com/aymara/lima/tree/master/lima_linguisticprocessing/conf)).
 
 # Installation of language models
 
@@ -49,7 +49,7 @@ $ sudo apt install ./lima-deep-models-english_0.1.5_all.deb
 
 # Usage
 
-Refer to the [LIMA user manual](LIMA-User-Manual) for detailed instructions. But in short, use the ud "language", the deepud pipeline and the 3 letters ISO639-3 language code to choose required language while using analyzeText:
+Refer to the [LIMA user manual](LIMA-User-Manual) for detailed instructions. But in short, use the ud "language", the deepud or deepud-pretok pipeline and the 3 letters ISO639-3 language code to choose required language while using analyzeText:
 
 ```bash
 $ analyzeText -l ud -p deepud --meta udlang:eng your-text-file.txt
