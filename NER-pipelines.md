@@ -1,3 +1,29 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Installation](#installation)
+- [Examples](#examples)
+- [Processing units used](#processing-units-used)
+- [Evaluation](#evaluation)
+  - [English](#english)
+    - [CoNLL-03 dataset (eng.testb)](#conll-03-dataset-engtestb)
+      - [Rules only (ner-rules-pretok)](#rules-only-ner-rules-pretok)
+      - [RNN only (ner-deep-pretok)](#rnn-only-ner-deep-pretok)
+      - [RNN + Rules (ner-fusion-pretok)](#rnn--rules-ner-fusion-pretok)
+    - [WikiNER (aij-wikiner-en-wp2)](#wikiner-aij-wikiner-en-wp2)
+      - [Rules only (ner-rules-pretok)](#rules-only-ner-rules-pretok-1)
+      - [RNN only (ner-deep-pretok)](#rnn-only-ner-deep-pretok-1)
+      - [RNN + Rules (ner-fusion-pretok)](#rnn--rules-ner-fusion-pretok-1)
+  - [French](#french)
+    - [WikiNER (aij-wikiner-fr-wp2)](#wikiner-aij-wikiner-fr-wp2)
+      - [Rules only (ner-rules-pretok)](#rules-only-ner-rules-pretok-2)
+      - [RNN only (ner-deep-pretok)](#rnn-only-ner-deep-pretok-2)
+      - [RNN + Rules (ner-fusion-pretok)](#rnn--rules-ner-fusion-pretok-2)
+- [Computation speed](#computation-speed)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 LIMA includes predefined pipelines implementing Named Entities Recognition for English and French. These pipelines are available out of the box.
 
 | Pipeline | Input | Output* | Rules | RNN |

@@ -4,8 +4,8 @@
 
 - [LIMA 3.0 : 60+ languages with Deep Learning models](#lima-30-60-languages-with-deep-learning-models)
   - [Performance](#performance)
-    - [English](#english)
-  - [French](#french)
+    - [eng English-EWT](#eng-english-ewt)
+    - [fra French-Sequoia](#fra-french-sequoia)
   - [Installation](#installation)
     - [System dependencies](#system-dependencies)
     - [Svmtool++](#svmtool)

@@ -2,9 +2,8 @@
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
 **Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
 
-![LIMA logo](https://github.com/aymara/lima/raw/master/pics/lima-logo.png)
-
-- [LIMA - The Libre Multilingual Analyzer, a Natural Language Processing (NLP) toolkit](#lima---the-libre-multilingual-analyzer-a-natural-language-processing-nlp-toolkit)
+- [TL;DR](#tldr)
+- [Introducing LIMA, The Libre Multilingual Analyzer, a Natural Language Processing (NLP) toolkit](#introducing-lima-the-libre-multilingual-analyzer-a-natural-language-processing-nlp-toolkit)
   - [FEATURES](#features)
   - [DOWNLOAD and INSTALLATION](#download-and-installation)
   - [DOCUMENTATION](#documentation)
@@ -15,14 +14,37 @@
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
-LIMA - The Libre Multilingual Analyzer, a Natural Language Processing (NLP) toolkit
-====================
+![LIMA logo](https://github.com/aymara/lima/raw/master/pics/lima-logo.png)
 
-LIMA is a multilingual linguistic analyzer developed by the CEA LIST [1], LASTI laboratory [2] (French acronym for Text and Image Semantic Analysis Laboratory). LIMA is available under a dual licensing model. 
+# TL;DR
 
-The Free/Libre Open Source (FLOSS) version [available](https://github.com/aymara/lima) under the Affero General Public License (AGPL) is fully functional with modules and resources to analyse English, French and Portuguese texts. You can thus use LIMA to any purpose as soon as any software linked to it or running it through Web services is Free software too.
+Under GNU/Linux, with access to docker:
 
-The commercial version is completed on the one hand with modules useful to some CEA LIST industrial partners and on the other hand with modules and resources necessary to analyze the other supported languages (Arabic, Chinese, German, Spanish, etc.). The commercial version is available directly from CEA LIST through R&D partnerships or through our partner ANT'inno [3] with offers including support and adaptation to one's needs.
+```bash
+$ pip install aymara
+$ python
+>>> import aymara.lima
+>>> l = aymara.lima.Client(host='localhost', port='8080')
+>>> sentences = l.analyzeText('Hello, World!', lang='eng', pipeline='deep')
+>>> print(sentences[0][0].lemma)
+hello
+>>> print(sentences.conll())
+# sent_id = 1
+# text = Hello, World!
+1       Hello   hello   PROPN   _       _       2       Dummy   _       Len=5|NE=Person.PERSON|Pos=1|SpaceAfter=No
+2       ,       ,       COMMA   _       _       3       Dummy   _       Len=1|Pos=6
+3       World!  world!  NOUN    _       _       _       _       _       Len=6|NE=Miscellaneous.MISCELLANEOUS|Pos=8
+```
+
+# Introducing LIMA, The Libre Multilingual Analyzer, a Natural Language Processing (NLP) toolkit
+
+LIMA is a multilingual linguistic analyzer developed by the [CEA LIST](http://www-list.cea.fr/en), [LASTI laboratory](http://www.kalisteo.fr/en/index.htm) (French acronym for Text and Image Semantic Analysis Laboratory). LIMA is available under a dual licensing model, AGPL and commercial.
+
+LIMA has [state of the art performance for more than 60 languages](https://github.com/aymara/lima-models/blob/master/eval.md) thanks to its recent deep learning (neural network) based modules. But it includes also a very powerful rules based mechanism called ModEx allowing to quickly extract information (entities, relations, events…) in new domains where annotated data does not exist.
+
+The Free/Libre Open Source (FLOSS) version [available](https://github.com/aymara/lima) under the Affero General Public License (AGPL) is fully functional. You can thus use LIMA for any purpose as soon as any software linked to it or running it through Web services is Free software too.
+
+The commercial version is completed with modules useful to some CEA LIST industrial partners. The commercial version is available directly from CEA LIST through R&D partnerships or through other partners with offers including support and adaptation to one's needs.
 
 We welcome external contributions in the form of comments, suggestions, bug reports, bugs corrections, resources, etc. However, let note that before merging your contributions, we will ask you to sign a Copyright Assignment Agreement in order to allow the proper functioning of the dual licensing model.
 
@@ -34,18 +56,18 @@ We welcome external contributions in the form of comments, suggestions, bug repo
   - hyphen-words splitting;
   - concatenated words splitting (we're,...);
   - idiomatic expression recognizing;
-  - part of speech tagging (two taggers are available. The LIMA legacy one, which is a little bit less performant but very useful for resources development, and a SVMTool++-based one [4]);
+  - part of speech tagging (deep-learning based with state of the art performance. Two other taggers are available for some languages: The LIMA legacy one, which is a little bit less performant but very useful for resources development, and a SVMTool++-based one [4]);
 - Named Entities Recognition (standard rule-based and neural network-based):
 - coreference resolution;
-- parsing (surface rule-based dependency parsing and soon neural network-based);
+- parsing (neural network-based with state of the art performance and the old surface rule-based dependency parsing);
 - semantic analysis (disambiguation and semantic role labeling);
 - manual corpus annotation GUI;
 - regression testing;
 - evaluation tools.
 
-## DOWNLOAD and INSTALLATION  
+## DOWNLOAD and INSTALLATION
 
-We provide a Docker container. We also provide packages for several different GNU/Linux versions (Debian and Ubuntu 16.04 and 18.04) and Microsoft Windows. There is finally instructions for building from the source code under GNU/Linux:
+We provide a Docker container. We also provide packages for several different GNU/Linux versions (Debian and Ubuntu 18.04) and Microsoft Windows. There is finally instructions for building from the source code under GNU/Linux:
 
 * [Docker container](Install-a-Docker-container)
 * [Packages for various Linux distributions](Install-Linux-packages)
@@ -55,9 +77,7 @@ We provide a Docker container. We also provide packages for several different GN
 LIMA is known to work under Max OS X, but there is currently no binary package available and no detailed build instructions. If you know how to build cmake/c++/qt/boost-based software under MacOS, you should be able to build it by yourself!
 
 ## DOCUMENTATION
-Most of the available documentation is currently distributed among the various doc folders of the different modules. It is usually DocBook files. Some are still in French and should be translated soon.
 
-There is nevertheless a number of information available on this Wiki:
 * The [[LIMA User Manual]];
 * Explanation on the [[Linguistic Processing Steps]] in LIMA;
 * Explanation on [[Linguistic Processing Steps Not Included in the AGPL version of LIMA]].
