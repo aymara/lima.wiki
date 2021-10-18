@@ -59,14 +59,35 @@ As you can see, you obtain for each token (word) its part of speech, its type if
 
 This GUI is still very simple and to exploit LIMA for a real use, you will have to use command-line programs and to manually edit its configuration files. Let's have a look at that...
 
-Choose UTF-8 encoded text files in one language supported by your LIMA
-version (English in this example) and run the following commands in a terminal or command prompt:
+First of all, you must ensure that you have installed the models for the language you want to analyze. All models handling is done with the `lima_models.py` script: 
+```bash
+usage: lima_models.py [-h] [-i] [-l LANG] [-d DEST] [-s SELECT] [-f] [-L]
+
+optional arguments:
+  -h, --help            show this help message and exit
+  -i, --info            print list of available languages and exit
+  -l LANG, --lang LANG  install model for the given language name or language code (example: 'english' or 'eng')
+  -d DEST, --dest DEST  destination directory
+  -s SELECT, --select SELECT
+                        select particular models to install: tokenizer, morphosyntax, lemmatizer (comma-separated list)
+  -f, --force           force reinstallation of existing files
+  -L, --list            list installed models
+``` 
+
+So, 
+* to check installed models: `lima_models.py -L`
+* to list available models: `lima_models.py -i`
+* to install models for e.g. Tamil: `lima_models.py -l tam`
+
+Models for English and French should be installed by default (because English is the most used language in NLP and French is original LIMA authors mother tongue).
+
+Choose now UTF-8 encoded text files in one of the installed models languages (English in this example) and run the following commands in a terminal or command prompt:
 
 `cd /path/to/your/text/files/folder`
 
-`analyzeText -l eng file.txt`[^1]
+`analyzeText -l ud-eng -p deepud file.txt`[^1]
 
-This will write the result of  the analysis on standard output in [CoNLL-U Plus format](https://universaldependencies.org/ext-format.html). The table below is from the former Web site but adapted for LIMA :
+This will write the result of the analysis on standard output in [CoNLL-U Plus format](https://universaldependencies.org/ext-format.html). The table below is from the former Web site but adapted for LIMA :
 
 Field number | 	Field name | 	Description
 ------------ | ------------- | -------------
@@ -451,9 +472,7 @@ the handler that will allow to access the analysis result (here a
 BoWText), call the analysis client and then dumps the output using the
 BoW API.
 
-[^1]: If you have several files to analyze and a multprocessor system,
-    you can replace "analyzeText" by "threadedAnalyzeText -t n" where n
-    is the number of threads you want to run.
+[^1]: language code for English and French are `ud-eng` and `ud-fre` for historic reasons. For other languages, the language code is just the ISO trigram as listed by `lima_models.py -i`.
 
 [^2]: this will be defined in a later version of this document.
     Currently, you can use the values NNP for English and NPP for French.
