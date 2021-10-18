@@ -13,11 +13,16 @@
 
 # Installing LIMA on Linux
 
-LIMA uses the [Travis CI](https://travis-ci.org/) continuous integration service to build new Linux packages for each push to its [Github git repository](https://github.com/aymara/lima). These packages are then uploaded to GitHub as a new release. Currently (January 2019), packages are built for Debian 9.4, Ubuntu 16.04 and Ubuntu 18.04.
+LIMA uses the [Travis CI](https://travis-ci.org/) continuous integration service to build new Linux packages for each push to its [Github git repository](https://github.com/aymara/lima). These packages are then uploaded to GitHub as a new release. Currently (October 2021), packages are built for Debian 11 and Ubuntu 20.04. But these are updated from time to time when new stable version of distributions are released. So, check what is available at the time of your reading.
 
-To install them, you have to install some dependencies. Under Ubuntu 18.04, this is done with:
+To install LIMA packages, you have to install some dependencies. Under Ubuntu 20.04, this is done with:
 ```bash
-$ sudo apt-get install qt5-default libqt5xmlpatterns5 libqt5quick5 libboost-all-dev libenchant1c2a libtre5
+$ sudo apt-get install qt5-default libqt5xmlpatterns5 libqt5quick5 libboost-all-dev libenchant1c2a libtre5 \
+python3 libqt5qml5 qml-module-qtquick-extras \
+qml-module-qtquick-controls qml-module-qtquick-layouts qml-module-qtquick2 \
+qml-module-qtquick-controls2 qml-module-qtquick-dialogs \
+qml-module-qtquick-privatewidgets qml-module-qtquick-scene3d qml-module-qtquick-templates2 \
+qml-module-qtquick-virtualkeyboard qml-module-qtquick-window2 qml-module-qtquick-xmllistmodel
 ```
 
 ### Svmtool++
@@ -28,6 +33,7 @@ Install it:
 ```bash
 $ sudo dpkg -i svmtool++-1.1.7-ubuntu16.deb
 ```
+
 ### Qhttpserver
 
 Download the [latest version of qhttpserver](https://github.com/aymara/qhttpserver/releases/latest).
@@ -36,6 +42,7 @@ Install it:
 ```bash
 $ sudo dpkg -i qhttpserver-0.0.1-ubuntu16.deb
 ```
+
 ### TensorFlow
 
 For its neural network based modules, LIMA depends on a specifically built version of TensorFlow. This was necessary due to the fact that by default TensorFlow uses a non-standard build system and do not generate dynamically-linked libraries, which is a problem as soon as we have several plugins using it. 
@@ -49,7 +56,7 @@ $ sudo apt-get update
 $ sudo apt-get install -y libtensorflow-for-lima-dev
 ```
 ## Install LIMA
-Download [LIMA package](https://github.com/aymara/lima/releases/latest). There is two different packages for Ubuntu 18.04. The basic one and one with support for neural-network-based Named Entity Recognition (there will be other neural-based modules in the near future). The latter is using the TensorFlow deep learning library. Its package name is lima-tf.
+Download [LIMA package](https://github.com/aymara/lima/releases/latest).
 
 And install them. For the Tensor:
 ```bash
