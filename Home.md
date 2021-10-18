@@ -76,7 +76,7 @@ We welcome external contributions in the form of comments, suggestions, bug repo
 
 ## DOWNLOAD and INSTALLATION
 
-We provide a Docker container. We also provide packages for several different GNU/Linux versions (Debian and Ubuntu 18.04) and Microsoft Windows. There is finally instructions for building from the source code under GNU/Linux:
+We provide a Docker container. We also provide packages for several different GNU/Linux versions (as of 10/18/2021, Debian 11 and Ubuntu 20.04, but you must check what is available at the time of your download) and Microsoft Windows. There is finally instructions for building from the source code under GNU/Linux:
 
 * [Docker container](Install-a-Docker-container)
 * [Packages for various Linux distributions](Install-Linux-packages)
