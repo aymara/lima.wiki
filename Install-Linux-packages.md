@@ -70,5 +70,5 @@ LIMA is then ready to be used. Refer to the [LIMA user manual](LIMA-User-Manual)
 To use the deep learning based LIMA modules, you must download models. Please refer to the [dedicated page](https://github.com/aymara/lima/wiki/UD-pipelines#installation-of-language-models) to do so (list available languages, install them…). When it is done, you can use them with the `deepud` pipeline:
 
 ```bash
-$ analyzeText -l ud -p deepud --opts udlang:eng your-text-file.txt
+$ analyzeText -l ud-eng -p deepud your-text-file.txt
 ```
