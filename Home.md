@@ -53,7 +53,7 @@ We welcome external contributions in the form of comments, suggestions, bug repo
 
 ## FEATURES
 - performant and powerful C++ backend;
-- easy to use native python binding (see TLDR; above);
+- easy to use native python binding (see [TL;DR](#tldr) above);
 - easy to use simple GUI;
 - tokenization;
 - morphologic analysis including:
