@@ -18,22 +18,16 @@
 
 # TL;DR
 
-Under GNU/Linux, with a user having the rights to run docker commands and the possibility to install Python packages using `pip`:
+Under GNU/Linux, with python 3.8 (other versions to come):
 
 ```bash
-# check docker access
-$ docker ps
-# if there is no error here, then proceed with the installation using pip
+$ pip install --upgrade pip
 $ pip install aymara
-# then run the Lima python client:
+$ lima_models.py -l eng
 $ python
 >>> import aymara.lima
->>> l = aymara.lima.Client(host='localhost', port='8080')
->>> sentences = l.analyzeText('Hello, World!', lang='eng', pipeline='deep')
->>> print(sentences[0][0].lemma)
-hello
->>> print(sentences.conll())
->>> sentences = l.analyzeText('Hello, World!')
+>>> l = aymara.lima.Lima("ud-eng")
+>>> sentences = l.analyzeText('Hello, World!', lang="ud-eng")
 >>> print(sentences[0][0].lemma)
 hello
 >>> print(sentences.conll())
@@ -58,26 +52,28 @@ The commercial version is completed with modules useful to some CEA LIST industr
 We welcome external contributions in the form of comments, suggestions, bug reports, bugs corrections, resources, etc. However, let note that before merging your contributions, we will ask you to sign a Copyright Assignment Agreement in order to allow the proper functioning of the dual licensing model.
 
 ## FEATURES
-- easy to use simple GUI ;
-- tokenization ;
+- performant and powerful C++ backend;
+- easy to use native python binding (see TLDR; above);
+- easy to use simple GUI;
+- tokenization;
 - morphologic analysis including:
   - full-form dictionaries;
   - hyphen-words splitting;
   - concatenated words splitting (we're,...);
   - idiomatic expression recognizing;
   - part of speech tagging (deep-learning based with state of the art performance. Two other taggers are available for some languages: The LIMA legacy one, which is a little bit less performant but very useful for resources development, and a SVMTool++-based one [4]);
-- Named Entities Recognition (standard rule-based and neural network-based):
+- Named Entities Recognition (standard rule-based and neural network-based);
 - coreference resolution;
 - parsing (neural network-based with state of the art performance and the old surface rule-based dependency parsing);
 - semantic analysis (disambiguation and semantic role labeling);
-- manual corpus annotation GUI;
 - regression testing;
 - evaluation tools.
 
 ## DOWNLOAD and INSTALLATION
 
-We provide a Docker container. We also provide packages for several different GNU/Linux versions (as of 10/18/2021, Debian 11 and Ubuntu 20.04, but you must check what is available at the time of your download) and Microsoft Windows. There is finally instructions for building from the source code under GNU/Linux:
+The easiest way to use LIMA is through its native python binding (see [TL;DR](#tldr) above). We provide a Docker container and also packages for several different GNU/Linux versions (as of 10/18/2021, Debian 11 and Ubuntu 20.04, but you must check what is available at the time of your download) and Microsoft Windows. There is finally instructions for building from the source code under GNU/Linux:
 
+* [Native python binding](#tldr)
 * [Docker container](Install-a-Docker-container)
 * [Packages for various Linux distributions](Install-Linux-packages)
 * [Packages for MS Windows 64](install-windows64-packages)
