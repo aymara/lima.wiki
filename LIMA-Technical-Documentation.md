@@ -15,7 +15,7 @@
   - [DynamicLibrariesManager](#dynamiclibrariesmanager)
   - [Usage](#usage)
 - [LIMA Components](#lima-components)
-  - [Introduction and objectives](#introduction-and-objectives)
+  - [Introduction and objectives](#introduction-and-objectives) 
   - [Rules and Regulations](#rules-and-regulations)
     - [Independence](#independence)
     - [Decoupling client / core of component](#decoupling-client--core-of-component)
@@ -34,9 +34,9 @@
 # LIMA configuration files
 LIMA configuration files are searched in several places. First, the folders pointed to by the `LIMA_CONF` environment variable (which has the same syntax as the `PATH` variable: `/path/one:/path/two:…`). If it is not defined, they are searched in the `/usr/share/lima/conf` folder (under GNU/Linux). This can be overridden on the command line using the `--config-dir` parameter.
 
-The main configuration files are `lima-common.xml` and `lima-analysis.xml`. This can be overridden on the command line using the `--common-config-file` and the `--lp-config-file` parameters respectively. `lima-common.xml` defines some general information common to all languages and the names of the files defining language specific data (by default `lima-common-&lt;lang>.xml`  for the *lang* language). `lima-analysis.xml` defines the names of the files describing language specific pipelines and [process units](Process-Units) (by default `lima-lp-&lt;lang>.xml`  for the lang language). It also defines a mapping between global and language specific pipeline names.
+The main configuration files are [`lima-common.xml`](https://github.com/aymara/lima/blob/master/lima_common/conf/lima-common.xml) and [`lima-analysis.xml`](https://github.com/aymara/lima/blob/master/lima_common/conf/lima-analysis.xml). This can be overridden on the command line using the `--common-config-file` and the `--lp-config-file` parameters respectively. `lima-common.xml` defines some general information common to all languages and the names of the files defining language specific data (by default [`lima-common-&lt;lang>.xml`](https://github.com/aymara/lima/blob/master/lima_common/conf/lima-common-ud.xml)  for the *lang* language). `lima-analysis.xml` defines the names of the files describing language specific pipelines and [process units](Process-Units) (by default `lima-lp-&lt;lang>.xml`  for the lang language). It also defines a mapping between global and language specific pipeline names.
 
-The file that you will mainly have to look at to change the behavior of LIMA  on a given *&lt;lang>* language is `lima-lp-<lang>.xml`.
+The file that you will mainly have to look at to change the behavior of LIMA  on a given *&lt;lang>* language is [`lima-lp-<lang>.xml`](https://github.com/aymara/lima/blob/master/lima_linguisticprocessing/conf/lima-lp-ud.xml).
 
 The last configuration file, that can be very helpful to help debugging or to understand the internals of LIMA is the `log4cpp.properties` file. It allows to activate several levels of debugging information.
 
