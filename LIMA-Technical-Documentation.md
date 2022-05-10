@@ -38,7 +38,7 @@ The main configuration files are [`lima-common.xml`](https://github.com/aymara/l
 
 The file that you will mainly have to look at to change the behavior of LIMA  on a given *&lt;lang>* language is [`lima-lp-<lang>.xml`](https://github.com/aymara/lima/blob/master/lima_linguisticprocessing/conf/lima-lp-ud.xml).
 
-The last configuration file, that can be very helpful to help debugging or to understand the internals of LIMA is the `log4cpp.properties` file. It allows to activate several levels of debugging information.
+The last configuration files, that can be very helpful to help debugging or to understand the internals of LIMA are the `log4cpp.properties` filed. They allow to activate several levels of debugging information.
 
 All LIMA XML configuration files have the following structure:
 
@@ -136,13 +136,15 @@ This module describes linguistic resources that are loaded at   initialization t
 Resources are described on a [dedicated page](Linguistic-Resources)
 
 ## log4cpp.properties
-This file is  in the log4j format. It allows to setup several categories defined in the C++ code. Each debug message is  emitted  in one category and at one level. If the level set for  this category in the log4cpp.properties file is lower   or equal to this category, then the message is printed on the standard output.
+These files are  in the log4j format. They allow to setup several categories defined in the C++ code. Each debug message is  emitted  in one category and at one level. If the level set for  this category in the log4cpp.properties files is lower or equal to this category, then the message is printed on the standard output.
 
 The levels are: 
 `NOTSET < TRACE < DEBUG < INFO < NOTICE < WARN < ERROR < CRIT < ALERT < FATAL = EMERG`
 
 Note that the destination of  each category (file, standard output, system logs, etc.) should be configurable, but  it is not the case currently.
 
+The log4cpp.properties files are searched in the same places as the XML configuration files. They are all loaded in reverse order of their discovery, so that definitions in places before the others overwrite those that come later. In each searched folder (given by `LIMA_CONF`, etc.), all `.properties` files in the `log4cpp` subfolder are loaded first and then the `log4cpp.properties` file itself.
+ 
 # LIMA plugins mechanism
 
 In Lima, plugins are shared libraries that can be loaded and linked dynamically.
