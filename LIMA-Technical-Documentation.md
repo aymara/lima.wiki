@@ -32,7 +32,7 @@
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
 # LIMA configuration files
-LIMA configuration files are searched in the folder pointed to by the `LIMA_CONF` environment variable. If it is not defined, they are searched in the `/usr/share/lima/conf` folder (under GNU/Linux). This can be overridden on the command line using the `--config-dir` parameter.
+LIMA configuration files are searched in several places. First, the folders pointed to by the `LIMA_CONF` environment variable (which has the same syntax as the `PATH` variable: `/path/one:/path/two:…`). If it is not defined, they are searched in the `/usr/share/lima/conf` folder (under GNU/Linux). This can be overridden on the command line using the `--config-dir` parameter.
 
 The main configuration files are `lima-common.xml` and `lima-analysis.xml`. This can be overridden on the command line using the `--common-config-file` and the `--lp-config-file` parameters respectively. `lima-common.xml` defines some general information common to all languages and the names of the files defining language specific data (by default `lima-common-&lt;lang>.xml`  for the *lang* language). `lima-analysis.xml` defines the names of the files describing language specific pipelines and [process units](Process-Units) (by default `lima-lp-&lt;lang>.xml`  for the lang language). It also defines a mapping between global and language specific pipeline names.
 
