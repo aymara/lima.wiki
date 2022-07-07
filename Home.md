@@ -41,13 +41,11 @@ hello
 
 # Introducing LIMA, The Libre Multilingual Analyzer, a Natural Language Processing (NLP) toolkit
 
-LIMA is a multilingual linguistic analyzer developed by the [CEA LIST](http://www-list.cea.fr/en), [LASTI laboratory](http://www.kalisteo.fr/en/index.htm) (French acronym for Text and Image Semantic Analysis Laboratory). LIMA is available under a dual licensing model, AGPL and commercial.
+LIMA is a multilingual linguistic analyzer developed by the [CEA LIST](http://www-list.cea.fr/en), [LASTI laboratory](http://www.kalisteo.fr/en/index.htm) (French acronym for Text and Image Semantic Analysis Laboratory). LIMA is Free Software, available under the MIT license.
 
 LIMA has [state of the art performance for more than 60 languages](https://github.com/aymara/lima-models/blob/master/eval.md) thanks to its recent deep learning (neural network) based modules. But it includes also a very powerful rules based mechanism called ModEx allowing to quickly extract information (entities, relations, events…) in new domains where annotated data does not exist.
 
-The Free/Libre Open Source (FLOSS) version [available](https://github.com/aymara/lima) under the Affero General Public License (AGPL) is fully functional. You can thus use LIMA for any purpose as soon as any software linked to it or running it through Web services is Free software too.
-
-The commercial version is completed with modules useful to some CEA LIST industrial partners. The commercial version is available directly from CEA LIST through R&D partnerships or through other partners with offers including support and adaptation to one's needs.
+A commercial version is available, completed with modules useful to some CEA LIST industrial partners. The commercial version is available directly from CEA LIST through R&D partnerships or through other partners with offers including support and adaptation to one's needs.
 
 We welcome external contributions in the form of comments, suggestions, bug reports, bugs corrections, resources, etc. However, let note that before merging your contributions, we will ask you to sign a Copyright Assignment Agreement in order to allow the proper functioning of the dual licensing model.
 
@@ -61,7 +59,7 @@ We welcome external contributions in the form of comments, suggestions, bug repo
   - hyphen-words splitting;
   - concatenated words splitting (we're,...);
   - idiomatic expression recognizing;
-  - part of speech tagging (deep-learning based with state of the art performance. Two other taggers are available for some languages: The LIMA legacy one, which is a little bit less performant but very useful for resources development, and a SVMTool++-based one [4]);
+  - part of speech tagging (deep-learning based with state of the art performance. Two other taggers are available for some languages: The LIMA legacy one, which is a little bit less performant but very useful for resources development, and a [SVMTool](http://www.lsi.upc.edu/~nlp/SVMTool/)++-based one;
 - Named Entities Recognition (standard rule-based and neural network-based);
 - coreference resolution;
 - parsing (neural network-based with state of the art performance and the old surface rule-based dependency parsing);
@@ -87,23 +85,15 @@ LIMA is known to work under Max OS X, but there is currently no binary package a
 * Explanation on the [[Linguistic Processing Steps]] in LIMA;
 * Explanation on [[Linguistic Processing Steps Not Included in the AGPL version of LIMA]].
 
+## LICENCE
+LIMA is available under the MIT license. A commercial version exists too.
+
 ## CREDITS
 LIMA uses several open source libraries and linguistic resources. See the COPYING file for details.
 
-## LICENCE
-The Free/Libre Open Source (FLOSS) version of LIMA is available under the Affero General Public License (AGPL). A commercial version exists too.
-
 ## CONTACT
-For any discussion, please use [the mailing list](https://groups.google.com/d/forum/aymara-lima). Or open a GitHub issue.
+For any discussion, please open a GitHub issue.
 
 You can also contact directly [the LIMA maintainer](mailto:gael DOT de-chalendar AT cea DOT fr)
-
-## REFERENCES
-
-- [1] http://www-list.cea.fr/index.php/en
-- [2] http://www.kalisteo.fr/en/index.htm
-- [3] http://www.antinno.fr/
-- [4] http://www.lsi.upc.edu/~nlp/SVMTool/
-
 
 <script>(function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){(i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)})(window,document,'script','//www.google-analytics.com/analytics.js','ga');ga('create', 'UA-48448560-1', 'github.com');ga('send', 'pageview');</script>
