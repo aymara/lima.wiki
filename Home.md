@@ -15,7 +15,7 @@
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
 [![Build status](https://ci.appveyor.com/api/projects/status/tyj7jgks2cxx94w9?svg=true)](https://ci.appveyor.com/project/kleag/lima)
-![GitHub Action Workflow status](https://github.com/aymara/lima/actions/workflows/build.yml/badge.svg)
+[GitHub Action Workflow status](https://github.com/aymara/lima/actions/workflows/build.yml/badge.svg)
 
 ![LIMA logo](https://github.com/aymara/lima/raw/master/pics/lima-logo.png)
 
