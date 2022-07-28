@@ -26,7 +26,7 @@ Under Linux, with python >= 3.7 < 4:
 ```bash
 # Upgrading pip is fundamental in order to obtain the correct LIMA version
 $ pip install --upgrade pip
-$ pip install aymara
+$ pip install aymara==0.4.1
 $ lima_models.py -l eng
 $ python
 >>> import aymara.lima
