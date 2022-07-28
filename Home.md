@@ -21,9 +21,10 @@
 
 # TL;DR
 
-Under GNU/Linux, with python 3.8 (other versions to come):
+Under Linux, with python >= 3.7 < 4:
 
 ```bash
+# Upgrading pip is fundamental in order to obtain the correct LIMA version
 $ pip install --upgrade pip
 $ pip install aymara
 $ lima_models.py -l eng
