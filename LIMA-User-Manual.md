@@ -187,7 +187,7 @@ To change the configuration of LIMA inside the container, you can create your ow
 
 # Configuring LIMA
 
-To configure LIMA for your own needs, you will have to copy the configuration and resources files you want to modify in dedicated folders and define the environment variables `LIMA_CONF` and `LIMA_RESOURCES` with these new folders before system ones:
+To configure LIMA for your own needs, you will have to copy the configuration and resources files you want to modify in dedicated folders and define the environment variables `LIMA_CONF` and `LIMA_RESOURCES` with these new folders before system ones (`/usr` by LIMA install prefix if you built it from sources):
 
     install -d ~/MyLima/conf
     install -d ~/MyLima/resources
@@ -213,26 +213,14 @@ Note that there is dependencies between process units but that these dependencie
 A Modex ("Module d'Extraction") is a set of compiled regular
 expression-like rules with their accompanying configuration file. It is
 the base tool in Lima for various things, including idiomatic expression
-recognizing and named entities extraction but also parsing.
-You can create you own Modexes to extract entities specific to your
+recognizing and named entities extraction but also parsing in legacy languages. 
+In UD-based pipelines, parsing uses deep learning models trained on Universal 
+Dependencies corpora.
+You can create you own Modexes to extract entities specific for your
 application. For example, Twitter ids and Twitter hash tags are not
 natively supported by Lima. So, if your application is targeted at
 analyzing Tweets, then you will have to write your own Modex to extract
 them.
-
-Preparing resources folder
---------------------------
-
-In the current version, all Lima resources, including Modex binary rule
-files, must be under the same parent directory. So, to use you own
-Modex, you will have either to copy your files under the installation
-resource directory, as root if you use RPM or DEB packages, or to copy
-all the resources in a directory of your own and define the
-`LIMA_RESOURCES` environment variable to point to this one. In this user
-manual, we will use this second solution:
-
-    cp -R /usr/share/apps/lima/resources ~/MyLima/resources
-    setenv LIMA_RESOURCES=~/MyLima/resources
 
 TwitterModex
 ------------
@@ -240,8 +228,8 @@ TwitterModex
 ### The configuration file
 
 There is only one configuration file for all languages supported by the
-Modex (e.g.: `Twitter-modex.xml`). It must be installed in the
-`LIMA_CONF` folder. It contains three modules defining:
+Modex (e.g.: `Twitter-modex.xml`). It must be installed in your configuration directory listed in the 
+`LIMA_CONF` environment variable (see above). It contains three modules defining:
 
 -   groups and entity types;
 -   processing units (processUnit);
@@ -418,12 +406,13 @@ command (don't forget to install the configuration file beforehand):
 
 `compile-rules --language=eng --modex=Twitter-modex.xml -oTwitter-eng.bin Twitter-eng.rules `
 
-Then copy the binary file to the `LIMA_RESOURCES/Twitter` folder (as
-stated in the configuration file).
+Then copy the binary file to a `Twitter` folder in your resources directory listed in 
+the `LIMA_RESOURCES` environment variable.
 
 ### Using your new Modex
 
-In the analysis configuration file (`lima-lp-xyz.xml`), a Modex is
+In the analysis configuration file (`lima-lp-xyz.xml`, copy it from the 
+system folder to your configuration folder as described above), a Modex is
 included by including explicitly its processings and its resources :
 
     <module name="entities">
