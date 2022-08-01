@@ -229,7 +229,8 @@ TwitterModex
 
 There is only one configuration file for all languages supported by the
 Modex (e.g.: `Twitter-modex.xml`). It must be installed in your configuration directory listed in the 
-`LIMA_CONF` environment variable (see above). It contains three modules defining:
+`LIMA_CONF` environment variable (see [above](https://github.com/aymara/lima/wiki/LIMA-User-Manual#configuring-lima)). 
+It contains three modules defining:
 
 -   groups and entity types;
 -   processing units (processUnit);
@@ -302,7 +303,7 @@ resources-xyz, with xyz the language trigram:
 `<module name=“resources-xyz”>`. They contain a group for each automaton
 defined above. This group, of the class AutomatonRecognizer defines the
 extractor parameters and particularly the path to the compiled rules
-file (relative to the global Lima resources directory):
+file (relative to the global Lima resources directories listed in `LIMA_RESOURCES`):
 
     <group name="TwitterRules" class="AutomatonRecognizer">
           <param key="rules" value="Twitter/Twitter-eng.bin"/>
