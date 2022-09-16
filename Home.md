@@ -21,7 +21,9 @@
 
 # TL;DR
 
-Under Linux, with python >= 3.7 < 4:
+LIMA python bindings are currently available under **Linux only** (x86_64).
+
+Under Linux with python >= 3.7 and < 4, and **upgraded pip**:
 
 ```bash
 # Upgrading pip is fundamental in order to obtain the correct LIMA version
@@ -73,7 +75,7 @@ We welcome external contributions in the form of comments, suggestions, bug repo
 
 ## DOWNLOAD and INSTALLATION
 
-The easiest way to use LIMA is through its native python binding (see [TL;DR](#tldr) above). We provide a Docker container and also packages for several different GNU/Linux versions (as of 10/18/2021, Debian 11 and Ubuntu 20.04, but you must check what is available at the time of your download) and Microsoft Windows. There is finally instructions for building from the source code under GNU/Linux:
+The easiest way to use LIMA is through its native python binding (see [TL;DR](#tldr) above). We provide a Docker container and also packages for several different GNU/Linux versions (as of 09/16/2022, Debian 11 and Ubuntu 20.04, but you must check what is available at the time of your download) and Microsoft Windows. There is finally instructions for building from the source code under GNU/Linux:
 
 * [Native python binding](#tldr)
 * [Docker container](Install-a-Docker-container)
@@ -81,7 +83,7 @@ The easiest way to use LIMA is through its native python binding (see [TL;DR](#t
 * [Packages for MS Windows 64](install-windows64-packages)
 * [Building from source code](install-source-code)
 
-LIMA is known to work under Max OS X, but there is currently no binary package available and no detailed build instructions. If you know how to build cmake/c++/qt/boost-based software under MacOS, you should be able to build it by yourself!
+LIMA is known to work under macOS, but there is currently no binary package available and no detailed build instructions. If you know how to build cmake/c++/qt/boost-based software under macOS, you should be able to build it by yourself! Even better, you could contribute you recipe and/or you CI.
 
 ## DOCUMENTATION
 
