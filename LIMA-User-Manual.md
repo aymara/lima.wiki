@@ -147,20 +147,23 @@ The aymara python package (available on PyPI) uses the LIMA REST server to make 
 **Note3:** if instantiation fail, try to manually pull the *aymara/lima:latest* docker image from the outside of python in order to be able to see the error messages.
 
 ```python
-$ pip install aymara
+# Upgrading pip is fundamental in order to obtain the correct LIMA version
+$ pip install --upgrade pip
+$ pip install aymara==0.4.1
+$ lima_models.py -l eng
 $ python
 >>> import aymara.lima
->>> l = aymara.lima.Client(host='localhost', port='8080')
->>> sentences = l.analyzeText('Hello, World!', lang='eng', pipeline='deep')
+>>> nlp = aymara.lima.Lima("ud-eng")
+>>> sentences = nlp('Hello, World!')
 >>> print(sentences[0][0].lemma)
 hello
 >>> print(sentences.conll())
 # sent_id = 1
 # text = Hello, World!
-1       Hello   hello   PROPN   _       _       2       Dummy   _       Len=5|NE=Person.PERSON|Pos=1|SpaceAfter=No
-2       ,       ,       COMMA   _       _       3       Dummy   _       Len=1|Pos=6
-3       World!  world!  NOUN    _       _       _       _       _       Len=6|NE=Miscellaneous.MISCELLANEOUS|Pos=8
-
+1       Hello   hello   INTJ    _       _               0       root      _ Len=5|Pos=1|SpaceAfter=No
+2       ,       ,       PUNCT   _       _               1       punct     _ Len=1|Pos=6
+3       World   World   PROPN   _       Number=Sing     1       vocative  _ Len=5|Pos=8|SpaceAfter=No
+4       !       !       PUNCT   _       _               1       punct     _ Len=1|Pos=13
 
 >>>
 ```
@@ -198,6 +201,10 @@ The "[LIMA Technical Documentation](LIMA-Technical-Documentation)" page describe
 configuration possibilities, but suppose for now that you don't need the named entities extracted by LIMA in English. Then, you only copy the `lima-lp-eng.xml` file to your `MyLima/conf` folder and edit it by commenting out the following line in the `main` group of the `Processors` module:
 
     <item value="SpecificEntitiesModex"/>
+
+## Troubleshouting the configuration
+
+If your configuration files seems to be ignored, it could be because another file is read instead. To check in which order configuration files are searched, just define the `LIMA_SHOW_CONFIG_PATH` environment variable to a non-empty string and the list of the searched folders will be displayed to the console.
 
 # Linguistic processing steps
 
