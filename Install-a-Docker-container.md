@@ -12,10 +12,10 @@ This section suppose that you are able to pull and run docker containers. For mo
 
 To install the LIMA Docker container, just run:
 
-```$ docker pull aymara/lima:latest```
+```$ docker pull ghcr.io/aymara/lima:master```
 
 Then run your container with:
 
-```$ docker run -it aymara/lima```
+```$ docker run -it ghcr.io/aymara/lima:master```
 
 This is a very basic example. Please refer to Docker documentation for more details on running programs in Docker containers and to the LIMA User Manual for details on LIMA usage.
