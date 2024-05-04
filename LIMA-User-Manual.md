@@ -138,37 +138,34 @@ API allows to manipulate bags of words.
 
 # Using the LIMA Python module
 
-The aymara python package (available on PyPI) uses the LIMA REST server to make LIMA simple to use in Python. You just have to be able to run docker commands. The aymara python package will by itself pull the LIMA Docker image if necessary and, also if necessary, run a LIMA container automatically.
+At time of writing, the current version cannot be installed using pip because
+the generated Python Wheel is larger than the limit. We are waiting for a
+validation of our demand for a higher limit. That's why instructions below
+ask you to download yourself the wheel and install it from your filesystem.
 
-**Note:** if your user cannot run docker without *sudo* or if docker is not installed, the client instantiation will fail with an unclear error message about connection failure. For more information on Docker, see https://www.docker.com
-
-**Note2:** if the LIMA docker container is not previously present on your system, the first client instantiation will take some time (from one minute to one hour depending on your internet connection speed), pulling several gigabytes from the Docker Hub.
-
-**Note3:** if instantiation fail, try to manually pull the *aymara/lima:latest* docker image from the outside of python in order to be able to see the error messages.
-
-```python
+```bash
 # Upgrading pip is fundamental in order to obtain the correct LIMA version
 $ pip install --upgrade pip
-$ pip install aymara==0.4.1
+$ wget https://github.com/aymara/lima-python/releases/download/continuous/aymara-0.5.0b6-cp37-abi3-manylinux_2_28_x86_64.whl
+$ pip install ./aymara-0.5.0b6-cp37-abi3-manylinux_2_28_x86_64.whl
 $ lima_models.py -l eng
+# Either simply use the lima command to produce an analysis of a file in CoNLLU format:
+$ lima <path to the file to analyse>
+# Or use the python API:
 $ python
 >>> import aymara.lima
 >>> nlp = aymara.lima.Lima("ud-eng")
->>> sentences = nlp('Hello, World!')
->>> print(sentences[0][0].lemma)
+>>> doc = nlp('Hello, World!')
+>>> print(doc[0].lemma)
 hello
->>> print(sentences.conll())
-# sent_id = 1
-# text = Hello, World!
-1       Hello   hello   INTJ    _       _               0       root      _ Len=5|Pos=1|SpaceAfter=No
-2       ,       ,       PUNCT   _       _               1       punct     _ Len=1|Pos=6
-3       World   World   PROPN   _       Number=Sing     1       vocative  _ Len=5|Pos=8|SpaceAfter=No
-4       !       !       PUNCT   _       _               1       punct     _ Len=1|Pos=13
-
->>>
+>>> print(repr(doc))
+1       Hello   hello   INTJ    _       _               0       root    _       Pos=0|Len=5
+2       ,       ,       PUNCT   _       _               1       punct   _       Pos=5|Len=1
+3       World   World   PROPN   _       Number:Sing     1       vocative        _       Pos=7|Len=5
+4       !       !       PUNCT   _       _               1       punct   _       Pos=12|Len=1
 ```
 
-Note that the result is an instance of the Conll class from the pyconll 2.0 module.
+The [LIMA python API](https://lima-python.readthedocs.io) is documented on ReadTheDocs.
 
 # Running the LIMA Docker container
 
@@ -176,15 +173,15 @@ If you have installed the LIMA Docker container (see the Install page), you can 
 
 To run the GUI, execute:
 
-    docker run -e DISPLAY=:0 -v /tmp/.X11-unix:/tmp/.X11-unix aymara/lima lima
+    docker run -e DISPLAY=:0 -v /tmp/.X11-unix:/tmp/.X11-unix aymara/lima-python3.7 lima
 
 For example, to make LIMA accessible from anywhere, start limaserver like that:
 
-    docker run -p <host-ip>:8080:8080/tcp aymara/lima limaserver
+    docker run -p <host-ip>:8080:8080/tcp aymara/lima-python3.7 limaserver
 
 The LIMA server will be accessible on the port 8080 of the host. For example, run the command:
 
-    curl http://<host-ip>:8080/?lang=eng\&pipeline=deep --data-binary @file.txt
+    curl http://<host-ip>:8080/?lang=ud-eng\&pipeline=deepud --data-binary @file.txt
 
 To change the configuration of LIMA inside the container, you can create your own configuration files in a dedicated folder of your host, mount this folder in your container and set the LIMA_CONF variable point to it, like in other parts of this manual. To do that, please refer to the Docker manual.
 

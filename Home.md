@@ -25,25 +25,33 @@ LIMA python bindings are currently available under **Linux only** (x86_64).
 
 Under Linux with python >= 3.7 and < 4, and **upgraded pip**:
 
+At time of writing, the current version cannot be installed using pip because
+the generated Python Wheel is larger than the limit. We are waiting for a
+validation of our demand for a higher limit. That's why instructions below
+ask you to download yourself the wheel and install it from your filesystem.
+
 ```bash
 # Upgrading pip is fundamental in order to obtain the correct LIMA version
 $ pip install --upgrade pip
-$ pip install aymara==0.4.1
+$ wget https://github.com/aymara/lima-python/releases/download/continuous/aymara-0.5.0b6-cp37-abi3-manylinux_2_28_x86_64.whl
+$ pip install ./aymara-0.5.0b6-cp37-abi3-manylinux_2_28_x86_64.whl
 $ lima_models.py -l eng
+# Either simply use the lima command to produce an analysis of a file in CoNLLU format:
+$ lima <path to the file to analyse>
+# Or use the python API:
 $ python
 >>> import aymara.lima
 >>> nlp = aymara.lima.Lima("ud-eng")
->>> sentences = nlp('Hello, World!')
->>> print(sentences[0][0].lemma)
+>>> doc = nlp('Hello, World!')
+>>> print(doc[0].lemma)
 hello
->>> print(sentences.conll())
-# sent_id = 1
-# text = Hello, World!
-1       Hello   hello   INTJ    _       _               0       root      _ Len=5|Pos=1|SpaceAfter=No
-2       ,       ,       PUNCT   _       _               1       punct     _ Len=1|Pos=6
-3       World   World   PROPN   _       Number=Sing     1       vocative  _ Len=5|Pos=8|SpaceAfter=No
-4       !       !       PUNCT   _       _               1       punct     _ Len=1|Pos=13
+>>> print(repr(doc))
+1       Hello   hello   INTJ    _       _               0       root    _       Pos=0|Len=5
+2       ,       ,       PUNCT   _       _               1       punct   _       Pos=5|Len=1
+3       World   World   PROPN   _       Number:Sing     1       vocative        _       Pos=7|Len=5
+4       !       !       PUNCT   _       _               1       punct   _       Pos=12|Len=1
 ```
+
 
 # Introducing LIMA, The Libre Multilingual Analyzer, a Natural Language Processing (NLP) toolkit
 
@@ -75,7 +83,7 @@ We welcome external contributions in the form of comments, suggestions, bug repo
 
 ## DOWNLOAD and INSTALLATION
 
-The easiest way to use LIMA is through its native python binding (see [TL;DR](#tldr) above). We provide a Docker container and also packages for several different GNU/Linux versions (as of 09/16/2022, Debian 11 and Ubuntu 20.04, but you must check what is available at the time of your download) and Microsoft Windows. There is finally instructions for building from the source code under GNU/Linux:
+The easiest way to use LIMA is through its native python binding (see [TL;DR](#tldr) above). We provide a Docker container and also packages for several different GNU/Linux versions (as of 05/04/2024, Debian 12 and Ubuntu 22.04, but you must check what is available at the time of your download). There is finally instructions for building from the source code under GNU/Linux:
 
 * [Native python binding](#tldr)
 * [Docker container](Install-a-Docker-container)
@@ -83,7 +91,9 @@ The easiest way to use LIMA is through its native python binding (see [TL;DR](#t
 * [Packages for MS Windows 64](install-windows64-packages)
 * [Building from source code](install-source-code)
 
-LIMA is known to work under macOS, but there is currently no binary package available and no detailed build instructions. If you know how to build cmake/c++/qt/boost-based software under macOS, you should be able to build it by yourself! Even better, you could contribute you recipe and/or you CI.
+LIMA is known to work under macOS, but there is currently no working binary package available. A CircleCI build runs and produce [a package](https://output.circle-artifacts.com/output/job/08017df8-9591-42ff-a9bf-1e22139ea664/artifacts/0/lima-3.0.0+-Darwin.dmg) but it is does not work.
+
+Thes [Microsoft Windows build](https://github.com/aymara/lima/actions/runs/8949362526/job/24583579106) is currently broken.
 
 ## DOCUMENTATION
 
