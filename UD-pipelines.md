@@ -2,19 +2,14 @@
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
 **Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
 
-- [LIMA 3.0 : 60+ languages with Deep Learning models](#lima-30-60-languages-with-deep-learning-models)
-  - [Performance](#performance)
-    - [eng English-EWT](#eng-english-ewt)
-    - [fra French-Sequoia](#fra-french-sequoia)
-  - [Installation](#installation)
-    - [System dependencies](#system-dependencies)
-    - [Svmtool++](#svmtool)
-    - [Qhttpserver](#qhttpserver)
-    - [TensorFlow](#tensorflow)
-    - [Install LIMA](#install-lima)
-    - [Install language models](#install-language-models)
-      - [Tradeoff between word embedding size and analysis quality](#tradeoff-between-word-embedding-size-and-analysis-quality)
-  - [Running LIMA 3.0 - DeepLIMA](#running-lima-30---deeplima)
+- [Installation of language models](#installation-of-language-models)
+- [Usage](#usage)
+- [Processing units used](#processing-units-used)
+- [Performance](#performance)
+  - [eng English-EWT](#eng-english-ewt)
+  - [fra French-Sequoia](#fra-french-sequoia)
+  - [Limitations](#limitations)
+    - [Tradeoff between word embedding size and analysis quality](#tradeoff-between-word-embedding-size-and-analysis-quality)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 

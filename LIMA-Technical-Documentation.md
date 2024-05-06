@@ -15,7 +15,7 @@
   - [DynamicLibrariesManager](#dynamiclibrariesmanager)
   - [Usage](#usage)
 - [LIMA Components](#lima-components)
-  - [Introduction and objectives](#introduction-and-objectives) 
+  - [Introduction and objectives](#introduction-and-objectives)
   - [Rules and Regulations](#rules-and-regulations)
     - [Independence](#independence)
     - [Decoupling client / core of component](#decoupling-client--core-of-component)

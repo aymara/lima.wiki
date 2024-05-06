@@ -7,10 +7,9 @@
   - [FEATURES](#features)
   - [DOWNLOAD and INSTALLATION](#download-and-installation)
   - [DOCUMENTATION](#documentation)
-  - [CREDITS](#credits)
   - [LICENCE](#licence)
+  - [CREDITS](#credits)
   - [CONTACT](#contact)
-  - [REFERENCES](#references)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 

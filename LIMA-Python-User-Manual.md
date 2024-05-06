@@ -1,3 +1,14 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Installation](#installation)
+- [Running LIMA for the first time](#running-lima-for-the-first-time)
+- [Using the LIMA Python module](#using-the-lima-python-module)
+- [DeepLima: experimental libtorch-based models](#deeplima-experimental-libtorch-based-models)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 
 > This documents how to use the LIMA python package, including the new experimental libtorch-based modules.
 
