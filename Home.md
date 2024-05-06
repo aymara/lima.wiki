@@ -98,6 +98,7 @@ Thes [Microsoft Windows build](https://github.com/aymara/lima/actions/runs/89493
 ## DOCUMENTATION
 
 * The [[LIMA User Manual]];
+* The [[LIMA Python User Manual]] to use the LIMA python modules and API (including new libtorch-based models);
 * Explanation on the [[Linguistic Processing Steps]] in LIMA;
 * Explanation on [[Linguistic Processing Steps Not Included in the AGPL version of LIMA]].
 
