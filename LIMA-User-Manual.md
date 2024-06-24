@@ -40,7 +40,7 @@ We provide packages for two different Ubuntu GNU/Linux versions and Microsoft Wi
 We also provide a python module available in PyPI:
 
 ```python
-$ pip install aymara
+$ pip install aymara==0.5.0b6
 ```
 See below for its use.
 
@@ -138,16 +138,11 @@ API allows to manipulate bags of words.
 
 # Using the LIMA Python module
 
-At time of writing, the current version cannot be installed using pip because
-the generated Python Wheel is larger than the limit. We are waiting for a
-validation of our demand for a higher limit. That's why instructions below
-ask you to download yourself the wheel and install it from your filesystem.
 
 ```bash
 # Upgrading pip is fundamental in order to obtain the correct LIMA version
 $ pip install --upgrade pip
-$ wget https://github.com/aymara/lima-python/releases/download/continuous/aymara-0.5.0b6-cp37-abi3-manylinux_2_28_x86_64.whl
-$ pip install ./aymara-0.5.0b6-cp37-abi3-manylinux_2_28_x86_64.whl
+$ pip install aymara==0.5.0b6
 $ lima_models.py -l eng
 # Either simply use the lima command to produce an analysis of a file in CoNLLU format:
 $ lima <path to the file to analyse>
